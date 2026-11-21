@@ -1,3 +1,5 @@
+// Hibajegyek a Helpdesk SOAP szolgáltatásán (ListTickets), szűrés állapotra és adószámra; új jegy felvétele.
+
 import { AkcioUrlap } from "@/components/admin/akcio-urlap";
 import { RendszerHiany } from "@/components/admin/rendszer-hiany";
 import { Allapot, Hivatkozas, Kod, Mezo, OldalFejlec, Panel, SzovegMezo, SzuroUrlap, Ures, Valaszto } from "@/components/admin/elemek";

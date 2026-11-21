@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- a füstteszt típus nélküli JSON válaszokat vizsgál */
 /**
- * 13. fázis: az `orders` MCP szerver füsttesztje – a hivatalos MCP kliens SDK-val, LLM nélkül, HTTP-n és stdio-n.
+ * Az `orders` MCP szerver füsttesztje – a hivatalos MCP kliens SDK-val, LLM nélkül, HTTP-n és stdio-n.
  * A teszt saját szerverpéldányt indít a 3291-es porton, ideiglenes tokenekkel (a .env.local MCP_TOKENS-étől függetlenül).
  *
  * Előfeltétel: a független rendszerek futnak (npm run stack:up); a napló az MCP réteg saját adatbázisába kerül
@@ -41,7 +41,7 @@ async function ujRendeles(sku: string, qty: number): Promise<string> {
 }
 
 async function main() {
-  console.log(`13. fázis – orders MCP szerver füstteszt (port ${PORT})`)
+  console.log(`orders MCP szerver füstteszt (port ${PORT})`)
   const kezdet = Date.now()
   const kezdetIso = new Date().toISOString()
   await mcpSemaEllenorzes()
@@ -120,7 +120,7 @@ async function main() {
     check(`approve_order → approved, nextAction start_fulfillment`, a1.ok && a1.data.order.status === 'approved' && a1.data.order.nextAction?.tool === 'start_fulfillment', a1)
     check(`  progress értesítések: ${progresszek.length} db („${progresszek[0]}”)`, progresszek.length >= 1 && progresszek[0] === 'Készletfoglalás folyamatban…', progresszek)
 
-    // feliratkozás a rendelésre: állapotváltáskor a szerver értesít (14. fázis)
+    // feliratkozás a rendelésre: állapotváltáskor a szerver értesít
     const ertesitesek: string[] = []
     k.viewer.setNotificationHandler(ResourceUpdatedNotificationSchema, (n) => void ertesitesek.push(n.params.uri))
     await k.viewer.subscribeResource({ uri: `order://${A}` })
@@ -226,7 +226,7 @@ async function main() {
 
     await Promise.all(ROLES.map((r) => k[r].close()))
 
-    // ismeretlen fuvarozói állapot: nem lehet „Úton” (20. fázis, változástűrés V1)
+    // ismeretlen fuvarozói állapot: nem lehet „Úton” (egy új fuvarozói kód nem jelenhet meg hamisan úton lévőként)
     const ismeretlen = rendelesLekepezes(
       { order_no: 100001, quote_ref: null, partner_id: 'x', state: 'TELJESITES_ALATT', created_at: '', updated_at: '', lines: [] } as never,
       { carrier: 'GLS', tracking_no: null, carrier_status: 'UJ_ALLAPOT', eta: null, updated_at: '' },

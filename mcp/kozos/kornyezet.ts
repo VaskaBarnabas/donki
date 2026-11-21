@@ -14,7 +14,7 @@ export function env(nev: string): string {
 }
 
 /**
- * Az MCP réteg SAJÁT adatbázisa (mcp-db: napló, idempotencia) – 15. fázis óta nem a Supabase.
+ * Az MCP réteg SAJÁT adatbázisa (mcp-db: napló, idempotencia) – nem a Supabase: az integrációs réteg is független a többi rendszertől.
  * A CRM/katalógus a CRM rendszer interfészén (crm()), a raktár az üzenetsorán (raktarSor()) érhető el.
  */
 export function db(): Adatkliens {

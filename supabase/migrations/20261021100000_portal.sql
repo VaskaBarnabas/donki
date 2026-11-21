@@ -1,4 +1,4 @@
--- 16. fázis: a portál saját adatai a Supabase-ben (a felhasználók mellett):
+-- A portál saját adatai a Supabase-ben (a felhasználók mellett):
 --   integrations – a bekötött rendszerek (cím + AES-256-GCM-mel titkosított hozzáférési kulcs; a titkosító kulcs csak
 --                  a portál szerverén van, így a táblából kiolvasva sem használható)
 --   control_log  – a rendszerek ki/be kapcsolásának naplója

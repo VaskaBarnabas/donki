@@ -1,4 +1,4 @@
--- 18. fázis: az eseményvezérelt kivételkezelő (háttérfigyelő) jelzései. A figyelő az eseménysorokból és időzített
+-- Az eseményvezérelt kivételkezelő (háttérfigyelő) jelzései. A figyelő az eseménysorokból és időzített
 -- MCP-lekérdezésekből észleli a kivételeket (J1–J9), mindegyikről egy jelzést készít a kivételkezelő ágens
 -- elemzésével és javaslatával; a portálon a megfelelő szerepkör látja. A figyelő semmit nem módosít.
 

@@ -1,4 +1,4 @@
-// A Jelzések oldal szerveroldala (18. fázis): a háttérfigyelő jelzései az agens-db-ből. Mindenki a saját szerepkörének
+// A Jelzések oldal szerveroldala: a háttérfigyelő jelzései az agens-db-ből. Mindenki a saját szerepkörének
 // jelzéseit látja (agens.jelzes.szerepek), a rendszergazda mindet. A jelzés csak tájékoztat és javasol: a végrehajtás az
 // asszisztensben, a megszokott jóváhagyással történik („Megoldás az asszisztensben”).
 

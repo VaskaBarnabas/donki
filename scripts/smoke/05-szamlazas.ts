@@ -1,5 +1,5 @@
 /**
- * 5. fázis füstteszt: számlázás egyedi szöveges protokollon (POST /api/legacy/billing, text/plain).
+ * Füstteszt: számlázás egyedi szöveges protokollon (POST /api/legacy/billing, text/plain).
  * A független rendszereket igényli (npm run stack:up). A teszt egy saját, SMOKE adószámú vevőt és arra
  * szóló számlákat hoz létre (a seed újratöltése eltünteti őket).
  *
@@ -37,7 +37,7 @@ function plusNap(pontos: string, nap: number): string {
   return d.toISOString().slice(0, 10).replaceAll('-', '.')
 }
 
-/** A PDF a 16. fázis óta a Számlázz.hu-é (a gazdáé): a sorszámunk helyett a Számlázz.hu sorszáma (TST-…) szerepel benne. */
+/** A PDF a Számlázz.hu-é (a gazdáé): a sorszámunk helyett a Számlázz.hu sorszáma (TST-…) szerepel benne. */
 async function pdfEllenoriz(nev: string, valasz: string, szam: string) {
   const link = valasz.startsWith('OK|') ? valasz.slice(3) : ''
   if (!link) return check(nev, false, valasz)
@@ -52,7 +52,7 @@ async function pdfEllenoriz(nev: string, valasz: string, szam: string) {
 
 async function main() {
   if (!KEY) throw new Error('Hiányzó LEGACY_BILLING_KEY a .env.local-ban')
-  console.log(`5. fázis füstteszt – számlázás (${URL})\n`)
+  console.log(`Füstteszt – számlázás (${URL})\n`)
   const kelt = maPont()
 
   // Boríték
@@ -78,7 +78,7 @@ async function main() {
   check('PARTNER|ADAT → név, adószám, cím', adat === `OK|${vevo}|FUSTTESZT KERESKEDO KFT|${adoszam}|1111 BUDAPEST, PROBA UTCA 1.`, adat)
   check('PARTNER|ADAT ismeretlen vevő → E107', (await kuld('PARTNER|ADAT|VEVO-9999')).startsWith('ERR|E107'), null)
 
-  // Számla kiállítása: 20 × 6990 + 10 × 1890,50 = 158705,00 nettó → 201555,35 bruttó, amit a Számlázz.hu (a gazda, 16. fázis)
+  // Számla kiállítása: 20 × 6990 + 10 × 1890,50 = 158705,00 nettó → 201555,35 bruttó, amit a Számlázz.hu (a gazda)
   // forintban egészre kerekít: 201555,00 – a számlázó a gazda összegét veszi át, hogy ne legyen eltérés
   const tetelek = 'CIMKESZALAG CN-300I-HEZ;20;6990|Másolópapír A4;10;1890,50'
   const szamla = await kuld(`SZAMLA|KESZIT|${vevo}|RND-SMOKE|${kelt}|15|${tetelek}`)

@@ -154,7 +154,7 @@ export function AsszisztensChat({
   agensNev: Record<string, string>;
   szerepNev: string;
   modell: string;
-  /** a jelzés, amelyből a beszélgetés indul vagy indult (18. fázis) – új beszélgetésnél az ajánlott kérés előre kitöltve */
+  /** a jelzés, amelyből a beszélgetés indul vagy indult – új beszélgetésnél az ajánlott kérés előre kitöltve */
   jelzes: { id: number; cim: string; ajanlottKeres: string | null; uj: boolean } | null;
 }) {
   const router = useRouter();

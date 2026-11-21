@@ -1,4 +1,4 @@
--- (15. fázis) A sorpanel a(z) orders rendszer SAJÁT sorához (a sorok a tulajdonos rendszer adatbázisában vannak).
+-- A sorpanel a(z) orders rendszer SAJÁT sorához (a sorok a tulajdonos rendszer adatbázisában vannak).
 -- Az admin felület sorpanelje: pgmq metrikák és a sorok tartalmába „belenézés”.
 -- A pgmq.read nem használható erre, mert növeli a read_ct-t (az inventory_commands sornál egy
 -- betekintés így dead letterbe juttathatna egy üzenetet). Ezek a függvények csak olvassák a sortáblákat.

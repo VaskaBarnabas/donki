@@ -1,4 +1,4 @@
-// Az irányítópult adatai (16. fázis): kártyánként a saját rendszer bekötött interfészéről, a rendszer saját
+// Az irányítópult adatai: kártyánként a saját rendszer bekötött interfészéről, a rendszer saját
 // formátumából egységes megjelenítésre (Ft, dátum) alakítva. Ez az „integrációs platform” értéke a modul-oldalak
 // nyers formátumaival szemben. Minden függvény csak a saját rendszerét kérdezi – egy kiesés csak egy kártyát érint.
 

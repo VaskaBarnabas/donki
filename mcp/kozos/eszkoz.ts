@@ -36,7 +36,7 @@ export function hivoAzonositas(extra: Extra): Hivo {
   }
 }
 
-/** Az ágensfutás azonosítója a kérés fejlécéből (17. fázis), csak érvényes UUID-ként. */
+/** Az ágensfutás azonosítója a kérés fejlécéből (a tool-napló így a futáshoz köthető), csak érvényes UUID-ként. */
 export function agensFutas(extra: Extra): string | null {
   const h = extra.requestInfo?.headers?.['x-agens-futas']
   const v = Array.isArray(h) ? h[0] : h
@@ -44,7 +44,7 @@ export function agensFutas(extra: Extra): string | null {
 }
 
 /**
- * 21. fázis, a UCP-átjáró szerepköre: minden olvasó eszköz, és csak a vásárlás két írása (ajánlat, elfogadás). Az elfogadást
+ * A UCP-átjáró szerepköre: minden olvasó eszköz, és csak a vásárlás két írása (ajánlat, elfogadás). Az elfogadást
  * a portálon ember hagyja jóvá, az átjáró csak utána hívja az accept_quote-ot. A díjbekérő és a fizetési link a cég meglévő
  * folyamatából jön (a kiszállítás után), a UCP-átjáró ezeket csak olvassa.
  */
@@ -74,7 +74,7 @@ export type EszkozDef<I extends Shape, O extends Shape> = {
   input: I
   output: O
   annotations: ToolAnnotations
-  /** kockázati osztály – a 15. fázis jóváhagyási kapuja ebből dönt (_meta["donki/risk"]) */
+  /** kockázati osztály – az ágens jóváhagyási kapuja ebből dönt (_meta["donki/risk"]): ami nem read, az emberi jóváhagyást kér */
   risk: Risk
   roles: readonly Role[]
   /** rövid magyar összefoglaló a strukturált eredmény mellé */

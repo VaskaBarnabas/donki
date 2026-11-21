@@ -1,9 +1,10 @@
-// 21. fázis, UCP-átjáró: a kereskedői logika. A checkout mögött a meglévő ajánlat áll; az átjáró csak az MCP-n éri el a
+// UCP-átjáró: a kereskedői logika. A checkout mögött a meglévő ajánlat áll; az átjáró csak az MCP-n éri el a
 // rendszereket, a szűk `ucp` szerepkörrel (olvasás + create_quote, accept_quote). Nyelvi modell nincs benne.
 //
 //   create/update → tételek ellenőrzése (katalógus, készlet) → vevő azonosítása (kapcsolattartói e-mail vagy adószám)
 //                 → ajánlat (ügyfélcsoport-ár) → incomplete | requires_escalation | ready_for_complete
-//   complete      → complete_in_progress, jóváhagyásra vár a portálon (D1: mindig emberi jóváhagyás)
+//   complete      → complete_in_progress, jóváhagyásra vár a portálon (mindig ember dönt: egy külső
+//                    ágens kérése a cég nevében vállal kötelezettséget)
 //   jóváhagyás    → accept_quote → rendelés → completed + rendelés-webhook
 
 import { createHash, randomUUID } from 'node:crypto'
@@ -18,8 +19,15 @@ let kapcsolat: Promise<McpKapcsolat> | null = null
 const mcp = () => (kapcsolat ??= McpKapcsolat.nyit('ucp', randomUUID(), ['sales', 'inventory', 'orders', 'finance']).catch((e) => ((kapcsolat = null), Promise.reject(e))))
 type Valasz<T> = { ok: true; adat: T } | { ok: false; hibakod: string; uzenet: string }
 async function hiv<T = Record<string, unknown>>(nev: string, args: Record<string, unknown>, idempotencia?: string): Promise<Valasz<T>> {
-  const r = await (await mcp()).vegrehajt<T>(nev, args, idempotencia)
-  if (!r.ok && r.hibakod === 'MCP_UNAVAILABLE') kapcsolat = null
+  let r = await (await mcp()).vegrehajt<T>(nev, args, idempotencia)
+  if (!r.ok && r.hibakod === 'MCP_UNAVAILABLE') {
+    const lejart = /session not found/i.test(r.uzenet)
+    kapcsolat = null
+    // a tétlenség miatt lejárt munkamenet (az MCP szerver lezárta): a kérés el sem jutott az eszközig, így egyszer
+    // biztonságosan megismételhető új munkamenettel (más hibánál nem – egy író hívás már lefuthatott)
+    if (lejart) r = await (await mcp()).vegrehajt<T>(nev, args, idempotencia)
+    if (!r.ok && r.hibakod === 'MCP_UNAVAILABLE') kapcsolat = null
+  }
   return r
 }
 

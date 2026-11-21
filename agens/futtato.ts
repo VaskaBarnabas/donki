@@ -1,4 +1,4 @@
-// Az ágens futtatása (17. fázis) – ezt hívja a parancssor, a teszt és a 18. fázisban a portál asszisztens-oldala.
+// Az ágens futtatása – ezt hívja a parancssor, a teszt, a portál asszisztens-oldala és a háttérfigyelő.
 //
 //   const agens = await Agens.nyit()
 //   let v = await agens.kerdez({ threadId, szerep: 'sales', keres: 'A Bakony Gépgyártó 12 monitort kér, mennyi?' })
@@ -52,7 +52,7 @@ export class Agens {
   /**
    * Új kérés egy beszélgetésben. `helyi`: a portál helyi eszközei (pl. felhasználókezelés a felhasználó munkamenetével);
    * nélkülük a helyi eszközös szakágensek nem érhetők el (parancssor). `agens`: előre megadott szakágens (a front-desk
-   * nem választ – 19. fázis, a mérés nyers ágense); a jóváhagyás ugyanúgy működik.
+   * nem választ – így fut a mérés nyers ágense); a jóváhagyás ugyanúgy működik.
    */
   async kerdez(p: { threadId?: string; szerep: Szerep; keres: string; felhasznalo?: string | null; helyi?: HelyiEszkoz[]; agens?: AgensNev }): Promise<FutasValasz> {
     const threadId = p.threadId ?? randomUUID()
@@ -62,7 +62,7 @@ export class Agens {
   }
 
   /**
-   * Háttérfutás (18. fázis, a háttérfigyelő elemzése): a megadott szakágens dolgozik, front-desk nélkül, és a gráf
+   * Háttérfutás (a háttérfigyelő elemzése): a megadott szakágens dolgozik, front-desk nélkül, és a gráf
    * nem áll meg jóváhagyásra – minden író hívást elutasít. Mindig új, felhasználó nélküli beszélgetés.
    */
   async hatterben(p: { agens: AgensNev; szerep: Szerep; keres: string }): Promise<FutasValasz> {

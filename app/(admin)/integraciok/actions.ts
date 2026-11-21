@@ -1,6 +1,6 @@
 "use server";
 
-// Integrációk (16. fázis): egy rendszer bekötése = cím + hozzáférési kulcs. Mentés előtt a portál kipróbálja a
+// Integrációk: egy rendszer bekötése = cím + hozzáférési kulcs. Mentés előtt a portál kipróbálja a
 // kapcsolatot a rendszer saját protokollján; a kulcs AES-256-GCM-mel titkosítva kerül a Supabase-be. Csak admin.
 
 import { revalidatePath } from "next/cache";

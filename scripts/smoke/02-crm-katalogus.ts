@@ -1,6 +1,6 @@
 /**
- * 2. fázis füstteszt: CRM és katalógus PostgREST-en keresztül (ugyanazok a hívások, mint curl-lel).
- * A 15. fázis óta a CRM független rendszer: saját adatbázis és saját PostgREST (http://localhost:4100), a
+ * Füstteszt: CRM és katalógus PostgREST-en keresztül (ugyanazok a hívások, mint curl-lel).
+ * A CRM független rendszer: saját adatbázis és saját PostgREST (http://localhost:4100), a
  * hozzáférés a CRM API-kulcsával (CRM_API_KEY, .env.stack). Kulcs nélkül (anon) nincs hozzáférés.
  *
  * Futtatás: npx tsx scripts/smoke/02-crm-katalogus.ts
@@ -49,7 +49,7 @@ function check(name: string, ok: boolean, detail: unknown) {
 }
 
 async function main() {
-  console.log('2. fázis füstteszt – CRM + katalógus (PostgREST)\n')
+  console.log('Füstteszt – CRM + katalógus (PostgREST)\n')
 
   // CRM: partner a kapcsolattartóival
   const partner = await get(

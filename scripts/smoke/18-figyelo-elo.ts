@@ -1,5 +1,5 @@
 /**
- * 18. fázis élő teszt (helyi modell, Ollama): a háttérfigyelő elemzése valódi modellel, három jellemző jelzésen –
+ * Élő teszt (helyi modell, Ollama): a háttérfigyelő elemzése valódi modellel, három jellemző jelzésen –
  *   J1 valódi készlethiány (a teszt saját rendelésével), J4 minimum alatti készlet, J6 lejárt tartozás (ha van).
  * Ellenőrzi: a válasz a háromsoros formában jön (ELEMZÉS / JAVASLAT / KÉRÉS), a helyes rendelésre, cikkre vagy
  * bizonylatra hivatkozik, az elemzés nem hívott író eszközt, és elkészült egy ésszerű időn belül.

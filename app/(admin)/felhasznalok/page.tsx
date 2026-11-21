@@ -6,8 +6,8 @@ import { JOGOK, SZEREPKOR_NEV, SZEREPKOROK, type Szerepkor } from "@/lib/szerepk
 import { createClient } from "@/lib/supabase/server";
 import { szerepkorMentes } from "./actions";
 
-// Felhasználók és szerepkörök (16. fázis, csak admin). A bejelentkezés és a felhasználók a Supabase-ben vannak;
-// a szerepkör dönti el, ki milyen műveletet végezhet a portálon (és a 17. fázisban az ágensek mit tehetnek).
+// Felhasználók és szerepkörök (csak admin). A bejelentkezés és a felhasználók a Supabase-ben vannak;
+// a szerepkör dönti el, ki milyen műveletet végezhet a portálon (és azt is, hogy a nevében futó ágens mit tehet).
 
 type Felhasznalo = { id: string; email: string; display_name: string | null; role: Szerepkor; created_at: string; last_sign_in_at: string | null };
 

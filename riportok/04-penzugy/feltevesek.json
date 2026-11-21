@@ -130,7 +130,7 @@
       "ertek": 0.3,
       "tipus": "sajat",
       "forras": "saját feltevés: a napi futások 30%-a esik a csúcsórára",
-      "indok": "szervermérethez; a párhuzamos terhelést nem mértük (Ö4)"
+      "indok": "szervermérethez; a csúcsóra aránya saját feltevés, a gép párhuzamos teljesítményét a terhelésmérés adja (05-osszehasonlitasok/14-terheles.md)"
     },
     "tartalekLetszamtol": {
       "ertek": 25,

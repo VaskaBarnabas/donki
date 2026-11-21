@@ -1,4 +1,4 @@
--- A régi modulsémák törlése (15. fázis óta minden rendszer a saját konténerében, saját adatbázissal fut;
+-- A régi modulsémák törlése (minden rendszer a saját konténerében, saját adatbázissal fut;
 -- a Supabase-ben csak a felhasználók maradnak: Auth, public.profiles, integrations, control_log).
 -- Mentés a törlés előtt: ../supabase-mentes-2026-11-02/ (semak.sql, adatok.sql).
 

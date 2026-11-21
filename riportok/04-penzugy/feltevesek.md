@@ -26,7 +26,7 @@
 | wattFutasKozben | 60 | saját | nem mért; hasonló gépekre másodlagos források 35–45 W-ot adnak, az Apple maximuma 140 W | az eredményre elhanyagolható hatású |
 | aramFtKwh | 155 | forrás | Privátbankár, KKV A1 árszabás kb. 155 Ft/kWh (a hatály nem egyértelmű) | az eredményre elhanyagolható hatású |
 | kiegeszitok | 150000 | saját | saját feltevés: szünetmentes táp, hálózat | szerverenként |
-| csucsOraArany | 0.3 | saját | saját feltevés: a napi futások 30%-a esik a csúcsórára | szervermérethez; a párhuzamos terhelést nem mértük (Ö4) |
+| csucsOraArany | 0.3 | saját | saját feltevés: a napi futások 30%-a esik a csúcsórára | szervermérethez; a csúcsóra aránya saját feltevés, a gép párhuzamos teljesítményét a terhelésmérés adja (05-osszehasonlitasok/14-terheles.md) |
 | tartalekLetszamtol | 25 | saját | saját feltevés | ettől a létszámtól tartalékszerver is van |
 | maradvanyErtek | 0.5 | saját | saját feltevés | a szerver újrahasznosítható része projektbukásnál |
 

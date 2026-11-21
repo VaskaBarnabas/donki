@@ -1,4 +1,4 @@
-// A háttérfigyelő eseményforrásai (18. fázis): a rendszerek saját üzenetsorai (pgmq) a rendszer PostgREST-jén, sorra
+// A háttérfigyelő eseményforrásai: a rendszerek saját üzenetsorai (pgmq) a rendszer PostgREST-jén, sorra
 // korlátozott kulccsal (sor_kliens szerepkör – a rendszer tábláit nem éri el). A figyelő az egyetlen fogyasztójuk:
 // olvasás láthatósági időkorláttal, archiválás csak sikeres feldolgozás után – így hiba esetén az üzenet az időkorlát
 // lejárta után újra előjön. A kulcsot a modell nem látja; a rendszeradatot a figyelő is MCP-n kéri.

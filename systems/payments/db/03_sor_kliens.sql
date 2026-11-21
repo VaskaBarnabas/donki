@@ -1,4 +1,4 @@
--- 18. fázis: a háttérfigyelő ezzel a szerepkörrel olvassa a rendszer eseménysorát (payment_events): CSAK az üzenetsort
+-- A háttérfigyelő ezzel a szerepkörrel olvassa a rendszer eseménysorát (payment_events): CSAK az üzenetsort
 -- (pgmq_public), a rendszer tábláit nem – a raktár sor_kliens szerepkörének mintájára. A hozzá tartozó kulcsot a
 -- stack:secrets állítja ki (PAYMENTS_SOR_KEY).
 create role sor_kliens nologin;

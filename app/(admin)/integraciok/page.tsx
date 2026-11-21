@@ -3,7 +3,7 @@ import { INTEGRALHATO, integraciok } from "@/lib/portal/integraciok";
 import { sajatSzerep } from "@/lib/portal/szerep";
 import { RendszerKartya } from "./rendszer-kartya";
 
-// Integrációs varázsló (16. fázis): a független rendszerek bekötése a portálhoz. Első belépéskor egy rendszer
+// Integrációs varázsló: a független rendszerek bekötése a portálhoz. Első belépéskor egy rendszer
 // sincs bekötve – az admin itt adja meg rendszerenként a címet és a hozzáférési kulcsot.
 
 export default async function IntegraciokOldal() {

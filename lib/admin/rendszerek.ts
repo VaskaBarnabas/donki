@@ -1,4 +1,4 @@
-// A portál szerveroldali hozzáférése a független rendszerekhez (backend-for-frontend). 16. fázis: minden hívás a
+// A portál szerveroldali hozzáférése a független rendszerekhez (backend-for-frontend). Minden hívás a
 // varázslóban bekötött integráción megy (lib/portal/integraciok.ts) – a portál egyik rendszer adatbázisához sem fér
 // hozzá közvetlenül, és a környezetében nincs rendszerkulcs. Csak bejelentkezett felhasználó hívhatja (a Supabase
 // munkamenete nélkül az integrációk sem olvashatók).

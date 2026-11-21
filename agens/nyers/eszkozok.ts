@@ -1,4 +1,4 @@
-// A „nyers” ágens eszközei (19. fázis, a mérés „eredeti esete”): interfészenként egy eszköz, MCP nélkül. A szállítást
+// A „nyers” ágens eszközei (a mérés „eredeti esete”: mit ér el az ágens integrációs réteg nélkül): interfészenként egy eszköz, MCP nélkül. A szállítást
 // az eszköz intézi (HTTP-hívás, SOAP POST, szöveges protokoll, a raktársornál küldés + a válasz megvárása a korrelációs
 // azonosítóval), és a kulcsot is a végrehajtó teszi a kérésbe – a modell nem látja. A kérés formáját, a mezőket, a
 // kódokat és a hibák jelentését a modellnek kell tudnia a legacy-docs/ leírásából (legacy_doc). Ez a méltányos határ:

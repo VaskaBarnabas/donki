@@ -1,4 +1,4 @@
-// 21. fázis, UCP-átjáró (Universal Commerce Protocol, 2026-04-08, REST-kötés): a kereskedői oldal. Külön folyamat, a portáltól
+// UCP-átjáró (Universal Commerce Protocol, 2026-04-08, REST-kötés): a kereskedői oldal. Külön folyamat, a portáltól
 // elválasztva; a rendszereket csak az MCP-n éri el (`ucp` szerepkör), az állapot az agens-db ucp sémájában.
 //
 //   GET  /.well-known/ucp                         felfedezés
@@ -12,6 +12,7 @@
 // Futtatás: npx tsx ucp/szerver.ts (vagy konténerben). Tesztmód: UCP_KONFORMANCIA=1 (lásd beallitas.ts).
 
 import express, { type NextFunction, type Request, type Response } from 'express'
+import { korlat } from '../agens/kozos/korlat'
 import { ALAP_URL, KONFORMANCIA, log, PORT, SHOPPING_URL } from './beallitas'
 import * as k from './kereskedo'
 import { boritek, platform, UcpHiba, uzletiProfil, type Platform } from './profil'
@@ -20,13 +21,24 @@ import { indit as vegrehajtoIndit } from './vegrehajto'
 
 const app = express()
 app.disable('x-powered-by')
+// Fordított proxy (TLS) mögött a kliens IP-je az X-Forwarded-For-ból: UCP_PROXY_UGRAS = a megbízható proxyk száma.
+if (Number(process.env.UCP_PROXY_UGRAS) > 0) app.set('trust proxy', Number(process.env.UCP_PROXY_UGRAS))
+
+// Kéréskorlát kliens-IP-nként (percenként); a felfedezés és az egészség-ellenőrzés kivétel. Konformancia-tesztmódban ki.
+const PERCENKENT = KONFORMANCIA ? 0 : Number(process.env.UCP_KERES_PERCENKENT ?? 120)
+app.use('/ucp', (req: Request, res: Response, next: NextFunction) => {
+  const k = korlat('ucp', req.ip ?? 'ismeretlen', PERCENKENT, 60_000)
+  if (k.ok) return next()
+  res.set('Retry-After', String(k.ujraMp))
+  hibaValasz(res, 429, 'rate_limited', `Túl sok kérés; próbáld újra ${k.ujraMp} másodperc múlva.`)
+})
 // a nyers törzs a Content-Digest ellenőrzéséhez kell
 app.use(express.json({ limit: '256kb', verify: (req, _res, buf) => void ((req as Request & { nyers?: Buffer }).nyers = Buffer.from(buf)) }))
 
 // ---------------------------------------------------------------- segédek
 
 function hibaValasz(res: Response, statusz: number, kod: string, szoveg: string, p: Platform | null = null) {
-  res.status(statusz).json({ ucp: boritek(p, 'error'), messages: [{ type: 'error', code: kod, content: szoveg, severity: statusz >= 500 ? 'recoverable' : 'unrecoverable' }] })
+  res.status(statusz).json({ ucp: boritek(p, 'error'), messages: [{ type: 'error', code: kod, content: szoveg, severity: statusz >= 500 || statusz === 429 ? 'recoverable' : 'unrecoverable' }] })
 }
 
 type Kezelo = (req: Request, p: Platform) => Promise<{ statusz: number; adat: unknown }>

@@ -1,4 +1,4 @@
-// A rendszerek vezérlése a portálból (15. fázis): a vezérlés magja (lib/rendszer/vezerles-mag.ts) admin
+// A rendszerek vezérlése a portálból: a vezérlés magja (lib/rendszer/vezerles-mag.ts) admin
 // jogosultság-ellenőrzéssel. Csak bejelentkezett, admin szerepkörű felhasználó (Supabase profiles) hívhatja.
 
 import 'server-only'

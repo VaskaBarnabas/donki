@@ -32,4 +32,4 @@ A dolgozat mérési és elemző riportjai, témánként. A számokat tartalmazó
 | | [20-ucp.md](05-osszehasonlitasok/20-ucp.md): Universal Commerce Protocol – a kereskedői oldal, a hivatalos konformancia-teszt eredménye | |
 | | A mért energiafogyasztás és a felhőmodell-összevetés döntés szerint nem készült; becslés a [tokenomikában](05-osszehasonlitasok/11-tokenomics.md) | |
 
-**Módszertan és terv:** [FAZIS19_TERV.md](../docs/FAZIS19_TERV.md) (a mérés), [FAZIS20_TERV.md](../docs/FAZIS20_TERV.md) (a javítási ciklus és a riportok).
+**Módszertan:** a mérés célját és felépítését az értékelő riport 0. szakasza írja le, a feladatokat a [feladatkatalógus](01-meres/feladatok.md), a javítási ciklust a [javitasok.md](01-meres/javitasok.md).

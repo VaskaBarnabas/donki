@@ -1,3 +1,5 @@
+// Egy fizetés a fizetési rendszer REST interfészén (Stripe Checkout, fillérben tárolt összeggel).
+
 import { notFound } from "next/navigation";
 import { RendszerHiany } from "@/components/admin/rendszer-hiany";
 import { Adatok, Allapot, Hivatkozas, Kod, OldalFejlec, Panel } from "@/components/admin/elemek";

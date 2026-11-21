@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- a füsttesztek típus nélküli JSON válaszokat vizsgálnak */
-// Közös segédek az MCP füsttesztekhez (13–14. fázis): saját szerverpéldány külön porton ideiglenes tokenekkel,
+// Közös segédek az MCP füsttesztekhez: saját szerverpéldány külön porton ideiglenes tokenekkel,
 // kliens szerepkörönként, eszközhívás kanonikus hibakiolvasással, ellenőrzés és naplóellenőrzés.
 
 import { spawn, type ChildProcess } from 'node:child_process'
@@ -11,7 +11,7 @@ import { hibaKiolvasas } from '../../mcp/kozos/hiba'
 import { adat, MCP_NATIV_KORNYEZET } from './rendszerek'
 
 export { env } from './rendszerek'
-/** Útválasztó adatkliens (15. fázis): .schema('mcp') → az MCP réteg saját adatbázisa, .schema('orders') → a rendeléskezelőé stb. */
+/** Útválasztó adatkliens (minden rendszernek saját adatbázisa van): .schema('mcp') → az MCP réteg saját adatbázisa, .schema('orders') → a rendeléskezelőé stb. */
 export const supabase = adat()
 
 export const ROLES = ['viewer', 'sales', 'logistics', 'finance', 'sales_manager'] as const

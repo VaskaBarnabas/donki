@@ -3,6 +3,10 @@
 // A kedvezmények egymás után, szorzatként érvényesülnek; a tétel nettó értéke egész forintra kerekít.
 // Pontos (BigInt) számolás bázispontokban, hogy ne legyen lebegőpontos kerekítési hiba.
 
+/**
+ * E fölötti összkedvezménynél az ajánlat vezetői jóváhagyásra vár. Ez a mérvadó érték: az MCP sales szerver ugyanezt a
+ * számot csak tartaléknak tartja (mcp/servers/sales/lekepezes.ts), ha a válaszból hiányozna – módosításkor ott is.
+ */
 export const JOVAHAGYASI_LIMIT_PCT = 15
 
 export type ArazandoTetel = {

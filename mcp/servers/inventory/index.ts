@@ -1,4 +1,4 @@
-// Az `inventory` domain MCP szerver (14. fázis): készlet termékkódon – a háttérben a katalógus fordít raktári
+// Az `inventory` domain MCP szerver: készlet termékkódon – a háttérben a katalógus fordít raktári
 // cikkszámra, és a raktár üzenetsorán (pgmq) kérdez. A cikkszám és az epoch idő soha nem jut ki.
 // A foglalás, a kiadás és a feloldás szándékosan nincs kiajánlva: azok a rendelési folyamat belső lépései.
 // Futtatás: npm run mcp:inventory (http://127.0.0.1:3203/mcp) vagy npx tsx mcp/servers/inventory/index.ts --stdio

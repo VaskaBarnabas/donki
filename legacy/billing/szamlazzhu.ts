@@ -1,4 +1,4 @@
-// A számlázó kapcsolata a Számlázz.hu-val, a Számla Agent API-n (16. fázis). A bizonylatok GAZDÁJA a Számlázz.hu:
+// A számlázó kapcsolata a Számlázz.hu-val, a Számla Agent API-n. A bizonylatok GAZDÁJA a Számlázz.hu:
 // minden díjbekérő, számla és sztornó ott jön létre, a számlázó saját adatbázisa csak hivatkozást és a
 // szinkron állapotát tartja – így a portálon és a Számlázz.hu felületén ugyanaz látszik.
 // Dokumentáció: https://docs.szamlazz.hu/agent (XSD-k: https://www.szamlazz.hu/szamla/docs/xsds/…)

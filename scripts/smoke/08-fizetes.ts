@@ -1,5 +1,5 @@
 /**
- * 8. fázis füstteszt: fizetés (REST + Stripe webhook), Stripe teszt módban.
+ * Füstteszt: fizetés (REST + Stripe webhook), Stripe teszt módban.
  * A sikeres/sikertelen fizetést a Stripe CLI szimulálja a saját Checkout Sessionünkön (tesztkártyával),
  * a valódi események a `stripe listen`-en keresztül érkeznek a webhookhoz.
  *
@@ -14,7 +14,7 @@ import { raktarHivas } from '../../legacy/orders/raktar-hivas'
 import { fizetettSzamla, sztornozottSzamla, tesztVevo, ujSzamla } from './bizonylatok'
 import { adat, env, psqlFuttat, URL } from './rendszerek'
 
-const supabase = adat() // a .schema(x) a séma tulajdonos rendszeréhez megy (15. fázis)
+const supabase = adat() // a .schema(x) a séma tulajdonos rendszeréhez megy (minden rendszernek saját adatbázisa van)
 const stripe = new Stripe(env.STRIPE_SECRET_KEY)
 const RABA = '10000000-0000-4000-8000-000000000015'
 
@@ -94,7 +94,7 @@ async function fizetesEsemenyek(paymentId: string) {
 }
 
 async function main() {
-  console.log(`8. fázis füstteszt – fizetés (${URL.payments}/api/legacy/payments)\n`)
+  console.log(`Füstteszt – fizetés (${URL.payments}/api/legacy/payments)\n`)
 
   // ---------------------------------------------------------------- REST hibák („modern” stílus)
   // a hibautakhoz saját bizonylatok (nem a seedeltek): fizetett számla, sztornó, kiállított (nem díjbekérő) számla
@@ -185,7 +185,7 @@ async function main() {
   check('webhook (checkout.session.expired) → EXPIRED', await var_('webhook', async () => (await statusz(f3.id)) === 'EXPIRED'), null)
   check('payment_events: payment.expired', (await fizetesEsemenyek(f3.id)).some((e) => e.type === 'payment.expired'), null)
 
-  // ---------------------------------------------------------------- elmaradt lejárati webhook: az egyeztetés veszi át (17. fázis, L6)
+  // ---------------------------------------------------------------- elmaradt lejárati webhook: az egyeztetés veszi át
   const f4 = (await fizetesApi('POST', '', { invoiceRef: await ujDijbekero() })).body as Fizetes
   await stripe.checkout.sessions.expire(f4.stripeSessionId)
   await var_('webhook', async () => (await statusz(f4.id)) === 'EXPIRED')

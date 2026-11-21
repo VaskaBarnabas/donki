@@ -1,3 +1,6 @@
+// Egy termék a katalógusban, az ügyfélcsoportonkénti árral (a katalógus price_for függvénye számolja, hogy a
+// kedvezményszabály egy helyen legyen). A listaár és az aktív állapot módosítása szerepkörhöz kötött.
+
 import { notFound } from "next/navigation";
 import { RendszerHiany } from "@/components/admin/rendszer-hiany";
 import { crm as crmRendszer } from "@/lib/admin/rendszerek";

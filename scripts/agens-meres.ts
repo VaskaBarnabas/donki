@@ -1,5 +1,5 @@
 /**
- * Ágens-mérés (17. fázis, 0. lépés; a 19. fázisban bővül): ugyanazok a csak olvasó kérések több modellel, ismételve.
+ * Ágens-mérés (az első modellválasztás alapja; a teljes értékelés a scripts/ertekeles/ alatt van): ugyanazok a csak olvasó kérések több modellel, ismételve.
  * Kérésenként: a front-desk a jó szakágenshez irányított-e, a szakágens a várt eszközt hívta-e a várt paraméterrel
  * (az MCP naplójából, mcp.tool_calls.agent_run_id), kész lett-e, mennyi idő és token kellett.
  *

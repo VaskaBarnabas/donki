@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- a füstteszt típus nélküli JSON válaszokat vizsgál */
 /**
- * 14. fázis elfogadási tesztje: a teljes order-to-cash folyamat KIZÁRÓLAG MCP eszközökkel, mind az öt domain
+ * Elfogadási teszt: a teljes order-to-cash folyamat KIZÁRÓLAG MCP eszközökkel, mind az öt domain
  * szerveren, a szerepkörhöz illő tokenekkel – egyetlen legacy hívás nélkül. Két lépés történik az MCP-n kívül,
  * mert a valóságban sem a cég rendszere végzi: a fuvarozó kézbesít, és a vevő bankkártyával fizet (Stripe teszt).
  * A végén: minden válasz kanonikus (nincs legacy formátum), és minden hívás naplózva van.
@@ -38,7 +38,7 @@ function stripeCli(args: string[]) {
 }
 
 async function main() {
-  console.log('14. fázis – order-to-cash kizárólag MCP eszközökkel (5 szerver)')
+  console.log('order-to-cash kizárólag MCP eszközökkel (5 szerver)')
   const kezdet = Date.now()
   const kezdetIso = new Date().toISOString()
   await mcpSemaEllenorzes()
@@ -103,7 +103,7 @@ async function main() {
     const link = (await mcp('finance', 'finance', 'create_payment_link', { documentNo, idempotencyKey: randomUUID() })).data.payment
     check(`create_payment_link → ${link?.amount?.amount} Ft = a díjbekérő bruttója, Stripe TESZT checkout`, link?.amount?.amount === doc.total.amount && /cs_test_/.test(link.checkoutUrl), link)
     check(
-      // a Számlázz.hu (a gazda, 16. fázis) a forintos bizonylatot egész forintra kerekíti
+      // a Számlázz.hu (a gazda) a forintos bizonylatot egész forintra kerekíti
       `a díjbekérő bruttója = az ajánlat nettója × 1,27, egész forintra (${q.totalNet.amount} × 1,27 ≈ ${doc.total.amount})`,
       Math.abs(Math.round(Number(q.totalNet.amount) * 1.27) - Number(doc.total.amount)) < 0.01,
       { net: q.totalNet, gross: doc.total }

@@ -1,5 +1,5 @@
 /**
- * 20. fázis, tokenomika: miből áll egy szakágens modellhívásának bemenete? Az Ollama számolja meg a tokeneket
+ * Tokenomika: miből áll egy szakágens modellhívásának bemenete? Az Ollama számolja meg a tokeneket
  * (rendszerutasítás, eszközleírás teljes sémával, opcionális paraméterleírás nélkül, minden paraméterleírás nélkül). A modell nem generál érdemben (num_predict = 1).
  * Előfeltétel: npm run stack:up, Ollama. Futtatás: npx tsx scripts/riportok/tokenomics-bontas.ts
  * Kimenet: riportok/05-osszehasonlitasok/adatok/tokenomics-bontas.json

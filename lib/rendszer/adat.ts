@@ -1,5 +1,5 @@
-// Adatelérés a független rendszerekben (15. fázis): minden rendszer a SAJÁT adatbázisát éri el, a mellette futó
-// belső PostgREST-en keresztül, a saját JWT-titkával. A Supabase-ben a modulok adatai többé nincsenek.
+// Adatelérés a független rendszerekben: minden rendszer a SAJÁT adatbázisát éri el, a mellette futó
+// belső PostgREST-en keresztül, a saját JWT-titkával. A Supabase-ben csak a felhasználók vannak, a modulok adatai nem.
 //
 //   createServiceClient()  – a rendszer saját adatbázisa   (RENDSZER_DB_URL, RENDSZER_DB_JWT_SECRET)
 //   crmKliens()            – a CRM és katalógus hivatalos PostgREST interfésze (CRM_API_URL, CRM_API_KEY)

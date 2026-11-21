@@ -1,0 +1,73 @@
+# Éles felülírás a docker-compose.yml-hez. A fejlesztői változat minden belső szolgáltatást kivezet a gépre
+# (127.0.0.1), mert ott a portál, az ágens és a füsttesztek natívan futnak. Élesben a portál (benne az ágens és a
+# háttérfigyelő) is konténerben fut, így a gépre csak a két nyilvános belépési pont kerül, azok is csak 127.0.0.1-re:
+# elé TLS-t végző fordított proxy kerül (pl. Caddy, nginx).
+#   portál        127.0.0.1:3000   a felhasználók felülete
+#   UCP-átjáró    127.0.0.1:4110   a vásárló ágensek (/.well-known/ucp)
+#   fizetés       127.0.0.1:4104   csak a Stripe webhook útvonala legyen a proxyn kiengedve (/api/legacy/payments/webhook)
+#   számlázó      127.0.0.1:4103   csak a PDF-tárhely aláírt linkjei legyenek kiengedve (TARHELY_PUBLIC_URL)
+# Minden más (adatbázisok, PostgREST-ek, a rendszerek, Flowable, MCP, docker-proxy) csak a belső hálózaton érhető el.
+#
+# Indítás:
+#   docker compose --env-file .env.local --env-file .env.stack -f docker-compose.yml -f docker-compose.prod.yml \
+#     --profile portal up -d --build
+# A helyi modell (Ollama) a gépen fut: a konténerből a host.docker.internal címen érhető el, ehhez az Ollamának a
+# Docker hídhálózatán is figyelnie kell (OLLAMA_HOST), vagy AGENS_MODEL_URL-lel másik címre irányítható.
+
+services:
+  crm-api: { ports: !reset [] }
+  quote-rest: { ports: !reset [] }
+  quote: { ports: !reset [] }
+  orders-rest: { ports: !reset [] }
+  orders: { ports: !reset [] }
+  flowable: { ports: !reset [] }
+  inventory-api: { ports: !reset [] }
+  inventory: { ports: !reset [] }
+  billing-rest: { ports: !reset [] }
+  billing:
+    environment:
+      TARHELY_PUBLIC_URL: ${TARHELY_PUBLIC_URL:?élesben kötelező a PDF-linkek nyilvános címe (https://…)}
+  payments-rest: { ports: !reset [] }
+  payments:
+    environment:
+      PORTAL_PUBLIC_URL: ${PORTAL_PUBLIC_URL:?élesben kötelező a portál nyilvános címe (https://…)}
+  support-rest: { ports: !reset [] }
+  support: { ports: !reset [] }
+  agens-db: { ports: !reset [] }
+  mcp-rest: { ports: !reset [] }
+  mcp-orders: { ports: !reset [] }
+  mcp-sales: { ports: !reset [] }
+  mcp-inventory: { ports: !reset [] }
+  mcp-finance: { ports: !reset [] }
+  mcp-support: { ports: !reset [] }
+  docker-proxy: { ports: !reset [] }
+
+  ucp-gateway:
+    environment:
+      UCP_ALAP_URL: ${UCP_ALAP_URL:?élesben kötelező az átjáró nyilvános HTTPS címe}
+      UCP_KONFORMANCIA: "0"
+      UCP_FEJLESZTES: "0"
+
+  # A portál élesben az ágenst és a háttérfigyelőt is futtatja (fejlesztéskor ezek a natív `npm run dev`-ben futnak).
+  portal:
+    environment:
+      AGENS_FIGYELO: ${AGENS_FIGYELO:-be}
+      AGENS_DB_URL: postgres://agens_app:${AGENS_APP_DB_PASSWORD}@agens-db:5432/postgres
+      AGENS_MODEL: ${AGENS_MODEL:-donki-gemma-e4b}
+      AGENS_MODEL_URL: ${AGENS_MODEL_URL:-http://host.docker.internal:11434}
+      # a portál a bejelentkezett felhasználó szerepkörének tokenjével hív (a modell a tokent nem látja)
+      MCP_TOKENS: ${MCP_TOKENS}
+      MCP_ORDERS_URL: http://mcp-orders:3201/mcp
+      MCP_SALES_URL: http://mcp-sales:3202/mcp
+      MCP_INVENTORY_URL: http://mcp-inventory:3203/mcp
+      MCP_FINANCE_URL: http://mcp-finance:3204/mcp
+      MCP_SUPPORT_URL: http://mcp-support:3205/mcp
+      # a háttérfigyelő csak az eseménysorokat olvassa (sor_kliens kulcsok)
+      ORDERS_SOR_URL: http://orders-rest:3000
+      ORDERS_SOR_KEY: ${ORDERS_SOR_KEY}
+      PAYMENTS_SOR_URL: http://payments-rest:3000
+      PAYMENTS_SOR_KEY: ${PAYMENTS_SOR_KEY}
+      INVENTORY_SOR_URL: http://inventory-api:3000
+      INVENTORY_API_KEY: ${INVENTORY_API_KEY}
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    depends_on: [docker-proxy, agens-db, mcp-orders, mcp-sales, mcp-inventory, mcp-finance, mcp-support]

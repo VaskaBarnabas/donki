@@ -1,4 +1,4 @@
-// A `support` domain MCP szerver (14. fázis): hibajegyek, garancia, csere és javítás (RMA) – a Helpdesk SOAP
+// A `support` domain MCP szerver: hibajegyek, garancia, csere és javítás (RMA) – a Helpdesk SOAP
 // szolgáltatás fölött. A vevő itt customerId (a SOAP adószámot vár), a rendelés RND-…, a csereáru termékkód.
 // A hibajegy leírása az ügyféltől jön: a kimenetben megbízhatatlan szövegként jelölve (prompt injection ellen).
 // Futtatás: npm run mcp:support (http://127.0.0.1:3205/mcp) vagy npx tsx mcp/servers/support/index.ts --stdio

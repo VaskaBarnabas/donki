@@ -1,4 +1,4 @@
-// A szakágensek (17. fázis): mindegyik csak a saját MCP szervereinek eszközeit látja (kevesebb eszközleírás → kevesebb
+// A szakágensek: mindegyik csak a saját MCP szervereinek eszközeit látja (kevesebb eszközleírás → kevesebb
 // token és kevesebb rossz választás egy kisebb modellnél), a saját skilljeivel. Az utasítások angolul vannak (az
 // eszközleírások is), a felhasználónak az ágens magyarul válaszol (kommunikacios-stilus skill, mindig betöltve).
 
@@ -22,7 +22,7 @@ export type AgensDef = {
   /** a portál helyi eszközeivel dolgozik (a felhasználó munkamenetével), nem MCP-vel – parancssorból nem érhető el */
   helyi?: true
   /**
-   * 19. fázis, a mérés „eredeti esete”: az ágens a nyers legacy interfészeket kapja (agens/nyers/), MCP nélkül. Csak a
+   * A mérés „eredeti esete” (az MCP réteg nélküli összevetés alapja): az ágens a nyers legacy interfészeket kapja (agens/nyers/), MCP nélkül. Csak a
    * mérőfuttató indítja (előre megadott szakágensként); a front-desk soha nem kínálja fel, a portálból nem érhető el.
    */
   nyers?: true

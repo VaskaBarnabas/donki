@@ -1,4 +1,4 @@
-// Az ágens gráfja (17. fázis, LangGraph.js):
+// Az ágens gráfja (LangGraph.js):
 //
 //   START → frontdesk ─(visszakérdez)──────────────────────────────► END
 //              │ (melyik szakágens + önálló feladat)
@@ -13,9 +13,9 @@
 //   előtt megáll (interrupt), és csak a felhasználó döntése után megy tovább. Folytatáskor a LangGraph ezt a
 //   csomópontot futtatja újra – benne nincs mellékhatás –, a végrehajtás az `eszkozok` csomópontban, utána történik.
 // - Az állapotot minden lépés után a checkpointer menti (Postgres, agens-db), így egy megállított beszélgetés később,
-//   másik folyamatból is folytatható (18. fázis: webes jóváhagyás).
+//   másik folyamatból is folytatható (a jóváhagyás a weboldalon, egy későbbi kérésben érkezik).
 // - A futásidejű környezet (modell, MCP-kapcsolat, napló) a `context`-ben jön, nem kerül a mentett állapotba.
-// - Háttér-mód (18. fázis, a háttérfigyelő elemzése): a szakágens előre adott (a front-desk kimarad), és a gráf nem áll
+// - Háttér-mód (a háttérfigyelő elemzése): a szakágens előre adott (a front-desk kimarad), és a gráf nem áll
 //   meg jóváhagyásra – nincs kitől kérdezni –, hanem minden író hívást elutasít. (A figyelő `monitor` szerepköre az
 //   MCP-n amúgy sem írhat; ez a második kapu.)
 
@@ -39,7 +39,7 @@ export type Kornyezet = {
   naplo: Naplo
 }
 
-/** A jóváhagyásra váró hívás – ezt kapja a felhasználó (parancssor, 18. fázisban a weboldal). */
+/** A jóváhagyásra váró hívás – ezt kapja a felhasználó (parancssor vagy a weboldal). */
 export type JovahagyasKeres = { id: string; eszkoz: string; cim: string; kockazat: string; bemenet: Record<string, unknown>; agens: AgensNev }
 
 export const Allapot = Annotation.Root({

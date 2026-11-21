@@ -1,4 +1,4 @@
--- 21. fázis: Universal Commerce Protocol (UCP) – a kereskedői oldal állapota (docs/FAZIS21_TERV.md).
+-- Universal Commerce Protocol (UCP) – a kereskedői oldal állapota.
 -- Az átjáró (ucp/) írja, a portál „UCP-rendelések” oldala olvassa, és itt rögzíti az emberi jóváhagyást.
 -- Meglévő adatbázisra: docker exec -i donki-agens-db-1 psql -U postgres < systems/agens/db/14_ucp.sql
 

@@ -1,3 +1,5 @@
+// Rendelések a rendeléskezelő régi HTTP homlokzatán, a saját formátumában (RND-sorszám, állapotkód).
+
 import { AllapotFelirattal, Hivatkozas, Kod, Mezo, OldalFejlec, SzuroUrlap, Ures, Valaszto } from "@/components/admin/elemek";
 import { RendszerHiany } from "@/components/admin/rendszer-hiany";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";

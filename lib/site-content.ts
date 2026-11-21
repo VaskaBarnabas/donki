@@ -1,7 +1,5 @@
-// Statikus leíró tartalom a nyitó- és az admin kezdőoldalhoz.
-// Fázis lezárásakor a COMPLETED_PHASE értékét növelni kell.
-
-export const COMPLETED_PHASE = 11;
+// Statikus leíró tartalom a nyitóoldalhoz: a modulok, a rajtuk átfutó order-to-cash folyamat és a szándékos
+// heterogenitás (minden modul a saját „korának” interfészével, azonosító- és pénzformátumával).
 
 export type ModuleInfo = {
   name: string;
@@ -9,7 +7,6 @@ export type ModuleInfo = {
   protocol: string;
   endpoint: string;
   idExample: string;
-  phase: number;
   href: string;
 };
 
@@ -21,7 +18,6 @@ export const MODULES: ModuleInfo[] = [
     protocol: "PostgREST",
     endpoint: "/rest/v1 · Accept-Profile: crm",
     idExample: "UUID",
-    phase: 2,
   },
   {
     name: "Termékkatalógus",
@@ -30,7 +26,6 @@ export const MODULES: ModuleInfo[] = [
     protocol: "PostgREST + RPC",
     endpoint: "/rest/v1/rpc/price_for",
     idExample: "TK-00042",
-    phase: 2,
   },
   {
     name: "Raktár",
@@ -39,7 +34,6 @@ export const MODULES: ModuleInfo[] = [
     protocol: "pgmq üzenetsor",
     endpoint: "inventory_commands → inventory_replies",
     idExample: "4711",
-    phase: 3,
   },
   {
     name: "Ajánlatmotor",
@@ -48,7 +42,6 @@ export const MODULES: ModuleInfo[] = [
     protocol: "JSON-RPC 2.0",
     endpoint: "POST /api/legacy/quote-rpc",
     idExample: "AJ-2026-0042",
-    phase: 4,
   },
   {
     name: "Számlázás",
@@ -57,7 +50,6 @@ export const MODULES: ModuleInfo[] = [
     protocol: "Egyedi szöveges protokoll",
     endpoint: "POST /api/legacy/billing (text/plain)",
     idExample: "SZ-2026-000187",
-    phase: 5,
   },
   {
     name: "Rendelések",
@@ -66,7 +58,6 @@ export const MODULES: ModuleInfo[] = [
     protocol: "Flowable BPMN + HTTP",
     endpoint: "/api/legacy/orders/…",
     idExample: "RND-100045",
-    phase: 7,
   },
   {
     name: "Fizetés",
@@ -75,7 +66,6 @@ export const MODULES: ModuleInfo[] = [
     protocol: "REST + webhook",
     endpoint: "/api/legacy/payments",
     idExample: "cs_test_…",
-    phase: 8,
   },
   {
     name: "Ügyfélszolgálat",
@@ -84,23 +74,7 @@ export const MODULES: ModuleInfo[] = [
     protocol: "SOAP 1.1",
     endpoint: "POST /api/legacy/support/soap (+ ?wsdl)",
     idExample: "HJ-000321",
-    phase: 9,
   },
-];
-
-export const PHASES: { n: number; title: string }[] = [
-  { n: 1, title: "Alapok – sémák, sorok, cron jobok, seed" },
-  { n: 2, title: "CRM + katalógus" },
-  { n: 3, title: "Raktár – worker, DLQ, figyelmeztetések" },
-  { n: 4, title: "Ajánlatmotor" },
-  { n: 5, title: "Számlázás (mock)" },
-  { n: 6, title: "Flowable alapok" },
-  { n: 7, title: "Rendelések – BPMN, motor-végpontok, homlokzat" },
-  { n: 8, title: "Fizetés" },
-  { n: 9, title: "Ügyfélszolgálat SOAP" },
-  { n: 10, title: "Admin felület" },
-  { n: 11, title: "Legacy dokumentáció + order-to-cash füstteszt" },
-  { n: 12, title: "(Opcionális) TCP wrapper a számlázó protokollhoz" },
 ];
 
 export const ORDER_TO_CASH = [

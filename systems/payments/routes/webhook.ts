@@ -18,9 +18,9 @@ export async function POST(req: Request) {
   let event
   try {
     event = stripe().webhooks.constructEvent(nyers, alairas, titok)
-  } catch (e) {
+  } catch {
     return Response.json(
-      { error: { type: 'signature_verification_failed', message: e instanceof Error ? e.message : 'Invalid signature' } },
+      { error: { type: 'signature_verification_failed', message: 'Invalid signature' } },
       { status: 400 }
     )
   }

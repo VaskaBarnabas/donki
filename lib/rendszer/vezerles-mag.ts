@@ -1,4 +1,4 @@
-// A független rendszerek vezérlésének magja (15. fázis): állapot, ki/be kapcsolás, napló – jogosultság-ellenőrzés
+// A független rendszerek vezérlésének magja: állapot, ki/be kapcsolás, napló – jogosultság-ellenőrzés
 // NÉLKÜL. A portál csak a lib/admin/vezerles.ts-en át hívja (admin ellenőrzéssel); a füstteszt közvetlenül.
 // A Docker API-t a docker-socket-proxy-n át éri el (DOCKER_PROXY_URL), amely csak a konténerlistát, -állapotot,
 // -statisztikát, -naplót és a start/stop/restart műveletet engedi. Művelet csak a donki.system címkés konténereken

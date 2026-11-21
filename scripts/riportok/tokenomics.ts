@@ -1,5 +1,5 @@
 /**
- * 20. fázis, tokenomika: token-költség és válaszidő a végrehajtási ciklusok mentén, az ertekeles.futas és agens.lepes alapján.
+ * Tokenomika: token-költség és válaszidő a végrehajtási ciklusok mentén, az ertekeles.futas és agens.lepes alapján.
  * Egy futás ciklusai: a modellhívások sorrendben (1. a front-desk, utána a szakágens körei).
  * Futtatás: npx tsx scripts/riportok/tokenomics.ts [--alap 2026-11-07-javitott] [--opt tokenomics-elozmeny,tokenomics-semamind,tokenomics-mind]
  * Kimenet: riportok/05-osszehasonlitasok/adatok/tokenomics-tablazatok.md és tokenomics-ciklus.csv

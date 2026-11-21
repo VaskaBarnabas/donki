@@ -1,5 +1,5 @@
 /**
- * 19. fázis füstteszt (modell nélkül): a mérés eszközeinek ellenőrzése, mielőtt bármelyik modell futna.
+ * Füstteszt (modell nélkül): a mérés eszközeinek ellenőrzése, mielőtt bármelyik modell futna.
  *   1. a nyers eszközök: minden interfészen egy olvasó hívás; az írás/olvasás minősítése; a kulcs nem jut a modellhez;
  *   2. a nyers ágens a gráfban: előre megadott szakágensként fut, a front-desk soha nem kínálja fel, írásnál megáll
  *      jóváhagyásra (hívásonkénti kockázat), olvasásnál nem;

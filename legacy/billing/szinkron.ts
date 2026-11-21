@@ -1,4 +1,4 @@
-// A számlázó saját bizonylatai és a Számlázz.hu (a gazda) összehangolása (16. fázis).
+// A számlázó saját bizonylatai és a Számlázz.hu (a gazda) összehangolása.
 //   mesterbe()       – egy saját bizonylat kiállítása a Számlázz.hu-ban; a gazda összege felülírja a sajátot
 //   egyeztetes()     – minden bizonylat összevetése a gazdával (bruttó, fizetettség); eltérésnél jelölés
 //   atvezetes()      – a még nem szinkronizált (pl. seedelt) bizonylatok egyszeri átvitele, sorrendhelyesen

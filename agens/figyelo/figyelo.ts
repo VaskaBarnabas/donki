@@ -1,4 +1,4 @@
-// A háttérfigyelő (18. fázis, docs/FAZIS18_TERV.md): eseményvezérelt kivételkezelő. Három kör fut, egymástól függetlenül:
+// A háttérfigyelő: eseményvezérelt kivételkezelő. Három kör fut, egymástól függetlenül:
 //
 //   események   (15 mp)  a rendszerek eseménysorai → szabályok (J1–J3, J5) → jelzés / magától lezárás
 //   időzített   (10 perc) MCP-lekérdezések a monitor szerepkörrel (J4, J6–J9) és a nyitott jelzések lezárása

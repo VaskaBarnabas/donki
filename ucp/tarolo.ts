@@ -1,4 +1,4 @@
-// 21. fázis, UCP-átjáró: az állapot az agens-db ucp sémájában (systems/agens/db/14_ucp.sql).
+// UCP-átjáró: az állapot az agens-db ucp sémájában (systems/agens/db/14_ucp.sql).
 
 import { createHash } from 'node:crypto'
 import { db } from '../agens/kozos/naplo'

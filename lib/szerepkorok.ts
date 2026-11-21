@@ -1,4 +1,4 @@
-// A hat szerepkör és a műveletek jogosultsági mátrixa (16. fázis) – közös forrás a portál számára, az MCP eszközök
+// A hat szerepkör és a műveletek jogosultsági mátrixa – közös forrás a portál számára, az MCP eszközök
 // szerepköreivel azonos tartalommal (mcp/servers/*/index.ts: roles). Az admin mindent megtehet; az olvasás mindenkinek szabad.
 
 export const SZEREPKOROK = ['viewer', 'sales', 'logistics', 'finance', 'sales_manager', 'admin'] as const

@@ -212,6 +212,8 @@ async function startRma(p: Record<string, unknown>): Promise<XmlObjektum> {
   if (tipus === 'CSERE') {
     const v = await raktarParancs({ cmd: 'FOGLAL', cikk, db: 1, ref: rma.id })
     if (v?.status !== 'OK') {
+      // kompenzáló lépés: a helpdesk és a raktár között nincs közös tranzakció, ezért a sikertelen foglalás után az
+      // imént beírt RMA-t töröljük – különben egy foglalás nélküli, „nyitott” csere maradna, ami új RMA-t is blokkolna
       await supabase.schema('support').from('rma').delete().eq('id', rma.id)
       throw new HdHiba(v?.hibakod === 'R-03' ? 'HD-409' : 'HD-500')
     }

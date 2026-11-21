@@ -1,5 +1,5 @@
 /**
- * 11. fázis: teljes order-to-cash füstteszt – ajánlattól a lezárásig, majd garancia.
+ * Teljes order-to-cash füstteszt – ajánlattól a lezárásig, majd garancia.
  * Egyetlen rendelés halad át az összes modulon, mindegyik a saját interfészén:
  *   JSON-RPC (ajánlat) → HTTP homlokzat + Flowable BPMN (rendelés) → pgmq (raktár) → szöveges protokoll (számla)
  *   → REST + Stripe webhook (fizetés) → SzámlaBridge → Számlázz.hu tesztszámla → SOAP (ügyfélszolgálat)
@@ -12,7 +12,7 @@ import { PDFDocument } from 'pdf-lib'
 import { raktarHivas } from '../../legacy/orders/raktar-hivas'
 import { adat, env, URL } from './rendszerek'
 
-const supabase = adat() // a .schema(x) a séma tulajdonos rendszeréhez megy (15. fázis)
+const supabase = adat() // a .schema(x) a séma tulajdonos rendszeréhez megy (minden rendszernek saját adatbázisa van)
 const BAKONY = { id: '10000000-0000-4000-8000-000000000003', adoszam: '32038523-2-19' } // KIEMELT
 const TERMEK = 'TK-00001' // raktári cikk: 4701
 const DB = 12
@@ -97,7 +97,7 @@ async function var_(nev: string, felt: () => Promise<boolean>, maxMp = 120) {
 }
 
 async function main() {
-  console.log(`11. fázis – teljes order-to-cash füstteszt (független rendszerek)`)
+  console.log(`teljes order-to-cash füstteszt (független rendszerek)`)
   const kezdet = Date.now()
 
   // ---------------------------------------------------------------- 1. ajánlat (JSON-RPC)
@@ -134,7 +134,7 @@ async function main() {
   check(`díjbekérő ${szamla}: ${leker[3]} Ft, határidő ${leker[4]}, FIZETVE|N`, inv.data?.state === 'SZAMLAZVA' && /^DB-/.test(szamla) && leker[0] === 'OK' && leker[6] === 'N', { inv, leker })
   const pdfLink = (await szamlazo(`SZAMLA|PDF|${szamla}`)).slice(3)
   const pdf = await PDFDocument.load(new Uint8Array(await (await fetch(pdfLink)).arrayBuffer()))
-  // a PDF a 16. fázis óta a Számlázz.hu-é (a gazdáé): a mi sorszámunk helyett a Számlázz.hu sorszáma (D-TST-…) azonosítja
+  // a PDF a Számlázz.hu-é (a gazdáé): a mi sorszámunk helyett a Számlázz.hu sorszáma (D-TST-…) azonosítja
   const szamlazzSzam = (await szamlazo(`SZAMLA|ADATLAP|${szamla}`)).split('|')[20]
   check(`díjbekérő PDF letölthető, a Számlázz.hu-ban: ${szamlazzSzam}`, pdf.getPageCount() >= 1 && /^D-TST-/.test(szamlazzSzam ?? ''), { szamlazzSzam, oldalak: pdf.getPageCount() })
 

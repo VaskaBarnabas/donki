@@ -1,6 +1,6 @@
 "use server";
 
-// Szerepkör módosítása (16. fázis): a Supabase public.szerepkor_beallitas függvénye maga is ellenőrzi, hogy a hívó
+// Szerepkör módosítása: a Supabase public.szerepkor_beallitas függvénye maga is ellenőrzi, hogy a hívó
 // admin-e, és hogy a saját admin szerepkörét nem veszi-e el – a portálnak nem kell hozzá a Supabase service kulcsa.
 
 import { revalidatePath } from "next/cache";

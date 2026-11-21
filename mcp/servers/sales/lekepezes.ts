@@ -6,6 +6,11 @@ import { Money, money, NextAction } from '../../kozos/kanonikus'
 import { CUSTOMER_GROUPS, ugyfelcsoport, type Termek, type Vevo } from '../../kozos/torzsadat'
 import { RENDSZER, RpcHibaValasz, type LegacyAjanlat } from './adapter'
 
+/**
+ * A kedvezmény-jóváhagyás határa, csak tartalékként: a mérvadó érték az ajánlatmotoré (legacy/quote/pricing.ts), és
+ * a válaszában (approvalRequired, approvalLimitPct) érkezik. Az MCP réteg nem importálhat a legacy kódból (külön
+ * rendszer, külön konténer), ezért itt másolat – a kettőnek egyeznie kell.
+ */
 export const JOVAHAGYASI_LIMIT_PCT = 15
 
 // ---------------------------------------------------------------- azonosítók
@@ -64,6 +69,8 @@ export function termek(t: Termek, kategoriak: Map<string, string>, vevoAr: { pri
   return {
     sku: t.code,
     name: t.name,
+    // egy új, még le nem képezett katalóguskategória ne tegye használhatatlanná a terméket: a legáltalánosabb
+    // kanonikus kategóriát kapja, a categoryLabel pedig a katalógus saját nevét mutatja, így az eltérés látszik
     category: (KATEGORIA[t.category_id] ?? 'office_supplies') as (typeof CATEGORIES)[number],
     categoryLabel: kategoriak.get(t.category_id) ?? t.category_id,
     listPrice: money(t.list_price),

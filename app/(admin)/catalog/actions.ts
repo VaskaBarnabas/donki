@@ -1,6 +1,6 @@
 "use server";
 
-// Katalógus: a CRM és katalógus rendszer PostgREST interfészén, a portál hozzáférésével – csak bejelentkezett felhasználónak (15. fázis).
+// Katalógus: a CRM és katalógus rendszer PostgREST interfészén, a portál hozzáférésével – csak bejelentkezett felhasználónak.
 
 import { jogHiany } from "@/lib/portal/szerep";
 import { revalidatePath } from "next/cache";

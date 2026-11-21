@@ -1,4 +1,4 @@
-// Üzemeltetési végpont a sorokat birtokló rendszereken (16. fázis): betekintés a saját üzenetsorba
+// Üzemeltetési végpont a sorokat birtokló rendszereken (a portál sorpaneljéhez): betekintés a saját üzenetsorba
 //   GET /ops/sor/<név>[?archiv=1]  → a legutóbbi 50 üzenet (csak olvassa a sortáblát, nem pgmq.read: nem növeli a read_ct-t)
 // Hozzáférés: X-Ops-Key fejléc = a rendszer integrációs kulcsa (amit a portál varázslójában is megadnak).
 
@@ -20,7 +20,12 @@ export function sorBetekintes(sema: string, kulcsValtozo: string): Handler {
     const nev = String((await params).nev)
     const archiv = new URL(req.url).searchParams.get('archiv') === '1'
     const { data, error } = await createServiceClient().schema(sema).rpc('sor_tartalom', { p_sor: nev, p_archiv: archiv, p_n: 50 })
-    if (error) return Response.json({ hiba: error.message }, { status: error.code === 'PT400' ? 404 : 500 })
+    if (error) {
+      if (error.code === 'PT400') return Response.json({ hiba: 'Ismeretlen sor' }, { status: 404 })
+      // az adatbázishiba részlete csak a naplóba kerül
+      console.error(new Date().toISOString(), `[ops/sor] ${sema}.${nev}:`, error.message)
+      return Response.json({ hiba: 'Belso hiba' }, { status: 500 })
+    }
     return Response.json({ sor: nev, archiv, uzenetek: data ?? [] })
   }
 }

@@ -1,4 +1,4 @@
-// A helyi modell terhelése (18. fázis): az Ollama egyszerre egy kérést szolgál ki jól, ezért a chat (a felhasználó
+// A helyi modell terhelése: az Ollama egyszerre egy kérést szolgál ki jól, ezért a chat (a felhasználó
 // vár a válaszra) elsőbbséget kap a háttérfigyelő elemzéseivel szemben – amíg egy chat-kérés fut, a figyelő nem indít
 // új elemzést. A számláló a globalThis-en van: a Next.js az instrumentation-t (ahonnan a figyelő indul) és az oldalakat
 // külön modulpéldányként is betöltheti, de a folyamat közös.

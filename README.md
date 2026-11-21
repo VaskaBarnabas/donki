@@ -462,3 +462,44 @@ Ez a rész azt rögzíti, milyen változtatások történtek a projekten, és mi
 - **A keresgélés a kézi idő része.** A McKinsey Global Institute (2012) szerint a tudásmunkások a munkahét kb. 19%-át információkeresésre fordítják. Ezt a reális és az optimista forgatókönyvben a kézi időhöz adjuk, az óvatosban nem, mert a munkahét-szintű arány feladatra vetítése közelítés.
 - **A háttérfigyelő forintosítható haszna:** a lejárt tartozást a heti kézi átnézés helyett azonnal jelzi, így a késve fizetett számlák (EOS 2025: a fizetések 20%-a) átlagosan 3,5 nappal korábban folynak be, ennek értéke az MNB alapkamatával. A készlethiány korábbi jelzése csak illusztráció, mert nincs forrás arra, mekkora kiesést előz meg.
 - **A kevesebb elveszett érdeklődés** pontosan a pluszforgalom tétele, ezért nem adtuk hozzá még egyszer.
+
+## Élesítési átvizsgálás: függőségek, jogosultságok, keményítés, tesztek
+
+A teljes kód átvizsgálása után a rendszer élesítéshez szükséges hiányosságait javítottuk. A nyilvános regisztráció szándékosan maradt: ez egy tesztkörnyezet, ahol bárki kipróbálhatja a demót alapjoggal. Éles rendszerben az előfizetéskor egy admin fiók jönne létre, ő hívná meg a kollégákat, a meghívottak pedig csak elfogadnák a meghívót.
+
+- **Rögzített, javított függőségek.** A Next.js a `latest` címke helyett rögzített, javított verzión fut. A korábban telepített változatban kritikus sérülékenységek voltak, köztük túlterheléses támadás a szerveroldali műveleteken keresztül. A zod és az MCP SDK alatti csomagok is javított verzióra frissültek. A shadcn parancssori eszköz átkerült a fejlesztői függőségek közé, így az általa behúzott sérülékeny hálózati és rendszerinformációs csomagok nem kerülnek az éles csomagba. Az éles függőségekben nincs ismert sérülékenység.
+- **Legkisebb jogosultság.**
+  - Az UCP-átjáró eddig az összes MCP-tokent megkapta, az adminét is, és szuperfelhasználóként csatlakozott az ágens adatbázisához. Most csak a saját tokenjét kapja, és egy olyan adatbázis-belépőt, amely kizárólag a saját három tábláját éri el, törlési és sémamódosítási jog nélkül.
+  - A portál és az ágens is saját belépőt kapott: ez az alkalmazás sémáinak tulajdonosa, de nem szuperfelhasználó.
+- **Éles konfiguráció.** A fejlesztői beállítás minden belső szolgáltatást kivezet a gépre, mert ott a portál és a tesztek natívan futnak. Az éles felülírás ezeket leveszi. Kívülről csak a portál, az UCP-átjáró, a Stripe webhook és a számla-PDF-ek linkje érhető el, TLS-proxy mögött. Élesben a portál konténerben futtatja az ágenst és a háttérfigyelőt is. A nyilvános címek megadása kötelező, a tesztmódok kikapcsolva.
+- **Keményített végpontok.**
+  - A rendszerek kéréstörzse korlátozott méretű (memória-kimerítés ellen).
+  - A hibás URL-kódolás 500 helyett 400-at ad.
+  - Az MCP-munkamenetek tétlenség után lejárnak, számuk felülről korlátos, és csak a létrehozó tokennel folytathatók.
+  - A portál biztonsági fejléceket küld: tartalombiztonsági szabályt (CSP), HSTS-t és beágyazás elleni védelmet.
+- **Kéréskorlát.** Az asszisztensnél felhasználónként percenként 10 kérés és egyszerre egy futás engedélyezett, mert minden üzenet egy modellfutás a helyi modellen. Az UCP-átjárón kliensenként percenként 120 kérés.
+- **Nem szivárognak belső részletek.** A hitelesítés nélkül elérhető egészség-végpont, az üzenetsor-betekintés, a rendelésmotor és a fizetés hibaválasza nem adja ki az adatbázis- vagy hálózati hiba szövegét, az csak a naplóba kerül.
+- **Tesztek.**
+  - Két füstteszt elavult elvárás miatt bukott. Az egyik a seedelt darabszámokat várta, pedig a többi teszt azóta új adatot hozott létre; egy másik ellenőrzése pedig nem számolt azzal, hogy egy seedelt számla az idő múlásával valóban lejár. A másik teszt a Stripe régi fizetési link-formátumát várta.
+  - Új egységtesztek ellenőrzik a futó rendszer nélkül a kéréskorlátot, a hosztoló védelmeit és a számlázó protokoll mezőszűrését.
+  - A CI minden változásnál lefuttatja a sérülékenység-ellenőrzést, a típusellenőrzést, a lintet, az egységteszteket és az éles buildet.
+
+## A kód kommentjei: döntések a fázisszámok helyett
+
+- **A fázisszámok kikerültek a kódból.** A fázisok csak a munka felosztását szolgálták, a kész kódban nem jelentenek semmit. A forrásfájlokban, a konfigurációban, az adatbázis-szkriptekben és a kódhoz tartozó leírásokban a „(16. fázis)” jellegű jelölések helyett most az áll, hogy miért készült úgy az adott rész. Néhány példa:
+  - a bizonylatok gazdája a Számlázz.hu, mert a hiteles példány egy valódi számlázóprogramban legyen;
+  - rendelés csak elfogadott ajánlatból születhet, így az ár és a kedvezmény-jóváhagyás nem kerülhető meg;
+  - egy külső ágens UCP-rendelése mindig emberi jóváhagyást kér, mert a cég nevében vállal kötelezettséget;
+  - a tokencsökkentés a mérés szerint rontott a kisebb modell sikerességén, ezért kikapcsolva marad.
+
+  A tervezési kódok (fázisterv-hivatkozások, belső kérdés- és döntéskódok) leíró szövegre cserélődtek. A fázisszámból képzett verziószámok 1.0.0-ra álltak. A nyitóoldalról eltűnt a fázis szerinti ütemterv: minden modul kész, a kártyákon az interfész látszik. A mérési riport fejléce a fázisterv helyett a feladatkatalógusra hivatkozik.
+- **Hiányzó magyarázatok pótolva.**
+  - Kiderül, hogy a kedvezmény-jóváhagyás határa miért van két helyen, és hogy melyik a mérvadó.
+  - A helpdesk megmagyarázza, miért törli a félbemaradt cserét: két rendszer között nincs közös tranzakció.
+  - Az ismeretlen katalóguskategória tartalékértéke is magyarázatot kapott.
+  - A nyilvános regisztráció kommentje kimondja: ez demó-környezet, éles rendszerben meghívásos lenne.
+  - A modul-oldalak egysoros fejlécet kaptak arról, melyik rendszer melyik interfészéről olvasnak.
+- **A riportokból is kikerültek a fázisjelek.**
+  - A fázistervekre mutató hivatkozások helyére a riportok saját módszertani részei kerültek: az értékelő riport 0. szakasza, a feladatkatalógus és a javítási riport.
+  - Az UCP-riport a méréseket fázisszám helyett tartalmuk szerint nevezi meg.
+  - A pénzügyi feltevések egyik indoklása elavult volt: azt állította, hogy a párhuzamos terhelést nem mértük. Ez a terhelésmérés óta nem igaz, ezért most arra a riportra hivatkozik. A pénzügyi eredmények nem változtak.

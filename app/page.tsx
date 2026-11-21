@@ -1,3 +1,5 @@
+// Nyilvános nyitóoldal: a mintacég, a modulok és a szándékos heterogenitás bemutatása (lib/site-content.ts).
+
 import { ModuleCard } from "@/components/module-card";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -21,8 +23,9 @@ export default function Home() {
           </h1>
           <p className="text-muted-foreground max-w-2xl">
             Nyolc modul, mindegyik a saját „korának” interfészével: PostgREST, JSON-RPC, egyedi
-            szöveges protokoll, SOAP, REST + webhook, üzenetsor és BPMN folyamatmotor. A rendszert a
-            következő projektfázisban MCP szerveren keresztül ágensek fogják vezérelni.
+            szöveges protokoll, SOAP, REST + webhook, üzenetsor és BPMN folyamatmotor. A modulokat egy
+            MCP integrációs réteg köti össze; ezen dolgoznak az AI ágensek, az író műveletek előtt emberi
+            jóváhagyással.
           </p>
           <div className="flex flex-wrap gap-3">
             <Button asChild size="lg">
@@ -64,8 +67,8 @@ export default function Home() {
           <h2 className="text-xl font-semibold">A heterogenitás a feladat része</h2>
           <p className="text-sm text-muted-foreground max-w-2xl">
             Az azonosítók, dátum- és pénzformátumok, valamint a hibaüzenetek modulonként
-            eltérnek – ahogy egy évek alatt összenőtt valódi rendszerben. Ezt kell majd az
-            ágenseknek és az MCP rétegnek áthidalnia.
+            eltérnek – ahogy egy évek alatt összenőtt valódi rendszerben. Az MCP réteg ezt egységes
+            formára hozza, így az ágenseknek nem kell minden modul saját nyelvét ismerniük.
           </p>
           <div className="grid gap-4 sm:grid-cols-2">
             {HETEROGENEITY.map((h) => (

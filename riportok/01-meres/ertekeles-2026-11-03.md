@@ -1,6 +1,6 @@
 # Értékelés: nyers legacy interfész vs. MCP, két helyi modellel
 
-*Mérés: 2026-11-03 · 322 futás · 27 feladat × 2 változat × 2 modell × 3 ismétlés · a módszer: [FAZIS19_TERV.md](../../docs/FAZIS19_TERV.md), [FAZIS20_TERV.md](../../docs/FAZIS20_TERV.md) · a nyers adat: [riportok/01-meres/adatok/2026-11-03.csv](../../riportok/01-meres/adatok/2026-11-03.csv) · újragenerálás: `npx tsx scripts/ertekeles/riport.ts --meres 2026-11-03`*
+*Mérés: 2026-11-03 · 322 futás · 27 feladat × 2 változat × 2 modell × 3 ismétlés · a feladatok: [feladatok.md](../../riportok/01-meres/feladatok.md) · a nyers adat: [riportok/01-meres/adatok/2026-11-03.csv](../../riportok/01-meres/adatok/2026-11-03.csv) · újragenerálás: `npx tsx scripts/ertekeles/riport.ts --meres 2026-11-03`*
 
 ## 0. A mérés célja és felépítése
 

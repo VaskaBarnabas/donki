@@ -1,3 +1,7 @@
+// Egy ajánlat a JSON-RPC interfészen: tételek, számolás, jóváhagyás kérése és megadása, elfogadás. A kedvezmény-
+// jóváhagyást az ajánlatmotor maga is kikényszeríti; a műveletek jogosultságát a server actionök ellenőrzik
+// (jogHiany), a gombok minden szerepkörnek látszanak.
+
 import { notFound } from "next/navigation";
 import { RendszerHiany } from "@/components/admin/rendszer-hiany";
 import { AkcioUrlap } from "@/components/admin/akcio-urlap";

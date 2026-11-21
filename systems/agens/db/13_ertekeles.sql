@@ -1,4 +1,4 @@
--- 19. fázis: a mérés eredményei (docs/FAZIS19_TERV.md). Futásonként egy sor: feladat × változat × modell × ismétlés,
+-- A mérés eredményei (nyers legacy interfész vs. MCP, két modellel). Futásonként egy sor: feladat × változat × modell × ismétlés,
 -- egy méréscímke alatt (pl. 2026-11-03). A riport (scripts/ertekeles/riport.ts) ebből bármikor újragenerálható, és egy
 -- megszakadt mérés folytatható (a már meglévő sorokat a futtató kihagyja).
 

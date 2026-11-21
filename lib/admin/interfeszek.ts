@@ -1,7 +1,7 @@
 // Az admin felület szerver oldali kliensei a modulok SAJÁT interfészeihez.
 // Szándékosan nincs közös hívó réteg vagy közös hibaformátum: minden modul a saját protokollján szól,
 // a saját hozzáférési kulcsával (a kulcsok csak a szerveren vannak).
-// 16. fázis: a címet és a kulcsot a portál integrációs rétege adja (a varázslóban bekötött rendszer).
+// A címet és a kulcsot a portál integrációs rétege adja (a varázslóban bekötött rendszer).
 
 import 'server-only'
 import { XMLParser } from 'fast-xml-parser'

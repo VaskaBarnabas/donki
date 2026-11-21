@@ -1,5 +1,5 @@
 /**
- * 9. fázis füstteszt: ügyfélszolgálat SOAP 1.1 (POST /api/legacy/support/soap, GET ?wsdl).
+ * Füstteszt: ügyfélszolgálat SOAP 1.1 (POST /api/legacy/support/soap, GET ?wsdl).
  * A hívásokat egy független SOAP kliens (`soap` npm csomag) a WSDL-ből generálja – ez a WSDL validitását is igazolja.
  * Futó Next.js szervert igényel. A raktári mellékhatásokat (foglalás, visszáru) a végén visszaállítja.
  *
@@ -10,7 +10,7 @@ import { raktarHivas } from '../../legacy/orders/raktar-hivas'
 import { adat, env, URL } from './rendszerek'
 
 const URL_ = `${URL.support}/api/legacy/support/soap`
-const supabase = adat() // a .schema(x) a séma tulajdonos rendszeréhez megy (15. fázis)
+const supabase = adat() // a .schema(x) a séma tulajdonos rendszeréhez megy (minden rendszernek saját adatbázisa van)
 
 type Hivas = (args: Record<string, unknown>) => Promise<[Record<string, unknown>]>
 
@@ -44,7 +44,7 @@ async function aktivFoglalas(ref: string) {
 }
 
 async function main() {
-  console.log(`9. fázis füstteszt – ügyfélszolgálat SOAP (${URL_})\n`)
+  console.log(`Füstteszt – ügyfélszolgálat SOAP (${URL_})\n`)
 
   // ---------------------------------------------------------------- WSDL
   const c = await kliens(env.LEGACY_SUPPORT_KEY)

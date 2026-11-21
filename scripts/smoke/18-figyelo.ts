@@ -1,5 +1,5 @@
 /**
- * 18. fázis füstteszt (determinisztikus, modell nélkül): a háttérfigyelő – eseményvezérelt kivételkezelő.
+ * Füstteszt (determinisztikus, modell nélkül): a háttérfigyelő – eseményvezérelt kivételkezelő.
  * A teszt maga hozza létre a helyzeteket (tesztadat nélkül):
  *   - valódi készlethiány a rendelés jóváhagyásakor (J1) – a rendeléskezelő eseménysorán át;
  *   - valódi minimum alá csökkenés a raktárban (J4) – a raktár figyelmeztetése, majd a visszatöltés utáni lezárás;

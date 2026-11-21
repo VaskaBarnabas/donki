@@ -1,4 +1,4 @@
-// Egy rendszer-integráció kapcsolattesztje (16. fázis): elérhető-e, és jó-e a kulcs – egy ártalmatlan olvasó hívás a
+// Egy rendszer-integráció kapcsolattesztje: elérhető-e, és jó-e a kulcs – egy ártalmatlan olvasó hívás a
 // rendszer SAJÁT protokollján, a rendszer saját hibaformája szerint értelmezve. (server-only nélkül: a füstteszt is hívja.)
 
 import { existsSync } from 'node:fs'

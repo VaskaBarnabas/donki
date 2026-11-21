@@ -1,4 +1,4 @@
--- 16. fázis: a kártyás fizetések gazdája a Stripe; a fizetési rendszer ehhez egyeztet.
+-- A kártyás fizetések gazdája a Stripe (a pénzmozgás ott hiteles); a fizetési rendszer ehhez egyeztet.
 --   source: STRIPE (a Stripe-ban létező fizetés) | LEGACY_IMPORT (korábbi rendszerből átvett, Stripe nélküli tétel –
 --           ezek a Stripe-ban nem léteznek, ezért az egyeztetés nem keresi őket ott)
 --   payment.peldany: az adatbázis-példány azonosítója; a Stripe metaadataiba kerül (systemInstance), így a Stripe teszt

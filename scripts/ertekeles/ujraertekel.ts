@@ -1,5 +1,5 @@
 /**
- * 20. fázis: egy bizonyítottan hibás ellenőrző javítása után a meglévő futások újraértékelése a tárolt válaszból –
+ * Egy bizonyítottan hibás ellenőrző javítása után a meglévő futások újraértékelése a tárolt válaszból –
  * minden mérésre és mindkét változatra, hogy a mérce mindenhol ugyanaz legyen. Csak olyan ellenőrzőre használható,
  * amely a választ egy, a feladatból ismert igazsághoz méri (a rendszer állapotát utólag nem lehet újra lekérdezni).
  *   F18a–d (garancia): az igazság az ellenőrzéskor lekért ok, a megjegyzésben tárolva („valójában: …”) – nem a feladat

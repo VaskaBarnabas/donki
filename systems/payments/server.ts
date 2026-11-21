@@ -25,7 +25,8 @@ inditas({
   sorMetrikak: sorMetrikak('payment'),
 })
 
-// A Stripe-ban lejárt linkek átvétele 10 percenként (ha a lejárati webhook nem érkezett meg) – 17. fázis, L6
+// A Stripe-ban lejárt linkek átvétele 10 percenként (ha a lejárati webhook nem érkezett meg, pl. nem futott a
+// továbbító, a link nálunk „létrehozva” ragadna; a Stripe a gazda, így az ő állapotát vesszük át)
 utemez('stripe-lejart-linkek', 10 * 60_000, async () => {
   const { atvett } = await lejartLinkekAtvetele(createServiceClient())
   if (atvett) log(`[payments] ${atvett} lejárt Stripe-link átvéve`)

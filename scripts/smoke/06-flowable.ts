@@ -1,6 +1,6 @@
 /**
- * 6. fázis füstteszt: Flowable konténer, REST kliens, BPMN telepítés és futtatás.
- * A 15. fázis óta a Flowable a rendeléskezelő része: a saját "flowable" adatbázisában, az orders-db szerverén.
+ * Füstteszt: Flowable konténer, REST kliens, BPMN telepítés és futtatás.
+ * A Flowable a rendeléskezelő része: a saját "flowable" adatbázisában, az orders-db szerverén.
  * Előfeltétel: npm run stack:up
  *
  * Futtatás: npx tsx scripts/smoke/06-flowable.ts
@@ -26,7 +26,7 @@ function check(name: string, ok: boolean, detail: unknown) {
 }
 
 async function main() {
-  console.log(`6. fázis füstteszt – Flowable (${process.env.FLOWABLE_REST_URL})\n`)
+  console.log(`Füstteszt – Flowable (${process.env.FLOWABLE_REST_URL})\n`)
 
   // Motor és hozzáférés
   const verzio = await motorVerzio()

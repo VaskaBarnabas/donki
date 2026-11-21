@@ -1,4 +1,4 @@
-# A UCP-átjáró képe (21. fázis): egyetlen esbuild-csomag, a portáltól és az MCP-szerverektől külön folyamatban.
+# A UCP-átjáró képe: egyetlen esbuild-csomag, a portáltól és az MCP-szerverektől külön folyamatban.
 FROM node:24-alpine AS fuggosegek
 WORKDIR /app
 COPY package.json package-lock.json ./

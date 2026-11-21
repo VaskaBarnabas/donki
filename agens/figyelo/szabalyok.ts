@@ -1,4 +1,4 @@
-// A háttérfigyelő szabályai (18. fázis, docs/FAZIS18_TERV.md §4). A riasztásról kód dönt, nem a modell: itt dől el,
+// A háttérfigyelő szabályai. A riasztásról kód dönt, nem a modell: itt dől el,
 // mi számít kivételnek, ki látja, milyen súlyos, és mikor zárul le magától. A modell csak a magyarázatot és a javaslatot
 // írja meg (elemzo.ts); ha nem elérhető, a sablonszöveg marad.
 //

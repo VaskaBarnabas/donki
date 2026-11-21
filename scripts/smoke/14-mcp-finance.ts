@@ -1,5 +1,5 @@
 /**
- * 14. fázis: a `finance` MCP szerver füsttesztje. Bizonylatok kanonikus alakban (CRM-név a VEVO-kód helyett,
+ * A `finance` MCP szerver füsttesztje. Bizonylatok kanonikus alakban (CRM-név a VEVO-kód helyett,
  * Money, ISO dátum), lejárt tartozások, PDF, fizetési link (Stripe TESZT), a számlázó és a fizetési REST hibái.
  *
  * Előfeltétel: a független rendszerek futnak (npm run stack:up; Stripe teszt kulcs). A fizetést nem végzi el.
@@ -22,7 +22,7 @@ async function szamlazo(parancs: string) {
 }
 
 async function main() {
-  console.log('14. fázis – finance MCP szerver füstteszt')
+  console.log('finance MCP szerver füstteszt')
   const kezdet = Date.now()
   const kezdetIso = new Date().toISOString()
   await mcpSemaEllenorzes()
@@ -76,7 +76,7 @@ async function main() {
     const kulcs = randomUUID()
     const link = await hiv(k.finance, 'create_payment_link', { documentNo: ujDijbekero, idempotencyKey: kulcs })
     const p = link.data.payment
-    check(`create_payment_link → ${p?.status}, ${p?.amount?.amount} Ft, Stripe TESZT checkout (${p?.checkoutUrl?.slice(0, 40)}…)`, link.ok && p.status === 'pending' && p.amount.amount === '1270.00' && /checkout\.stripe\.com\/c\/pay\/cs_test_/.test(p.checkoutUrl), link)
+    check(`create_payment_link → ${p?.status}, ${p?.amount?.amount} Ft, Stripe TESZT checkout (${p?.checkoutUrl?.slice(0, 40)}…)`, link.ok && p.status === 'pending' && p.amount.amount === '1270.00' && /^https:\/\/checkout\.stripe\.com\/[a-z]\/pay\/cs_test_/.test(p.checkoutUrl), link)
     const link2 = await hiv(k.finance, 'create_payment_link', { documentNo: ujDijbekero, idempotencyKey: kulcs })
     const fizetesek = await hiv(k.viewer, 'get_payments', { documentNo: ujDijbekero })
     check(`ugyanazzal az idempotencyKey-jel → ugyanaz a link; get_payments: ${fizetesek.data.items?.length} db`, link2.data.payment?.paymentId === p.paymentId && fizetesek.data.items?.length === 1 && fizetesek.data.documentPaid === false && /NINCS kifizetve/.test(fizetesek.text), { link2, fizetesek })
@@ -109,7 +109,7 @@ async function main() {
     const nincsFiz = await hiv(k.viewer, 'get_payments', { documentNo: 'DB-2026-999999' })
     check(`ismeretlen díjbekérő fizetései → ${nincsFiz.ok ? 'üres lista' : nincsFiz.error?.code}`, (nincsFiz.ok && nincsFiz.data.items.length === 0) || nincsFiz.error?.code === 'NOT_FOUND', nincsFiz)
 
-    szakasz('Sztornó (cancel_invoice, 17. fázis) – csak számlára, csak pénzügy')
+    szakasz('Sztornó (cancel_invoice) – csak számlára, csak pénzügy')
     const sztVevo = await tesztVevo()
     const sztSzamla = await ujSzamla(sztVevo)
     const sztDb = await dijbekeroKeszit(sztVevo)

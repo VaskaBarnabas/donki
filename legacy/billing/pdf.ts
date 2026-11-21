@@ -1,4 +1,4 @@
-// A bizonylatok PDF-jei (16. fázis óta mind a GAZDÁBÓL, a Számlázz.hu-ból): a díjbekérő és a számla a Számla
+// A bizonylatok PDF-jei mind a GAZDÁBÓL, a Számlázz.hu-ból jönnek (így a vevő ugyanazt kapja, ami a hiteles példány): a díjbekérő és a számla a Számla
 // Agentről, a fizetés utáni végszámla a SzámlaBridge-ről. A számlázó saját tárhelyén eltárolja őket (a kiállított
 // bizonylat nem változik), és időkorlátos, aláírt letöltési linket ad. (A korábbi saját PDF-rajzoló megszűnt:
 // így a portálon pontosan az a dokumentum látszik, ami a Számlázz.hu felületén.)
@@ -34,7 +34,7 @@ export async function kulsoPdfBiztosit(supabase: SupabaseClient, szam: string): 
 }
 
 /**
- * A bizonylat PDF-je a GAZDÁBÓL (Számlázz.hu, 16. fázis): ugyanaz a dokumentum, ami a Számlázz.hu felületén látszik.
+ * A bizonylat PDF-je a GAZDÁBÓL (Számlázz.hu): ugyanaz a dokumentum, ami a Számlázz.hu felületén látszik.
  * Egyszer letölti és eltárolja (a kiállított bizonylat nem változik); ha a bizonylat még nincs a Számlázz.hu-ban,
  * előbb átviszi. Visszaadja a tárhelybeli útvonalat.
  */

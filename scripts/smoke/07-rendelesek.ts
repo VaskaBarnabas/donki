@@ -1,5 +1,5 @@
 /**
- * 7. fázis füstteszt: rendelési homlokzat + Flowable BPMN + motor-végpontok + szállításkövetés.
+ * Füstteszt: rendelési homlokzat + Flowable BPMN + motor-végpontok + szállításkövetés.
  * A független rendszereket igényli (npm run stack:up); ~3-4 perc (a szállításkövető időzítő 1 perces).
  * A szállítás gyorsításához a teszt közvetlenül állítja a fuvarozói állapotot (a szimuláció helyett).
  *
@@ -8,7 +8,7 @@
 import { raktarHivas } from '../../legacy/orders/raktar-hivas'
 import { adat, env, URL } from './rendszerek'
 
-const supabase = adat() // a .schema(x) a séma tulajdonos rendszeréhez megy (15. fázis)
+const supabase = adat() // a .schema(x) a séma tulajdonos rendszeréhez megy (minden rendszernek saját adatbázisa van)
 const RABA = '10000000-0000-4000-8000-000000000015' // TORZS partner, van számlázó vevője
 
 type Valasz = { success: boolean; data?: Record<string, unknown> & { state?: string }; msg?: string }
@@ -83,7 +83,7 @@ async function var_(nev: string, felt: () => Promise<boolean>, maxMp = 120) {
 }
 
 async function main() {
-  console.log(`7. fázis füstteszt – rendelések (${URL.orders}/api/legacy/orders)\n`)
+  console.log(`Füstteszt – rendelések (${URL.orders}/api/legacy/orders)\n`)
 
   // ---------------------------------------------------------------- homlokzat alapok
   const rosszKulcs = await homlokzat('GET', 'list', undefined, 'rossz')

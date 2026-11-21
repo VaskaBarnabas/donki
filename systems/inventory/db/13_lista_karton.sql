@@ -1,4 +1,4 @@
--- 16. fázis: két új, csak olvasó raktári parancs a portál számára (a raktár továbbra is CSAK üzenetsoron érhető el):
+-- Két csak olvasó raktári parancs a portál számára (a raktár továbbra is CSAK üzenetsoron érhető el):
 --   {"cmd":"LISTA"}               → minden cikk (cikkszám, megnevezés, készlet, foglalt, szabad, min, utolsó változás)
 --   {"cmd":"KARTON","cikk":4701}  → egy cikk kartonja: a cikk + az utolsó 50 foglalás és 50 mozgás
 -- A válasz formátuma a raktár meglévő stílusa (magyar mezőnevek, epoch idő).

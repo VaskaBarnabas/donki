@@ -145,7 +145,7 @@ export function rendeles(r: LegacyRendeles, sz: LegacySzallitas | null, vevok: M
     ? {
         carrier: sz.carrier,
         trackingNo: sz.tracking_no,
-        // ismeretlen fuvarozói állapotnál nem találunk ki értéket (20. fázis, változástűrés: a korábbi „Úton” alapérték csendes hamis adat volt)
+        // ismeretlen fuvarozói állapotnál nem találunk ki értéket (a korábbi „Úton” alapérték csendes hamis adat volt: egy új fuvarozói kód „úton”-ként jelent meg)
         status: SZALLITAS[sz.carrier_status]?.status ?? 'unknown',
         statusLabel: SZALLITAS[sz.carrier_status]?.label ?? 'Ismeretlen – a fuvarozói rendszer nem adott értelmezhető csomagállapotot, ellenőrizni kell',
         eta: sz.eta,

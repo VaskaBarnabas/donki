@@ -1,4 +1,4 @@
-// A portál integrációs rétege (16. fázis): a független rendszereket a portál csak a varázslóban „bekötött”
+// A portál integrációs rétege: a független rendszereket a portál csak a varázslóban „bekötött”
 // interfészeiken éri el. Egy integráció = a rendszer címe + a hozzáférési kulcsa, a Supabase-ben (public.integrations),
 // a kulcs AES-256-GCM-mel titkosítva. A titkosító kulcs (PORTAL_INTEGRACIO_KEY) csak a portál szerverén van.
 // A portál környezetében a rendszerek kulcsai közül egy sincs – minden innen jön.

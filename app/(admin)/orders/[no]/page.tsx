@@ -1,3 +1,6 @@
+// Egy rendelés a homlokzatról: tételek, állapottörténet, szállítás és a díjbekérő állapota – utóbbi a számlázó saját
+// szöveges protokollján, mert a rendeléskezelő csak a bizonylat számát tudja. A műveletek szerepkörhöz kötöttek.
+
 import { notFound } from "next/navigation";
 import { RendszerHiany } from "@/components/admin/rendszer-hiany";
 import { AkcioUrlap } from "@/components/admin/akcio-urlap";

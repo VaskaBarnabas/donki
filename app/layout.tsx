@@ -1,3 +1,5 @@
+// A gyökér-elrendezés: betűtípus, világos/sötét téma (next-themes) és az értesítések (sonner) helye.
+
 import type { Metadata } from "next";
 import { Geist } from "next/font/google";
 import { ThemeProvider } from "next-themes";

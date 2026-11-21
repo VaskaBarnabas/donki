@@ -1,7 +1,7 @@
-// A `finance` domain MCP szerver (14. fázis): díjbekérők, számlák, lejárt tartozások és fizetési linkek – a számlázó
+// A `finance` domain MCP szerver: díjbekérők, számlák, lejárt tartozások és fizetési linkek – a számlázó
 // szöveges protokollja és a fizetési REST interfész fölött. A végleges számlát a fizetés után a SzámlaBridge állítja
 // ki a Számlázz.hu TESZTfiókban; itt csak lekérdezhető. Kézi „fizetve” rögzítés szándékosan nincs. A sztornó (cancel_invoice)
-// a 17. fázis óta van: „irreversible” kockázatú, így az ágens csak emberi jóváhagyással hívhatja.
+// „irreversible” kockázatú (a kiállított számla nem vonható vissza, csak ellenszámlával), így az ágens csak emberi jóváhagyással hívhatja.
 // Futtatás: npm run mcp:finance (http://127.0.0.1:3204/mcp) vagy npx tsx mcp/servers/finance/index.ts --stdio
 
 import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js'

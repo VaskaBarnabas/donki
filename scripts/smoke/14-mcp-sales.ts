@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- a füstteszt típus nélküli JSON válaszokat vizsgál */
 /**
- * 14. fázis: a `sales` MCP szerver füsttesztje (LLM nélkül, a hivatalos MCP klienssel).
+ * A `sales` MCP szerver füsttesztje (LLM nélkül, a hivatalos MCP klienssel).
  * Vevő- és termékkeresés, ajánlat egy lépésben, 15% feletti kedvezmény → jóváhagyás → elfogadás → rendelés,
  * a JSON-RPC hibák kanonikus leképezése, szerepkörök, idempotencia, napló.
  *
@@ -22,7 +22,7 @@ async function rendelesLemondas(orderId: string) {
 }
 
 async function main() {
-  console.log('14. fázis – sales MCP szerver füstteszt')
+  console.log('sales MCP szerver füstteszt')
   const kezdet = Date.now()
   const kezdetIso = new Date().toISOString()
   await mcpSemaEllenorzes()
@@ -61,7 +61,7 @@ async function main() {
     check(`ékezet nélküli keresés („szamitogep”) → ${ekezet.data.items?.length} találat`, ekezet.data.items?.some((p: any) => p.sku === 'TK-00008'), ekezet)
     const kivezetett = await hiv(k.viewer, 'search_products', { query: 'TK-00033', includeInactive: true })
     check('kivezetett termék includeInactive-vel: active=false', kivezetett.data.items?.[0]?.active === false, kivezetett)
-    // 20. fázis: ha csak kivezetett termék illeszkedik, az is visszajön, a helyettesítőkkel (különben a „nincs ilyen” félrevezető)
+    // ha csak kivezetett termék illeszkedik, az is visszajön, a helyettesítőkkel (különben a „nincs ilyen” félrevezető)
     const csakKivezetett = await hiv(k.viewer, 'search_products', { query: 'OF-16' })
     check(
       `csak kivezetett találat → jelölve, ${csakKivezetett.data.alternatives?.length} aktív helyettesítő ugyanabban a kategóriában`,
@@ -147,7 +147,7 @@ async function main() {
     const lista = await hiv(k.viewer, 'list_quotes', { status: 'pending_approval', limit: 5 })
     check(`list_quotes status=pending_approval: ${lista.data.items?.length} db`, lista.ok && lista.data.items.every((i: any) => i.status === 'pending_approval'), lista)
 
-    szakasz('Új vevő felvétele (create_customer, 17. fázis)')
+    szakasz('Új vevő felvétele (create_customer)')
     // érvényes, egyedi adószám: 7 véletlen jegy + a magyar ellenőrző számjegy (9-7-3-1-9-7-3 súlyok)
     const jegyek = String(Date.now()).slice(-7).split('').map(Number)
     const ell = (10 - ([9, 7, 3, 1, 9, 7, 3].reduce((a, w, i) => a + w * jegyek[i], 0) % 10)) % 10

@@ -1,5 +1,5 @@
 // Az ágens naplója a saját adatbázisában (agens-db, `agens` séma): futásonként egy sor (agens.futas) és lépésenként
-// egy sor (agens.lepes) – a 19. fázis mérésének alapja. A naplózás hibája nem akasztja meg az ágenst.
+// egy sor (agens.lepes) – ebből készül a token-, idő- és sikerességmérés. A naplózás hibája nem akasztja meg az ágenst.
 
 import pg from 'pg'
 import { BEALLITAS } from './kornyezet'

@@ -1,5 +1,5 @@
 /**
- * 15. fázis füstteszt: független rendszerek – egészség, függetlenség (adatbázis, titkok, kód), hozzáférés-korlátozás,
+ * Füstteszt: független rendszerek – egészség, függetlenség (adatbázis, titkok, kód), hozzáférés-korlátozás,
  * és a ki/be kapcsolás valódi hatása (kiesés-szimuláció) a vezérlés magján (lib/rendszer/vezerles-mag.ts) keresztül.
  * A portál vezérlő API-ja ugyanezt a magot hívja, admin jogosultság-ellenőrzés után.
  *
@@ -44,13 +44,13 @@ async function egeszsegVar(url: string, maxMp = 60): Promise<boolean> {
 }
 
 async function main() {
-  console.log('15. fázis – független rendszerek: egészség, függetlenség, ki/be kapcsolás')
+  console.log('független rendszerek: egészség, függetlenség, ki/be kapcsolás')
   const kezdet = Date.now()
 
   // -------------------------------------------------------------- 1. egészség
   szakasz('Minden rendszer egészséges, a saját adatbázisával')
   const allapotok = await rendszerAllapotok()
-  check(`9 rendszer (a 17. fázis óta az ágens réteg adatbázisával): ${allapotok.map((r) => `${r.rendszer}=${r.allapot}`).join(', ')}`, allapotok.length === 9 && allapotok.every((r) => r.allapot === 'fut'), allapotok.map((r) => [r.rendszer, r.allapot]))
+  check(`9 rendszer (az ágens réteg adatbázisával együtt): ${allapotok.map((r) => `${r.rendszer}=${r.allapot}`).join(', ')}`, allapotok.length === 9 && allapotok.every((r) => r.allapot === 'fut'), allapotok.map((r) => [r.rendszer, r.allapot]))
   const egeszseges = allapotok.filter((r) => r.egeszseg)
   check(`egészség-végpontok: ${egeszseges.map((r) => `${r.rendszer} ${r.egeszseg!.ok ? 'ok' : 'HIBA'}`).join(', ')}`, egeszseges.length === 7 && egeszseges.every((r) => r.egeszseg!.ok), egeszseges.map((r) => [r.rendszer, r.egeszseg]))
   const db = allapotok.find((r) => r.rendszer === 'orders')!.egeszseg!.reszlet as { checks: Record<string, { ok: boolean }> }

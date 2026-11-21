@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- a füstteszt típus nélküli JSON válaszokat vizsgál */
 /**
- * 14. fázis: a `support` MCP szerver füsttesztje. Hibajegy customerId-vel (a SOAP adószámot vár), az ügyfélszöveg
+ * A `support` MCP szerver füsttesztje. Hibajegy customerId-vel (a SOAP adószámot vár), az ügyfélszöveg
  * megbízhatatlanként jelölve, garancia mind a négy okra, javítás → beérkezés, csere készlethiánnyal,
  * a SOAP Fault kódok leképezése (a kétértelmű HD-409 is), szerepkörök, napló. Minden jegyet lezár, a készletet visszaállítja.
  *
@@ -34,7 +34,7 @@ async function rendelesek() {
 }
 
 async function main() {
-  console.log('14. fázis – support MCP szerver füstteszt')
+  console.log('support MCP szerver füstteszt')
   const kezdet = Date.now()
   const kezdetIso = new Date().toISOString()
   await mcpSemaEllenorzes()

@@ -44,7 +44,7 @@ const MODULOK = [
   { href: "/support", cim: "Ügyfélszolgálat", ikon: LifeBuoy, protokoll: "SOAP" },
 ];
 
-// 16. fázis: két réteg. „Portál” – az integrációs portál (irányítópult; adminnak rendszerek, integrációk,
+// Két réteg. „Portál” – az integrációs portál (irányítópult; adminnak rendszerek, integrációk,
 // felhasználók). „Rendszerek felületei” – a régi munkamód: rendszerenként külön oldal, a saját formátumával.
 const PORTAL = [
   { href: "/iranyitopult", cim: "Irányítópult", ikon: LayoutGrid, admin: false },

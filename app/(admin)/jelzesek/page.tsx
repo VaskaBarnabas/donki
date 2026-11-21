@@ -5,7 +5,7 @@ import { SZABALY_NEV } from "@/agens/figyelo/szabalyok";
 import { jelzesLista } from "@/lib/portal/jelzesek";
 import { AllapotJel, ido, SulyossagJel } from "./elemek";
 
-// Jelzések (18. fázis): a háttérfigyelő által magától észlelt kivételek (készlethiány, késő csomag, lejárt tartozás, …),
+// Jelzések: a háttérfigyelő által magától észlelt kivételek (készlethiány, késő csomag, lejárt tartozás, …),
 // az ágens elemzésével és javaslatával. Mindenki a saját szerepkörének jelzéseit látja, a rendszergazda mindet.
 
 export default async function JelzesekOldal({ searchParams }: { searchParams: Promise<{ nezet?: string; szabaly?: string; sulyossag?: string }> }) {

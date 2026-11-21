@@ -1,5 +1,9 @@
 "use client";
 
+// Nyilvános regisztráció: ez egy demó-környezet, ahol bárki kipróbálhatja a portált. Az új felhasználó a Supabase-ben
+// automatikusan viewer (csak olvasó) szerepkört kap (public.profiles). Éles rendszerben nem lenne nyilvános: az
+// előfizetéskor létrejövő admin hívná meg a kollégákat, akik csak elfogadnák a meghívót.
+
 import { cn } from "@/lib/utils";
 import { createClient } from "@/lib/supabase/client";
 import { Button } from "@/components/ui/button";

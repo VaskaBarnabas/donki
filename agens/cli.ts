@@ -1,5 +1,5 @@
 /**
- * Az ágens parancssora (17. fázis).
+ * Az ágens parancssora.
  *
  *   npm run agens -- --szerep sales "A Bakony Gépgyártó 12 monitort kér, mennyi lenne?"
  *   npm run agens -- --szerep sales                      (beszélgetős mód; kilépés: üres sor vagy Ctrl+D)

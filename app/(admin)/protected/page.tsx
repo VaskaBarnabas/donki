@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 
-// 16. fázis: a bejelentkezés utáni kezdőoldal az irányítópult (a régi áttekintő helyett).
+// A bejelentkezés utáni kezdőoldal az irányítópult: a bekötött rendszerek összesített képe a leghasznosabb első nézet.
 export default function ProtectedPage() {
   redirect("/iranyitopult");
 }

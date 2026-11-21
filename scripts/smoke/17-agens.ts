@@ -1,5 +1,5 @@
 /**
- * 17. fázis füstteszt (determinisztikus, modell nélkül): az ágens gráfja (LangGraph), a jóváhagyási kapu, a
+ * Füstteszt (determinisztikus, modell nélkül): az ágens gráfja (LangGraph), a jóváhagyási kapu, a
  * checkpointer (megállás és folytatás új folyamatból), az eszközszűrés, a szerepkör, a Skillek, a lépéskorlát és a
  * napló, és a felhasználókezelés (a portál helyi eszközei, két ideiglenes Supabase-felhasználóval). A „gondolkodást” egy forgatókönyv szerint válaszoló modell adja (agens/teszt-modell.ts); minden más valódi:
  * az MCP szerverek (konténerben), a rendszerek, az agens-db.
@@ -40,7 +40,7 @@ async function lepesek(futasId: string) {
 const toolUzenetek = (m: ForgatokonyvModell) => m.hivasok.at(-1)!.uzenetek.filter((u) => u.getType() === 'tool') as ToolMessage[]
 
 async function main() {
-  console.log('17. fázis – ágens réteg (LangGraph), determinisztikus teszt')
+  console.log('ágens réteg (LangGraph), determinisztikus teszt')
   const kezdet = Date.now()
   const modell = new ForgatokonyvModell()
   const agens = await Agens.nyit({ modell })
@@ -140,7 +140,7 @@ async function main() {
     const kivEszkozok = modell.hivasok.at(-1)!.eszkozok
     check(`kivételkezelő: ${kivEszkozok.length} eszköz, egyik sem ír`, kivEszkozok.includes('list_low_stock') && kivEszkozok.includes('list_overdue_documents') && !kivEszkozok.some((e) => /create|approve|accept|cancel|start|issue|adjust|update|receive|modify/.test(e)), kivEszkozok)
 
-    // ------------------------------------------------------------ 6b. raktár szakágens (L1)
+    // ------------------------------------------------------------ 6b. raktár szakágens
     szakasz('A Raktár szakágens: csak logisztikának, vezetőnek, adminnak – a raktári eszközökkel')
     const raktarAjanlott = async (szerep: 'logistics' | 'sales' | 'viewer') => {
       modell.forgatokonyv({ dontes: { agens: 'visszakerdez', kerdes: '?' } })

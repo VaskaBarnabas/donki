@@ -1,3 +1,5 @@
+// Ajánlatok az ajánlatmotor JSON-RPC interfészén; új ajánlat létrehozása sablonból.
+
 import { AkcioUrlap } from "@/components/admin/akcio-urlap";
 import { RendszerHiany } from "@/components/admin/rendszer-hiany";
 import { Allapot, Hivatkozas, Kod, Mezo, OldalFejlec, Panel, SzovegMezo, SzuroUrlap, Ures, Valaszto } from "@/components/admin/elemek";

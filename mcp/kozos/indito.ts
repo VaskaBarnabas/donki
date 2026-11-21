@@ -30,6 +30,12 @@ function tokenekBetoltese(): Tokenek {
   return map
 }
 
+/** Tétlen munkamenet lejárata (ms) és az egyszerre nyitott munkamenetek felső korlátja (memória-kimerítés ellen). */
+const MUNKAMENET_LEJARAT_MS = Number(process.env.MCP_MUNKAMENET_LEJARAT_MS ?? 30 * 60_000)
+const MAX_MUNKAMENET = Number(process.env.MCP_MAX_MUNKAMENET ?? 500)
+
+type Munkamenet = { transport: StreamableHTTPServerTransport; token: string; utolso: number }
+
 function jsonRpcHiba(res: Response, status: number, message: string) {
   res.status(status).json({ jsonrpc: '2.0', error: { code: -32000, message }, id: null })
 }
@@ -68,23 +74,44 @@ export async function inditas(opts: { nev: string; port: number; letrehoz: () =>
     next()
   })
 
-  const munkamenetek = new Map<string, StreamableHTTPServerTransport>()
+  // A munkamenet ahhoz a tokenhez kötött, amellyel létrejött: más token nem folytathatja (akkor sem, ha ismeri az azonosítót).
+  const munkamenetek = new Map<string, Munkamenet>()
+  const keres = (req: Request & { auth?: AuthInfo }): Munkamenet | undefined => {
+    const sessionId = req.headers['mcp-session-id'] as string | undefined
+    const m = sessionId ? munkamenetek.get(sessionId) : undefined
+    if (!m || m.token !== req.auth?.token) return undefined
+    m.utolso = Date.now()
+    return m
+  }
+  const lejartakZarasa = () => {
+    const hatar = Date.now() - MUNKAMENET_LEJARAT_MS
+    for (const [sid, m] of munkamenetek) {
+      if (m.utolso < hatar) {
+        munkamenetek.delete(sid)
+        void m.transport.close().catch(() => {})
+      }
+    }
+  }
+  setInterval(lejartakZarasa, 60_000).unref()
 
-  app.post('/mcp', async (req: Request, res: Response) => {
+  app.post('/mcp', async (req: Request & { auth?: AuthInfo }, res: Response) => {
     const sessionId = req.headers['mcp-session-id'] as string | undefined
     try {
-      const meglevo = sessionId ? munkamenetek.get(sessionId) : undefined
+      const meglevo = keres(req)
       if (meglevo) {
-        await meglevo.handleRequest(req, res, req.body)
+        await meglevo.transport.handleRequest(req, res, req.body)
         return
       }
       if (sessionId) return jsonRpcHiba(res, 404, 'Session not found')
       if (!isInitializeRequest(req.body)) return jsonRpcHiba(res, 400, 'Bad Request: No valid session ID provided')
+      if (munkamenetek.size >= MAX_MUNKAMENET) lejartakZarasa()
+      if (munkamenetek.size >= MAX_MUNKAMENET) return jsonRpcHiba(res, 503, 'Too many open sessions, try again later')
+      const token = req.auth!.token
 
       const transport = new StreamableHTTPServerTransport({
         sessionIdGenerator: () => randomUUID(),
         onsessioninitialized: (sid) => {
-          munkamenetek.set(sid, transport)
+          munkamenetek.set(sid, { transport, token, utolso: Date.now() })
         },
       })
       transport.onclose = () => {
@@ -99,11 +126,11 @@ export async function inditas(opts: { nev: string; port: number; letrehoz: () =>
   })
 
   // GET: SSE értesítési csatorna, DELETE: munkamenet lezárása
-  const munkamenetKezelo = async (req: Request, res: Response) => {
+  const munkamenetKezelo = async (req: Request & { auth?: AuthInfo }, res: Response) => {
     const sessionId = req.headers['mcp-session-id'] as string | undefined
-    const transport = sessionId ? munkamenetek.get(sessionId) : undefined
-    if (!transport) return jsonRpcHiba(res, sessionId ? 404 : 400, sessionId ? 'Session not found' : 'Missing session ID')
-    await transport.handleRequest(req, res)
+    const m = keres(req)
+    if (!m) return jsonRpcHiba(res, sessionId ? 404 : 400, sessionId ? 'Session not found' : 'Missing session ID')
+    await m.transport.handleRequest(req, res)
   }
   app.get('/mcp', munkamenetKezelo)
   app.delete('/mcp', munkamenetKezelo)

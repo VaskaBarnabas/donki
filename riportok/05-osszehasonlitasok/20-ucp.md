@@ -1,6 +1,6 @@
 # Universal Commerce Protocol: a cég mint kereskedő a külső vásárló ágenseknek
 
-*2026-11-11 · terv és döntések: [FAZIS21_TERV.md](../../docs/FAZIS21_TERV.md) · kód: `ucp/` · füstteszt: `scripts/smoke/21-ucp.ts` · hivatalos konformancia-teszt: [adatok/ucp-konformancia.txt](adatok/ucp-konformancia.txt) · szabványverzió: 2026-04-08*
+*2026-11-11 · kód: `ucp/` · füstteszt: `scripts/smoke/21-ucp.ts` · hivatalos konformancia-teszt: [adatok/ucp-konformancia.txt](adatok/ucp-konformancia.txt) · szabványverzió: 2026-04-08*
 
 ## 1. Mit csináltunk, és miért
 
@@ -69,7 +69,7 @@ A UCP hivatalos, nyílt forrású tesztcsomagja (`Universal-Commerce-Protocol/co
 
 **A tesztmód két eltérése, nyíltan:**
 
-1. **Szimulált jóváhagyó.** A tesztcsomag szinkron lezárást vár (a `complete` válaszában kész rendelést), mi viszont minden rendelést ember elé teszünk. Tesztmódban egy szimulált jóváhagyó azonnal dönt, ugyanúgy, ahogy a mérőfuttató is jóváhagyott a 19–20. fázis méréseiben.
+1. **Szimulált jóváhagyó.** A tesztcsomag szinkron lezárást vár (a `complete` válaszában kész rendelést), mi viszont minden rendelést ember elé teszünk. Tesztmódban egy szimulált jóváhagyó azonnal dönt, ugyanúgy, ahogy a mérőfuttató is jóváhagyott az értékelő mérésekben.
 2. **Tesztpartner.** A tesztcsomag névtelen vagy általa kitalált e-mailű vásárlóval dolgozik, a B2B-átjáró azonosított partnert kér. Tesztmódban az azonosítatlan vásárlót egy erre a futásra felvett tesztkapcsolattartó partneréhez rendeljük, a futás végén a kapcsolattartót töröljük.
 
 **A 18 sikertelen teszt okai:**

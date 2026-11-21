@@ -1,4 +1,4 @@
-// A `sales` domain MCP szerver (14. fázis): vevők, termékek az ügyfélcsoport árával, ajánlatok – a CRM és a
+// A `sales` domain MCP szerver: vevők, termékek az ügyfélcsoport árával, ajánlatok – a CRM és a
 // katalógus PostgREST-je, valamint az ajánlatmotor JSON-RPC interfésze fölött. Az accept_quote hozza létre a
 // rendelést, ami ezután az `orders` szerveren folytatódik.
 // Futtatás: npm run mcp:sales (http://127.0.0.1:3202/mcp) vagy npx tsx mcp/servers/sales/index.ts --stdio

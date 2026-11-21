@@ -1,5 +1,5 @@
 /**
- * 4. fázis füstteszt: ajánlatmotor JSON-RPC 2.0 (POST /api/legacy/quote-rpc).
+ * Füstteszt: ajánlatmotor JSON-RPC 2.0 (POST /api/legacy/quote-rpc).
  * A független rendszereket igényli (npm run stack:up).
  * A létrehozott tesztajánlatok az adatbázisban maradnak (a seed újratöltése eltünteti őket).
  *
@@ -32,7 +32,7 @@ function check(name: string, ok: boolean, detail: unknown) {
 }
 
 async function main() {
-  console.log(`4. fázis füstteszt – ajánlatmotor (${URL})\n`)
+  console.log(`Füstteszt – ajánlatmotor (${URL})\n`)
 
   // Boríték és hozzáférés
   const rosszKulcs = await rpc('quote.list', {}, 'rossz-kulcs')
@@ -101,7 +101,7 @@ async function main() {
     accept2.result?.status === 'ELFOGADVA' ||
     (accept2.error?.code === -32603 && (accept2.error.data as { reason?: string })?.reason === 'ORDER_CREATE_FAILED')
   check(
-    `accept jóváhagyás után: nem -32010 (${accept2.result ? `rendelés ${accept2.result.orderRef}` : 'rendelésmodul még nincs kész – 7. fázis'})`,
+    `accept jóváhagyás után: nem -32010 (${accept2.result ? `rendelés ${accept2.result.orderRef}` : 'a rendeléskezelő nem hozta létre a rendelést (ORDER_CREATE_FAILED)'})`,
     atjutott,
     accept2
   )

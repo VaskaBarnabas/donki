@@ -3,7 +3,7 @@
 Standardizált [Model Context Protocol](https://modelcontextprotocol.io) szerverek a legacy modulok fölött. Az ágens (vagy bármelyik MCP kliens) csak ezeket az eszközöket látja. A nyers legacy API-k (homlokzat, JSON-RPC, szöveges protokoll, SOAP) és a közvetlen DB-hozzáférés rejtve maradnak.
 
 - **Adat-szerződés:** [docs/mcp-kanonikus-modell.md](../docs/mcp-kanonikus-modell.md)
-- **Terv:** [docs/MCP_AGENS_TERV.md](../docs/MCP_AGENS_TERV.md), [docs/FAZIS13_TERV.md](../docs/FAZIS13_TERV.md)
+- **Terv:** [docs/MCP_AGENS_TERV.md](../docs/MCP_AGENS_TERV.md)
 
 ## Felépítés
 
@@ -14,7 +14,7 @@ mcp/
     hiba.ts         McpHiba → isError eredmény (magyar szöveg + kanonikus hiba JSON), hibaKiolvasas()
     eszkoz.ts       eszköz-regisztráló: jogosultság, idempotencia, naplózás, progress, hibakezelés
     indito.ts       stdio vagy Streamable HTTP (Bearer token → szerepkör)
-    naplo.ts        mcp.tool_calls (17. fázis óta agent_run_id is: az ágens az X-Agens-Futas fejlécben küldi a futás azonosítóját)
+    naplo.ts        mcp.tool_calls (agent_run_id is: az ágens az X-Agens-Futas fejlécben küldi a futás azonosítóját)
     idempotencia.ts mcp.idempotency
     lint.ts         modellfüggetlenségi szabályok ellenőrzése a tools/list-en (+ kockázati osztály)
     torzsadat.ts    közös fordítás: termékkód ↔ raktári cikkszám, CRM UUID ↔ adószám, price_for
@@ -89,7 +89,7 @@ A foglalás, a kiadás és a feloldás szándékosan nincs kiajánlva: ezek a re
 | `get_payments` | Fizetések lekérdezése | viewer+ | R |
 | `cancel_invoice` | Számla sztornózása (csak számlára; díjbekérő a rendelés lemondásával szűnik meg) | finance | **I** |
 
-Kézi „fizetve” rögzítés szándékosan nincs: nem zárná le a rendelést. A sztornó (`cancel_invoice`) a 17. fázisban került be, amikor az ágens réteg jóváhagyási kapuja elkészült; „irreversible” kockázatú, így ágensből csak emberi jóváhagyással hívható. Prompt: `overdue_review`.
+Kézi „fizetve” rögzítés szándékosan nincs: nem zárná le a rendelést. A sztornó (`cancel_invoice`) csak az ágens réteg jóváhagyási kapujával együtt van kiajánlva: „irreversible” kockázatú (a kiállított számla nem vonható vissza, csak ellenszámlával), így ágensből csak emberi jóváhagyással hívható. Prompt: `overdue_review`.
 
 ### `support`
 
@@ -108,7 +108,7 @@ Rendelést csak ajánlatból lehet létrehozni (`sales.accept_quote`), ahogy a v
 
 ## Indítás és csatlakozás
 
-**15. fázis óta az MCP réteg is független rendszer:** az öt szerver a saját konténerében fut (`mcp-orders` … `mcp-support`), saját adatbázissal (`mcp-db`: napló, idempotencia), és a legacy rendszereket a saját címükön, a saját interfészükön hívja. Az `npm run stack:up` elindítja őket:
+**Az MCP réteg is független rendszer:** az öt szerver a saját konténerében fut (`mcp-orders` … `mcp-support`), saját adatbázissal (`mcp-db`: napló, idempotencia), és a legacy rendszereket a saját címükön, a saját interfészükön hívja. Az `npm run stack:up` elindítja őket:
 
 | Szerver | Cím a gépről | A legacy háttér, amit elér |
 |---|---|---|
@@ -120,7 +120,7 @@ Rendelést csak ajánlatból lehet létrehozni (`sales.accept_quote`), ahogy a v
 
 **Tokenek:** `Authorization: Bearer <token>`. Ha a `.env.local`-ban nincs `MCP_TOKENS`, az `npm run stack:secrets` szerepkörönként egy demo-tokent generál a `.env.stack`-be (`token:szerepkör:demo-<szerepkör>`).
 
-**`monitor` szerepkör (18. fázis, a háttérfigyelő):** minden olvasó (`risk: read`) eszközt elér, írót egyiket sem – ezt a `jogosult()` dönti el a kockázati jelölés alapján, nem az eszközök szerepkörlistája (egy új olvasó eszköz így magától elérhető neki, egy új író soha). A tokenjét a `stack:secrets` a meglévők mellé teszi (`…:monitor:figyelo`).
+**`monitor` szerepkör (a háttérfigyelő):** minden olvasó (`risk: read`) eszközt elér, írót egyiket sem – ezt a `jogosult()` dönti el a kockázati jelölés alapján, nem az eszközök szerepkörlistája (egy új olvasó eszköz így magától elérhető neki, egy új író soha). A tokenjét a `stack:secrets` a meglévők mellé teszi (`…:monitor:figyelo`).
 
 A konténerben a szerver minden interfészen figyel, de a DNS-rebinding védelem megmarad: csak a `localhost`, a `127.0.0.1` és a saját szolgáltatásneve fogadható el Host fejlécként.
 

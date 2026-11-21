@@ -1,4 +1,4 @@
-// 21. fázis, UCP-átjáró háttérfolyamatai:
+// UCP-átjáró háttérfolyamatai:
 //   – a portálon jóváhagyott vagy elutasított checkoutok végrehajtása (accept_quote → rendelés, vagy megszakítás);
 //   – a rendelések állapotváltozásának figyelése, és rendelés-esemény (teljes állapot) a platform webhookjára;
 //   – az aláírt webhookok kézbesítése újrapróbálással (RFC 9421, Webhook-Id, Webhook-Timestamp, UCP-Agent).

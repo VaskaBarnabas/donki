@@ -46,12 +46,12 @@ export async function GET(req: Request) {
   return vedett(req, async () => Response.json(await fizetesLekerdezes(createServiceClient(), new URL(req.url).searchParams)))
 }
 
-// GET /api/legacy/payments/reconcile – reconciliation with Stripe (16. fázis)
+// GET /api/legacy/payments/reconcile – reconciliation with Stripe (read-only report)
 export async function RECONCILE(req: Request) {
   return vedett(req, async () => Response.json(await reconcile(createServiceClient())))
 }
 
-// POST /api/legacy/payments/reconcile – előbb átveszi a Stripe-ban lejárt linkeket, utána egyeztet (17. fázis, L6)
+// POST /api/legacy/payments/reconcile – előbb átveszi a Stripe-ban lejárt linkeket, utána egyeztet
 export async function RECONCILE_APPLY(req: Request) {
   return vedett(req, async () => {
     const supabase = createServiceClient()

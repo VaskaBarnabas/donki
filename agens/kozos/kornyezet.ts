@@ -1,11 +1,11 @@
-// Az ágens réteg beállításai (17. fázis). Az ágens natívan fut a gépen (a helyi modell, Ollama miatt); a rendszereket
+// Az ágens réteg beállításai. Az ágens natívan fut a gépen (a helyi modell, Ollama miatt); a rendszereket
 // csak az MCP szervereken éri el. A környezetből csak azt veszi át, ami neki kell: az MCP tokeneket (szerepkörönként),
-// a saját adatbázisa jelszavát és (18. fázis) a háttérfigyelő sor-kulcsait – a rendszerek adatkulcsait nem.
+// a saját adatbázisa jelszavát és a háttérfigyelő sor-kulcsait – a rendszerek adatkulcsait nem.
 
 import { existsSync, readFileSync } from 'node:fs'
 import { parseEnv } from 'node:util'
 
-const KELL = ['MCP_TOKENS', 'AGENS_DB_PASSWORD', 'AGENS_DB_URL', 'AGENS_MODEL', 'AGENS_MODEL_URL', 'AGENS_GONDOLKODAS', 'AGENS_FIGYELO', 'ORDERS_SOR_KEY', 'PAYMENTS_SOR_KEY', 'INVENTORY_API_KEY', 'UCP_ALAIRO_KULCS', 'UCP_ALAP_URL', 'UCP_PLATFORMOK']
+const KELL = ['MCP_TOKENS', 'AGENS_DB_PASSWORD', 'AGENS_APP_DB_PASSWORD', 'AGENS_DB_URL', 'AGENS_MODEL', 'AGENS_MODEL_URL', 'AGENS_GONDOLKODAS', 'AGENS_FIGYELO', 'ORDERS_SOR_KEY', 'PAYMENTS_SOR_KEY', 'INVENTORY_API_KEY', 'UCP_ALAIRO_KULCS', 'UCP_ALAP_URL', 'UCP_PLATFORMOK']
 for (const f of ['.env.local', '.env.stack']) {
   if (!existsSync(f)) continue
   const ertekek = parseEnv(readFileSync(f, 'utf8'))
@@ -17,22 +17,35 @@ for (const f of ['.env.local', '.env.stack']) {
 process.env.LANGSMITH_TRACING = 'false'
 process.env.LANGCHAIN_TRACING_V2 = 'false'
 
-// a hat felhasználói szerepkör és a háttérfigyelő csak olvasó szerepköre (18. fázis; az MCP-n írni nem tud)
+// a hat felhasználói szerepkör és a háttérfigyelő csak olvasó szerepköre (az MCP-n írni nem tud), valamint a UCP-átjáróé
 export const SZEREPKOROK = ['viewer', 'sales', 'logistics', 'finance', 'sales_manager', 'admin', 'monitor', 'ucp'] as const
 export type Szerep = (typeof SZEREPKOROK)[number]
 
+let figyelmeztetve = false
+
 export const BEALLITAS = {
-  // a 0. lépés mérése szerint (2026-10-24) az e4b pontosabb és gyorsabb volt; a 12b: AGENS_MODEL=donki-gemma
+  // az első modellmérés szerint (2026-10-24) az e4b pontosabb és gyorsabb volt; a 12b: AGENS_MODEL=donki-gemma
   modell: process.env.AGENS_MODEL ?? 'donki-gemma-e4b',
   modellUrl: process.env.AGENS_MODEL_URL ?? 'http://127.0.0.1:11434',
   /** a gemma4 „gondolkodás” módja a szakágenseknél (a front-desknél mindig ki) */
   gondolkodas: process.env.AGENS_GONDOLKODAS === '1',
-  dbUrl: () => process.env.AGENS_DB_URL ?? `postgres://postgres:${encodeURIComponent(process.env.AGENS_DB_PASSWORD ?? '')}@127.0.0.1:54108/postgres`,
+  /**
+   * Az agens-db: alapból a korlátozott agens_app szerepkörrel (systems/agens/db/15_szerepkorok.sh). A postgres
+   * szuperfelhasználó csak átmeneti tartalék egy még át nem állított fejlesztői adatbázishoz.
+   */
+  dbUrl: () => {
+    if (process.env.AGENS_DB_URL) return process.env.AGENS_DB_URL
+    const app = process.env.AGENS_APP_DB_PASSWORD
+    if (app) return `postgres://agens_app:${encodeURIComponent(app)}@127.0.0.1:54108/postgres`
+    if (!figyelmeztetve) console.error('[agens] FIGYELEM: nincs AGENS_APP_DB_PASSWORD – az agens-db-hez a postgres szuperfelhasználóval kapcsolódom (npm run stack:secrets)')
+    figyelmeztetve = true
+    return `postgres://postgres:${encodeURIComponent(process.env.AGENS_DB_PASSWORD ?? '')}@127.0.0.1:54108/postgres`
+  },
   /** szakágensenként legfeljebb ennyi eszközhívás egy kérésre */
   maxEszkozHivas: 15,
 }
 
-/** A háttérfigyelő (18. fázis) beállításai. AGENS_FIGYELO=ki: nem indul (pl. a tesztek alatt). */
+/** A háttérfigyelő beállításai. AGENS_FIGYELO=ki: nem indul (pl. a tesztek alatt). */
 export const FIGYELO = {
   bekapcsolva: process.env.AGENS_FIGYELO !== 'ki',
   /** az eseménysorok olvasása */

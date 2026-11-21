@@ -1,4 +1,4 @@
-# Egy független vállalati rendszer képe (15. fázis). Build: --build-arg RENDSZER=billing
+# Egy független vállalati rendszer képe. Build: --build-arg RENDSZER=billing
 # Az esbuild a rendszer belépési pontját EGY fájlba csomagolja; a futó kép csak ezt tartalmazza.
 # A build elbukik, ha a csomagba más rendszer kódja kerülne (systems/kozos/kepellenorzes.mjs).
 

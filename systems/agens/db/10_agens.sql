@@ -1,5 +1,5 @@
--- 17. fázis: az ágens réteg saját adatbázisa. A LangGraph checkpointer a saját tábláit a `langgraph` sémában maga
--- hozza létre (PostgresSaver.setup()); itt az ágens futásainak és lépéseinek naplója van (a 19. fázis mérésének alapja).
+-- Az ágens réteg saját adatbázisa (független a rendszerekétől és a Supabase-től). A LangGraph checkpointer a saját tábláit a `langgraph` sémában maga
+-- hozza létre (PostgresSaver.setup()); itt az ágens futásainak és lépéseinek naplója van (ebből készül a token-, idő- és sikerességmérés).
 create schema agens;
 create schema langgraph;
 

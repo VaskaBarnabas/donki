@@ -1,8 +1,8 @@
 /**
- * 19–20. fázis: a riport a mérésből (ertekeles.futas) – Markdown + CSV. Bármikor újragenerálható; a mérés nem fut újra.
+ * A riport a mérésből (ertekeles.futas) – Markdown + CSV. Bármikor újragenerálható; a mérés nem fut újra.
  *   --meres   a mérés címkéje (alapból a legutóbbi)
  *   --nyers   a nyers változat ebből a mérésből (a javítás után csak az MCP-s fut újra; alapból ugyanaz)
- *   --elozo   egy korábbi MCP-s mérés az előtte–utána összevetéshez (20. fázis)
+ *   --elozo   egy korábbi MCP-s mérés az előtte–utána összevetéshez (egy javítás hatása)
  *   --ki, --csv  a kimenet (alapból riportok/01-meres/ertekeles-<mérés>.md és riportok/01-meres/adatok/<mérés>.csv)
  *
  * Futtatás: npx tsx scripts/ertekeles/riport.ts [--meres 2026-11-07-javitott --nyers 2026-11-03 --elozo 2026-11-03]
@@ -111,7 +111,7 @@ async function main() {
   p()
   const forras = nyersMeres === meres ? `Mérés: ${meres}` : `MCP: ${meres}, nyers: ${nyersMeres}`
   const parancs = `npx tsx scripts/ertekeles/riport.ts --meres ${meres}${nyersMeres !== meres ? ` --nyers ${nyersMeres}` : ''}${elozo ? ` --elozo ${elozo}` : ''}`
-  p(`*${forras} · ${rows.length} futás · ${alapFeladatok.length} feladat${vanKontroll ? ` + ${KONTROLL.size} kontrollfeladat (csak MCP)` : ''} × ${valtozatok.length} változat × ${modellek.length} modell × ${Math.max(...rows.map((r) => r.ismetles))} ismétlés · a módszer: [FAZIS19_TERV.md](${rel('docs/FAZIS19_TERV.md')}), [FAZIS20_TERV.md](${rel('docs/FAZIS20_TERV.md')}) · a nyers adat: [${CSV}](${rel(CSV)}) · újragenerálás: \`${parancs}\`*`)
+  p(`*${forras} · ${rows.length} futás · ${alapFeladatok.length} feladat${vanKontroll ? ` + ${KONTROLL.size} kontrollfeladat (csak MCP)` : ''} × ${valtozatok.length} változat × ${modellek.length} modell × ${Math.max(...rows.map((r) => r.ismetles))} ismétlés · a feladatok: [feladatok.md](${rel('riportok/01-meres/feladatok.md')}) · a nyers adat: [${CSV}](${rel(CSV)}) · újragenerálás: \`${parancs}\`*`)
   p()
   const vMcp = valtozatok.includes('mcp')
   const vNyers = valtozatok.includes('nyers')
@@ -208,7 +208,7 @@ async function main() {
     }
   }
 
-  // ---- 20. fázis: a javítás előtt → után (csak MCP)
+  // ---- a javítás előtt → után (csak MCP)
   if (elozoSorok.length) {
     const ujMcp = rows.filter((r) => r.valtozat === 'mcp')
     p(`## 2/a. A javítás hatása (MCP: ${elozo} → ${meres})`)

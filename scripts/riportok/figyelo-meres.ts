@@ -1,5 +1,5 @@
 /**
- * 20. fázis, „a háttérfigyelő haszna” mérés: valós ütemezéssel (események 15 mp, időzített szabályok 10 perc, elemzés
+ * „A háttérfigyelő haszna” mérés: valós ütemezéssel (események 15 mp, időzített szabályok 10 perc, elemzés
  * 10 mp, helyi modellel) futtatja a figyelőt, közben szándékosan elrontott helyzeteket hoz létre a J1–J9 szabályokra és
  * normál (hibátlan) rendeléseket is. Méri: észlelési idő, kihagyott eset, téves riasztás, az elemzés ideje és tartalma,
  * a magától lezárás a probléma megszűnése után.

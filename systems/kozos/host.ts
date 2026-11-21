@@ -1,4 +1,4 @@
-// Kis HTTP-hosztoló a független rendszerekhez (15. fázis). A meglévő route handlereket (web szabványú
+// Kis HTTP-hosztoló a független rendszerekhez. A meglévő route handlereket (web szabványú
 // Request → Response, ahogy a Next.js-ben voltak) a Node beépített http szerverén futtatja, így a handlerek
 // kódja nem változik. Minden rendszer kap egy GET /health végpontot és egy egyszerű ütemezőt a háttérmunkához
 // (ezek korábban pg_cron jobok voltak az adatbázisban).
@@ -25,11 +25,11 @@ export type RendszerOpciok = {
   utvonalak: Utvonal[]
   /** egészség-ellenőrzések: dobjon kivételt, ha a függőség nem elérhető */
   ellenorzesek?: Record<string, () => Promise<void>>
-  /** a rendszer saját üzenetsorainak metrikái a /health válaszban (16. fázis – a portál sorpanelje) */
+  /** a rendszer saját üzenetsorainak metrikái a /health válaszban (a portál sorpaneljéhez) */
   sorMetrikak?: () => Promise<unknown[]>
 }
 
-const VERZIO = process.env.RENDSZER_VERZIO ?? '15.0.0'
+const VERZIO = process.env.RENDSZER_VERZIO ?? '1.0.0'
 const indulas = Date.now()
 const feladatok = new Map<string, Feladat>()
 
@@ -44,20 +44,48 @@ function illeszt(minta: string, ut: string): Record<string, string | string[]> |
   for (let i = 0; i < m.length; i++) {
     if (m[i].startsWith('*')) {
       if (i >= u.length) return null
-      params[m[i].slice(1)] = u.slice(i).map(decodeURIComponent)
+      params[m[i].slice(1)] = u.slice(i).map(dekodol)
       return params
     }
     if (i >= u.length) return null
-    if (m[i].startsWith(':')) params[m[i].slice(1)] = decodeURIComponent(u[i])
+    if (m[i].startsWith(':')) params[m[i].slice(1)] = dekodol(u[i])
     else if (m[i] !== u[i]) return null
   }
   return m.length === u.length ? params : null
 }
 
+/** A kérés törzsének felső korlátja (bájt). A legacy protokollok üzenetei kicsik; a korlát a memória kimerítése ellen véd. */
+const MAX_TORZS = Number(process.env.RENDSZER_MAX_TORZS ?? 1024 * 1024)
+
+class KeresHiba extends Error {
+  constructor(
+    public readonly status: number,
+    message: string
+  ) {
+    super(message)
+  }
+}
+
 async function torzs(req: IncomingMessage): Promise<Buffer> {
+  const jelzett = Number(req.headers['content-length'] ?? 0)
+  if (jelzett > MAX_TORZS) throw new KeresHiba(413, 'Payload too large')
   const darabok: Buffer[] = []
-  for await (const d of req) darabok.push(d as Buffer)
+  let meret = 0
+  for await (const d of req) {
+    meret += (d as Buffer).length
+    // a maradékot nem olvassuk tovább: a 413-as válasz Connection: close-zal megy, utána a kapcsolat bezárul
+    if (meret > MAX_TORZS) throw new KeresHiba(413, 'Payload too large')
+    darabok.push(d as Buffer)
+  }
   return Buffer.concat(darabok)
+}
+
+function dekodol(s: string): string {
+  try {
+    return decodeURIComponent(s)
+  } catch {
+    throw new KeresHiba(400, 'Bad request: malformed URL encoding')
+  }
 }
 
 async function valaszKiir(res: ServerResponse, r: Response) {
@@ -75,13 +103,15 @@ async function egeszseg(o: RendszerOpciok): Promise<Response> {
       await Promise.race([fn(), new Promise((_, rej) => setTimeout(() => rej(new Error('idotullepes')), 3000))])
       checks[nev] = { ok: true, ms: Date.now() - k }
     } catch (e) {
-      checks[nev] = { ok: false, ms: Date.now() - k, hiba: e instanceof Error ? e.message : String(e) }
+      // a hiba részlete (belső cím, adatbázishiba) csak a naplóba kerül: a /health kulcs nélkül elérhető
+      log(`[${o.rendszer}] egeszseg-ellenorzes (${nev}) hiba:`, e instanceof Error ? e.message : e)
+      checks[nev] = { ok: false, ms: Date.now() - k }
     }
   }
   const ok = Object.values(checks).every((c) => c.ok)
   const queues = o.sorMetrikak ? await o.sorMetrikak().catch(() => null) : undefined
   return Response.json(
-    { status: ok ? 'ok' : 'degraded', system: o.rendszer, name: o.nev, version: VERZIO, uptimeS: Math.round((Date.now() - indulas) / 1000), checks, jobs: [...feladatok.values()], ...(queues !== undefined ? { queues } : {}) },
+    { status: ok ? 'ok' : 'degraded', system: o.rendszer, name: o.nev, version: VERZIO, uptimeS: Math.round((Date.now() - indulas) / 1000), checks, jobs: [...feladatok.values()].map(({ nev, utolsoFutas, utolsoHiba, futasok }) => ({ nev, utolsoFutas, futasok, hibas: utolsoHiba !== null })), ...(queues !== undefined ? { queues } : {}) },
     { status: ok ? 200 : 503 }
   )
 }
@@ -102,6 +132,10 @@ export function inditas(o: RendszerOpciok) {
       }
       res.writeHead(404, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Not found\n')
     } catch (e) {
+      if (e instanceof KeresHiba) {
+        if (!res.headersSent) res.writeHead(e.status, { 'Content-Type': 'text/plain; charset=utf-8', Connection: 'close' }).end(`${e.message}\n`)
+        return
+      }
       log(`[${o.rendszer}] kezeletlen hiba:`, e instanceof Error ? (e.stack ?? e.message) : e)
       if (!res.headersSent) res.writeHead(500, { 'Content-Type': 'text/plain; charset=utf-8' }).end('Internal error\n')
     }
@@ -115,6 +149,7 @@ export function inditas(o: RendszerOpciok) {
   }
   process.on('SIGTERM', leallas)
   process.on('SIGINT', leallas)
+  return szerver
 }
 
 /** Ismétlődő háttérfeladat (a korábbi pg_cron jobok helyett). Egyszerre egy futás; a hibát naplózza, nem áll le. */

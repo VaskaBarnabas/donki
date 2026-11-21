@@ -9,7 +9,7 @@ import { nyitottSzam } from "@/lib/portal/jelzesek";
 import { sajatSzerep } from "@/lib/portal/szerep";
 import { SZEREPKOR_NEV } from "@/lib/szerepkorok";
 
-// A portál elrendezése (16. fázis): „Portál” (irányítópult, rendszerek, integrációk, felhasználók) és
+// A portál elrendezése: „Portál” (irányítópult, rendszerek, integrációk, felhasználók) és
 // „Rendszerek felületei” – a modulonkénti oldalak a régi munkamód: szándékosan egységes ügyfélnézet és
 // összekötés nélkül (ehhez mérjük az ágenseket); az összekötő nézet a portál irányítópultja.
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {

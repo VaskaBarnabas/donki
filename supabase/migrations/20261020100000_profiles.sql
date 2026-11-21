@@ -1,6 +1,6 @@
--- 15. fázis: a Supabase-ben csak a felhasználók maradnak (a modulok adatai a független rendszerek saját
+-- A Supabase-ben csak a felhasználók maradnak (a modulok adatai a független rendszerek saját
 -- adatbázisaiba költöztek). Felhasználói profil a hat szerepkör egyikével – a portál ebből dönti el, ki mit tehet
--- (pl. rendszerek ki/be kapcsolása: csak admin); a 17. fázisban az ágensek MCP-szerepköre is ebből jön.
+-- (pl. rendszerek ki/be kapcsolása: csak admin); a felhasználó nevében futó ágens MCP-szerepköre is ebből jön.
 
 create table public.profiles (
   id           uuid primary key references auth.users (id) on delete cascade,

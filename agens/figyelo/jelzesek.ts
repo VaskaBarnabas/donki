@@ -1,4 +1,4 @@
-// A jelzések tárolása (18. fázis, agens-db: agens.jelzes). Egy kulcsra egyszerre legfeljebb egy nyitott jelzés: az
+// A jelzések tárolása (agens-db: agens.jelzes). Egy kulcsra egyszerre legfeljebb egy nyitott jelzés: az
 // ismételt észlelés csak a darabszámot és az időt frissíti (az egyedi részleges index miatt több folyamat esetén is).
 
 import { db } from '../kozos/naplo'

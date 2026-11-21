@@ -507,7 +507,7 @@ A hét legacy rendszer dokumentációja **5588 szó, 21 632 token**. Egy emberne
 
 ## 19. UCP: a cég kereskedőként a külső vásárló ágenseknek
 
-**Riport:** [20-ucp.md](05-osszehasonlitasok/20-ucp.md), terv: [FAZIS21_TERV.md](../docs/FAZIS21_TERV.md)
+**Riport:** [20-ucp.md](05-osszehasonlitasok/20-ucp.md)
 
 **Mi ez:** a **Universal Commerce Protocol** nyílt szabvány arra, hogyan vásárol egy AI-ágens egy kereskedőtől, a felfedezéstől (`/.well-known/ucp`) a checkouton át az aláírt rendelés-eseményekig. A cég ágensei eddig befelé dolgoztak, a UCP-vel kifelé is nyílt egy csatorna.
 

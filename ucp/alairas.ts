@@ -1,4 +1,4 @@
-// 21. fázis, UCP-átjáró: üzenetaláírás (RFC 9421 HTTP Message Signatures, RFC 9530 Content-Digest), Ed25519 kulccsal.
+// UCP-átjáró: üzenetaláírás (RFC 9421 HTTP Message Signatures, RFC 9530 Content-Digest), Ed25519 kulccsal.
 // A kulcs a UCP_ALAIRO_KULCS környezeti változóban van (PKCS#8 PEM, base64-ben; a stack:secrets generálja); a nyilvános
 // része JWK-ként a /.well-known/ucp profilban jelenik meg. Kulcs nélkül fejlesztéshez egy futásidejű kulcs készül.
 

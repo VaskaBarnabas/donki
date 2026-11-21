@@ -1,4 +1,4 @@
-# Az MCP integrációs réteg képe (15. fázis): mind az öt domain szerver egy képben, külön csomagolva;
+# Az MCP integrációs réteg képe: mind az öt domain szerver egy képben, külön csomagolva;
 # a compose szolgáltatásonként más szervert indít (command: node <szerver>.mjs).
 FROM node:24-alpine AS fuggosegek
 WORKDIR /app

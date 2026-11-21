@@ -1,5 +1,5 @@
 /**
- * 3. fázis füstteszt: raktári worker a pgmq sorokon keresztül, a rendelésmodul poll segédjével.
+ * Füstteszt: raktári worker a pgmq sorokon keresztül, a rendelésmodul poll segédjével.
  * A tesztmozgásokat visszafordítja (ref: SMOKE-…); a DLQ-teszt a 30 mp-es láthatósági idő miatt ~2 perc.
  *
  * Előfeltétel: npm run stack:up (a raktár worker-konténere dolgozza fel a sort)
@@ -8,7 +8,7 @@
 import { raktarHivas, type RaktarParancs } from '../../legacy/orders/raktar-hivas'
 import { adat, psql } from './rendszerek'
 
-// A raktár független rendszer (15. fázis): saját adatbázis, saját sor, saját worker-konténer.
+// A raktár független rendszer: saját adatbázis, saját sor, saját worker-konténer.
 const supabase = adat()
 const queues = supabase.schema('pgmq_public')
 const REF = `SMOKE-${Date.now()}`
@@ -25,7 +25,7 @@ async function hiv(parancs: RaktarParancs) {
 }
 
 async function main() {
-  console.log(`3. fázis füstteszt – raktár (ref: ${REF})\n`)
+  console.log(`Füstteszt – raktár (ref: ${REF})\n`)
 
   // Tesztcikkek a seedből: egy foglalás nélküli, minimum feletti és egy 0 készletű cikk
   const { data: items, error } = await supabase

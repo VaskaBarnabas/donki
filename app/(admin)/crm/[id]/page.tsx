@@ -1,3 +1,6 @@
+// Egy partner a CRM-ben: kapcsolattartók, lehetőségek és tevékenységek. A lehetőség szakaszának módosítása és a
+// tevékenység rögzítése a server actionökben szerepkörhöz kötött (lib/szerepkorok.ts).
+
 import { notFound } from "next/navigation";
 import { RendszerHiany } from "@/components/admin/rendszer-hiany";
 import { crm as crmRendszer } from "@/lib/admin/rendszerek";

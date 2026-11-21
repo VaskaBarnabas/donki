@@ -1,4 +1,4 @@
-// A modell az ágens számára (17. fázis): két művelet – strukturált döntés (a front-desk útválasztása) és válasz
+// A modell az ágens számára: két művelet – strukturált döntés (a front-desk útválasztása) és válasz
 // eszközhívásokkal (a szakágensek). Élesben a helyi Ollama modell (ChatOllama, az Ollama saját API-ján); a tesztben
 // egy forgatókönyv szerint válaszoló modell (agens/teszt-modell.ts) – ugyanezen a felületen.
 

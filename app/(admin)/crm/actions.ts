@@ -1,6 +1,6 @@
 "use server";
 
-// CRM: a CRM rendszer PostgREST interfészén, a portál hozzáférésével – csak bejelentkezett felhasználónak (15. fázis).
+// CRM: a CRM rendszer PostgREST interfészén, a portál hozzáférésével – csak bejelentkezett felhasználónak.
 
 import { jogHiany } from "@/lib/portal/szerep";
 import { revalidatePath } from "next/cache";

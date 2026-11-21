@@ -1,6 +1,7 @@
-// Az `orders` domain MCP szerver (13. fázis, pilot): a rendelési folyamat a régi homlokzat és a Flowable fölött.
+// Az `orders` domain MCP szerver: a rendelési folyamat a régi homlokzat és a Flowable fölött.
 // Futtatás: npm run mcp:orders (Streamable HTTP, http://127.0.0.1:3201/mcp) vagy npx tsx mcp/servers/orders/index.ts --stdio
-// Rendelést szándékosan nem hoz létre – az a sales szerver accept_quote eszköze lesz (14. fázis).
+// Rendelést szándékosan nem hoz létre: rendelés csak elfogadott ajánlatból születik (a sales szerver accept_quote
+// eszköze), így az ár és a kedvezmény-jóváhagyás nem kerülhető meg.
 
 import { McpServer, ResourceTemplate } from '@modelcontextprotocol/sdk/server/mcp.js'
 import { SubscribeRequestSchema, UnsubscribeRequestSchema } from '@modelcontextprotocol/sdk/types.js'

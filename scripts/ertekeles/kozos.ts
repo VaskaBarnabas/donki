@@ -1,4 +1,4 @@
-// A 19. fázis mérésének közös része: a környezet (a rendszerek kulcsai – a nyers ágensnek és az előkészítésnek kell),
+// A mérés közös része: a környezet (a rendszerek kulcsai – a nyers ágensnek és az előkészítésnek kell),
 // egy admin MCP-kapcsolat az előkészítéshez és az ellenőrzéshez (az „igazság” a rendszerből), és a feladatok közös
 // segédei (rendelés adott állapotban, kiszállított rendelések készlete, szövegbeli számok).
 

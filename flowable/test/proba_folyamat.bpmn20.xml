@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<!-- Próba folyamat a 6. fázis füsttesztjéhez: user task, majd üzenetre várás.
+<!-- Próba folyamat a Flowable füsttesztjéhez (06-flowable): user task, majd üzenetre várás.
      Ugyanazokat a REST műveleteket használja, mint később a rendelési folyamat. -->
 <definitions xmlns="http://www.omg.org/spec/BPMN/20100524/MODEL"
              xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI"

@@ -1,4 +1,5 @@
-// A számlázó protokoll parancsai. A saját billing sémáján dolgozik; a bizonylatok GAZDÁJA a Számlázz.hu (16. fázis):
+// A számlázó protokoll parancsai. A saját billing sémáján dolgozik; a bizonylatok GAZDÁJA a Számlázz.hu (a
+// hiteles példány egy valódi számlázóprogramban legyen, ne a prototípus saját adatbázisában):
 // minden kiállítás, sztornó és kifizetés ott is megtörténik (Számla Agent), a gazda összege a mérvadó.
 
 /** A Számlázz.hu hibája → E200 (a szöveg a protokoll szabályai szerint: nagybetű, ékezet és | ; nélkül) */

@@ -1,4 +1,4 @@
-// Reconciliation with Stripe (16. fázis): Stripe is the source of truth for card payments. Every local STRIPE payment
+// Reconciliation with Stripe: Stripe is the source of truth for card payments. Every local STRIPE payment
 // is compared with its Checkout Session (status, amount), and every Checkout Session created by THIS database instance
 // (metadata.systemInstance) must have a local record. Sessions of earlier, discarded database instances (still in the
 // Stripe test account) are out of scope. LEGACY_IMPORT payments never existed in Stripe and are reported separately.
@@ -61,7 +61,7 @@ export async function reconcile(supabase: SupabaseClient) {
 }
 
 /**
- * A Stripe-ban lejárt Checkout Session-ök átvétele (17. fázis, L6): ha a lejárati webhook nem érkezett meg (pl. nem
+ * A Stripe-ban lejárt Checkout Session-ök átvétele: ha a lejárati webhook nem érkezett meg (pl. nem
  * futott a továbbító), a link nálunk „létrehozva” maradt. A Stripe a gazda, így a lejártat átvesszük – ugyanazzal az
  * eseménnyel, mint a webhook (payment.expired). Idempotens: a már lejárt vagy sikeres fizetéshez nem nyúl.
  */

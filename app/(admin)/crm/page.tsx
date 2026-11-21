@@ -1,3 +1,6 @@
+// Partnerlista a CRM saját PostgREST interfészén (a „régi munkamód”: a CRM a saját formátumában, más rendszer
+// adata nélkül). Szűrés névre és ügyfélcsoportra; minden bejelentkezett felhasználó olvashatja.
+
 import { crm as crmRendszer } from "@/lib/admin/rendszerek";
 import { RendszerHiany } from "@/components/admin/rendszer-hiany";
 import { Allapot, Hivatkozas, Kod, Mezo, OldalFejlec, SzovegMezo, SzuroUrlap, Ures, Valaszto } from "@/components/admin/elemek";

@@ -1,4 +1,4 @@
-# A hivatalos UCP-konformanciateszt futtatása (21. fázis)
+# A hivatalos UCP-konformanciateszt futtatása
 
 A tesztcsomag (github.com/Universal-Commerce-Protocol/conformance, Apache-2.0) **nem része a repónak**: külön mappába töltjük le,
 átnézzük, és saját Python-környezetből futtatjuk (`scripts/riportok/ucp-konformancia.sh`).

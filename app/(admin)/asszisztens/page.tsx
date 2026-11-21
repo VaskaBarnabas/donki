@@ -4,9 +4,9 @@ import { sajatSzerep } from "@/lib/portal/szerep";
 import { SZEREPKOR_NEV } from "@/lib/szerepkorok";
 import { AsszisztensChat } from "./chat";
 
-// Asszisztens (17. fázis): az ágens chatben, a bejelentkezett felhasználó szerepkörével. Az író műveletek előtt
+// Asszisztens: az ágens chatben, a bejelentkezett felhasználó szerepkörével. Az író műveletek előtt
 // megáll, és jóváhagyást kér (jóváhagyási kártya). A modell helyben fut (Ollama), a rendszereket az MCP rétegen éri el.
-// 18. fázis: ?jelzes=<id> – új beszélgetés egy jelzésből, az ágens ajánlott kérésével előre kitöltve (csak a jelzés
+// ?jelzes=<id> – új beszélgetés egy jelzésből, az ágens ajánlott kérésével előre kitöltve (csak a jelzés
 // azonosítója kerül az URL-be, a tartalma a szerveren töltődik be, a láthatóság ellenőrzésével).
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;

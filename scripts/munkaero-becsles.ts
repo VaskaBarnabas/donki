@@ -5,7 +5,7 @@
  *
  * Idők percben, darabonként. A „legacy” idők a docs/LEGACY_FORGATOKONYV.md becsléseiből jönnek; a HITL-idők az
  * ágens jóváhagyási kártyáinak, a vázlatok átnézésének és a kivételek kézi kezelésének becslései. Az ágens gépideje a
- * 17. fázis méréseiből: kb. 9 s és kb. 5000 token egy kérésre (gemma4:e4b, egy Apple M5 gépen).
+ * Az ágens első méréséből: kb. 9 s és kb. 5000 token egy kérésre (gemma4:e4b, egy Apple M5 gépen).
  */
 
 type Tetel = {

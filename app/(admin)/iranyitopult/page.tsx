@@ -13,7 +13,7 @@ import { SZEREPKOR_NEV } from "@/lib/szerepkorok";
 import { egyeztetesMost } from "./actions";
 import { forint, Kartya, KartyaToltes, Szam } from "./kartya";
 
-// Irányítópult (16. fázis): a bekötött független rendszerekből lekért adatok egy helyen – az integrációs portál.
+// Irányítópult: a bekötött független rendszerekből lekért adatok egy helyen – az integrációs portál.
 // (A modul-oldalak a „régi munkamód”: rendszerenként külön, a saját formátumukban.)
 
 const KARTYAK = {
@@ -41,7 +41,7 @@ export default async function IranyitopultOldal() {
     if (szerep === "admin") redirect("/integraciok");
     return <OldalFejlec cim="Irányítópult" leiras="A rendszergazda még nem kötötte be a vállalati rendszereket a portálhoz. Amint megtörtént, itt jelennek meg az adataik." />;
   }
-  // a jelzések kártyája mindig elöl: ez a „mire figyelj most” (18. fázis)
+  // a jelzések kártyája mindig elöl: ez a „mire figyelj most”
   const sorrend = ["jelzesek" as const, ...(ELOL[szerep ?? ""] ?? []), ...(Object.keys(KARTYAK) as (keyof typeof KARTYAK)[])].filter((k, i, t) => t.indexOf(k) === i);
 
   const tartalom: Record<keyof typeof KARTYAK, React.ReactNode> = {

@@ -1,4 +1,4 @@
-# A portál képe (15. fázis): Next.js standalone kimenet. A NEXT_PUBLIC_* értékek buildeléskor kerülnek a kódba.
+# A portál képe: Next.js standalone kimenet. A NEXT_PUBLIC_* értékek buildeléskor kerülnek a kódba.
 FROM node:24-alpine AS fuggosegek
 WORKDIR /app
 COPY package.json package-lock.json ./

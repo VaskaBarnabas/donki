@@ -6,7 +6,7 @@ import { szamlak as szamlaLista } from "@/lib/admin/rendszerek";
 import { Terminal } from "./terminal";
 
 // A számlázó a saját formátumában (SZAMLA|LISTA): dátum YYYY.MM.DD, összeg vesszős tizedes.
-// 16. fázis: a bizonylatok gazdája a Számlázz.hu – a „Számlázz.hu” oszlop a szinkron állapotát mutatja.
+// A bizonylatok gazdája a Számlázz.hu (a hiteles példány ott van) – a „Számlázz.hu” oszlop a szinkron állapotát mutatja.
 
 export default async function SzamlazasOldal({ searchParams }: { searchParams: KeresesiParameterek }) {
   const hiany = await RendszerHiany({ rendszer: "billing" });

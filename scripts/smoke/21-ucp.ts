@@ -1,5 +1,5 @@
 /**
- * 21. fázis füstteszt: a UCP-átjáró (Universal Commerce Protocol, kereskedői oldal) modell nélkül, végponttól végpontig.
+ * Füstteszt: a UCP-átjáró (Universal Commerce Protocol, kereskedői oldal) modell nélkül, végponttól végpontig.
  * Saját átjáró-példányt indít (4191), és a vásárló platformot is ő játssza (profil + webhook-fogadó a 4192-n).
  *   felfedezés · platform-engedélyezés és verzió · árazás fillérben, ÁFÁ-val · B2B-azonosítás (kapcsolattartói e-mail)
  *   · hibák (ismeretlen termék, készlethiány, ismeretlen vevő) · teljes csere · idempotencia · lezárás → jóváhagyásra vár

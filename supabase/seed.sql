@@ -1,4 +1,4 @@
--- Legacy CRM – seed adatok (1. fázis)
+-- Legacy CRM – seed adatok (a rendszerek független konténerekbe költözése előtti változat, már nem használt)
 -- Futtatás: npx supabase db push --include-seed
 -- A seed újrafuttatható: először kiüríti a modultáblákat és a sorokat.
 --

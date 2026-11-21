@@ -1,3 +1,6 @@
+// Egy hibajegy a SOAP szolgáltatáson: állapotváltás, garanciaellenőrzés, csere vagy javítás (RMA) indítása és a
+// javításra beküldött termék beérkezése. A garanciát a helpdesk a rendeléskezelő teljesítési idejéből számolja.
+
 import { notFound } from "next/navigation";
 import { RendszerHiany } from "@/components/admin/rendszer-hiany";
 import { AkcioUrlap } from "@/components/admin/akcio-urlap";

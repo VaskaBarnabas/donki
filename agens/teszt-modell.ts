@@ -1,4 +1,4 @@
-// Forgatókönyv szerint válaszoló modell a determinisztikus tesztekhez (17. fázis): ugyanazon a felületen, mint a
+// Forgatókönyv szerint válaszoló modell a determinisztikus tesztekhez: ugyanazon a felületen, mint a
 // helyi modell (AgensModell), így a gráf, a jóváhagyás, az MCP-hívások és a napló valódi – csak a „gondolkodás” előre
 // megírt. Minden hívásnál feljegyzi, milyen üzeneteket és eszközöket kapott a modell (az eszközszűrés ellenőrzéséhez).
 

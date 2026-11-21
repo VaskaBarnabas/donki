@@ -1,5 +1,5 @@
 /**
- * 16. fázis füstteszt: a portál – integrációk (titkosítás, kapcsolatteszt), irányítópult, szerepkörök, vezérlés.
+ * Füstteszt: a portál – integrációk (titkosítás, kapcsolatteszt), irányítópult, szerepkörök, vezérlés.
  *
  * A bejelentkezett ágakhoz két ideiglenes Supabase-felhasználót hoz létre (admin + megtekintő) az admin API-val,
  * a végén törli őket. A portált HTTP-n hívja a felhasználók munkamenet-sütijével (@supabase/ssr formátum).
@@ -106,7 +106,7 @@ async function egeszsegVar(url: string, maxMp = 90): Promise<boolean> {
 const forint = (n: number) => `${Math.round(n).toLocaleString('hu-HU').replace(/ | /g, ' ')} Ft`
 
 async function main() {
-  console.log('16. fázis – portál: integrációk, irányítópult, szerepkörök, vezérlés')
+  console.log('portál: integrációk, irányítópult, szerepkörök, vezérlés')
   const kezdet = Date.now()
   const letrehozott: string[] = []
 
@@ -191,7 +191,7 @@ async function main() {
     const ismeretlen = await a.kliens.rpc('szerepkor_beallitas', { p_user: v.id, p_role: 'root' })
     check(`admin: ismeretlen szerepkör → ${ismeretlen.error?.code}`, ismeretlen.error?.code === '22023', ismeretlen)
 
-    // 18. fázis: a jelzések szerepkör szerint látszanak (a teszt saját jelzéseivel; a végén törli őket)
+    // a jelzések szerepkör szerint látszanak (a teszt saját jelzéseivel; a végén törli őket)
     const tesztJelzes = async (szerep: string) =>
       (await agensDb().query<{ id: number }>(
         `insert into agens.jelzes (kulcs, szabaly, sulyossag, szerepek, cim, allapot, forras, elemzes, javaslat, ajanlott_keres)

@@ -4,8 +4,9 @@ import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@
 import { ALLAPOT_NEV, JOVAHAGYAS_NEV, ucpLista } from "@/lib/portal/ucp";
 import { elutasitas, jovahagyas } from "./actions";
 
-// UCP-rendelések (21. fázis): a Universal Commerce Protocolon érkező, külső vásárló ágensek által leadott rendelések.
-// Minden ilyen rendelés emberi jóváhagyással megy (docs/FAZIS21_TERV.md, D1); a jóváhagyás után az átjáró rögzíti.
+// UCP-rendelések: a Universal Commerce Protocolon érkező, külső vásárló ágensek által leadott rendelések.
+// Minden ilyen rendelés emberi jóváhagyással megy: egy külső, ismeretlen ágens kérése nem kerülhet ember nélkül a
+// rendeléskezelőbe (a cég nevében kötelezettséget vállal). A jóváhagyás után az átjáró rögzíti.
 
 const ft = (n: number | null) => (n === null ? "–" : `${Math.round(n).toLocaleString("hu-HU")} Ft`);
 const ido = (s: string) => new Date(s).toLocaleString("hu-HU", { dateStyle: "short", timeStyle: "short" });

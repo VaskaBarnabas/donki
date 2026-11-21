@@ -90,7 +90,7 @@ export const nevSzavak = (s: string) =>
  */
 export async function vevoKereses(opts: { query?: string; taxNumber?: string; contactEmail?: string; limit: number }): Promise<Vevo[]> {
   let q = crm().schema('crm').from('partners').select(VEVO_MEZOK).order('name').limit(opts.limit)
-  // 21. fázis (UCP): a vevő azonosítása egy kapcsolattartójának e-mail-címével (kis- és nagybetű nem számít)
+  // UCP: a vevő azonosítása egy kapcsolattartójának e-mail-címével (kis- és nagybetű nem számít)
   if (opts.contactEmail) {
     const k = await crm().schema('crm').from('contacts').select('partner_id').ilike('email', opts.contactEmail.replace(/[%_]/g, ''))
     if (k.error) throw new Error(`crm: ${k.error.message}`)

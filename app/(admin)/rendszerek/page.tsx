@@ -8,7 +8,7 @@ import { createClient } from "@/lib/supabase/server";
 import { figyeloAllitas } from "../jelzesek/actions";
 import { RendszerFigyelo } from "./figyelo";
 
-// Rendszerek (16. fázis, teljes változat): a független vállalati rendszerek élő állapota, kapcsolati térképe,
+// Rendszerek: a független vállalati rendszerek élő állapota, kapcsolati térképe,
 // ki/be kapcsolása és naplója. Egy rendszer leállítása a valódi kiesést szimulálja. Csak admin.
 
 export default async function RendszerekOldal() {
@@ -68,7 +68,7 @@ export default async function RendszerekOldal() {
   );
 }
 
-/** A háttérfigyelő (18. fázis) állapota és kapcsolója: az ágens réteg része, a portál folyamatában fut. */
+/** A háttérfigyelő állapota és kapcsolója: az ágens réteg része, a portál folyamatában fut. */
 async function HatterFigyelo() {
   let f: Awaited<ReturnType<typeof figyeloNezet>>;
   try {

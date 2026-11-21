@@ -1,4 +1,4 @@
--- 16. fázis: a bizonylatok gazdája a Számlázz.hu (Számla Agent). A számlázó saját adatbázisa a hivatkozást és a
+-- A bizonylatok gazdája a Számlázz.hu (Számla Agent): a hiteles példány egy valódi számlázóprogramban van. A számlázó saját adatbázisa a hivatkozást és a
 -- szinkron állapotát tartja; a gazda által visszaadott összeg felülírja a sajátot (a Számlázz.hu forintban egészre kerekít).
 --   szamlazz_szam        – a Számlázz.hu sorszáma (D-TST-…, E-TST-…)
 --   szamlazz_kulso_azon  – a Számlázz.hu-ban rögzített külső azonosító: <saját sorszám>@<adatbázis-példány>

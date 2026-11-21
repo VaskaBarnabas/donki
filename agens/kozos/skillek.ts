@@ -1,4 +1,4 @@
-// Skillek (17. fázis): folyamatleírások és üzleti szabályok SKILL.md fájlokban (agens/skills/<nev>/SKILL.md, a
+// Skillek: folyamatleírások és üzleti szabályok SKILL.md fájlokban (agens/skills/<nev>/SKILL.md, a
 // szabványos frontmatterrel). A szakágens utasításában csak a nevük és az egysoros leírásuk szerepel; a teljes
 // szöveget a load_skill eszközzel tölti be, amikor szüksége van rá.
 

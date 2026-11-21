@@ -1,5 +1,5 @@
 /**
- * 20. fázis, 2. kör, Ö4 terhelés: hány felhasználót bír egy gép? 1, 2 és 4 egyszerre futó kérés a helyi Ollamán,
+ * Terhelésmérés: hány felhasználót bír egy gép? 1, 2 és 4 egyszerre futó kérés a helyi Ollamán,
  * olvasó feladatokkal (F04, F09, F15a, F28), modellenként szintenként 12 futás. Mért: futásonkénti idő (a kérés
  * elküldésétől a válaszig, az előkészítés nélkül), áteresztőképesség, siker.
  * Előfeltétel: npm run stack:up, Ollama; a portál és a figyelő ne fusson.

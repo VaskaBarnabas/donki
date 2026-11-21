@@ -7,6 +7,7 @@ import { Agens, type FutasValasz } from '@/agens/futtato'
 import type { JovahagyasKeres } from '@/agens/graf'
 import { db } from '@/agens/kozos/naplo'
 import { BEALLITAS, type Szerep } from '@/agens/kozos/kornyezet'
+import { egyszerre, korlat } from '@/agens/kozos/korlat'
 import { chatKeres } from '@/agens/kozos/terheles'
 import { AGENS_DEF, type AgensNev } from '@/agens/ugynokok'
 import { createClient } from '@/lib/supabase/server'
@@ -93,15 +94,27 @@ export async function beszelgetesek(): Promise<BeszelgetesFej[]> {
 }
 
 /**
- * Új kérés (új vagy meglévő, saját beszélgetésben). `jelzesId`: a beszélgetés egy jelzésből indult (18. fázis,
- * „Megoldás az asszisztensben”) – a jelzés a beszélgetéshez kötődik. A chat-kérés közben a háttérfigyelő nem elemez.
+ * Új kérés (új vagy meglévő, saját beszélgetésben). `jelzesId`: a beszélgetés egy jelzésből indult
+ * („Megoldás az asszisztensben”) – a jelzés a beszélgetéshez kötődik. A chat-kérés közben a háttérfigyelő nem elemez.
  */
+/** Felhasználónként percenként legfeljebb ennyi asszisztens-kérés (üzenet vagy döntés): mindegyik modellfutás. */
+const PERCENKENT = Number(process.env.AGENS_KERES_PERCENKENT ?? 10)
+
+/** Kéréskorlát: percenkénti keret és felhasználónként egyszerre egy futás (a helyi modell drága erőforrás). */
+async function korlatozva<T>(felhasznaloId: string, f: () => Promise<T>): Promise<T> {
+  const k = korlat('asszisztens', felhasznaloId, PERCENKENT, 60_000)
+  if (!k.ok) throw new Error(`Túl sok kérés – próbáld újra ${k.ujraMp} másodperc múlva.`)
+  const v = await egyszerre(`asszisztens:${felhasznaloId}`, 1, () => chatKeres(f))
+  if (v === null) throw new Error('Az előző kérésed még fut – várd meg a válaszát.')
+  return v
+}
+
 export async function kerdes(threadId: string | null, szoveg: string, jelzesId?: number): Promise<Beszelgetes> {
   const f = await felhasznalo()
   if (threadId && !(await sajatE(threadId, f.id))) throw new Error('Ez nem a te beszélgetésed.')
   const a = await agens()
   const helyi = await helyiEszkozok(f.szerep)
-  const v = await chatKeres(() => a.kerdez({ threadId: threadId ?? undefined, szerep: f.szerep, keres: szoveg, felhasznalo: f.id, helyi }))
+  const v = await korlatozva(f.id, () => a.kerdez({ threadId: threadId ?? undefined, szerep: f.szerep, keres: szoveg, felhasznalo: f.id, helyi }))
   if (jelzesId) await megoldasIndult(jelzesId, v.threadId)
   return (await beszelgetes(v.threadId))!
 }
@@ -114,7 +127,7 @@ export async function dontes(threadId: string, dontesek: Record<string, boolean>
   const fuggo = (await a.helyzet(threadId)).jovahagyas
   if (!fuggo.length) throw new Error('Ebben a beszélgetésben nincs jóváhagyásra váró művelet.')
   const helyi = await helyiEszkozok(f.szerep)
-  await chatKeres(() => a.dont({ threadId, dontesek: Object.fromEntries(fuggo.map((j) => [j.id, dontesek[j.id] === true])), helyi }))
+  await korlatozva(f.id, () => a.dont({ threadId, dontesek: Object.fromEntries(fuggo.map((j) => [j.id, dontesek[j.id] === true])), helyi }))
   return (await beszelgetes(threadId))!
 }
 

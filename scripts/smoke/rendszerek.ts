@@ -1,5 +1,5 @@
 /**
- * Közös segéd a füsttesztekhez a független rendszerek világában (15. fázis).
+ * Közös segéd a füsttesztekhez a független rendszerek világában.
  *
  * - URL: a rendszerek gépre kivezetett címei (127.0.0.1)
  * - adat(): „útválasztó” adatkliens – a .schema('inventory'), .schema('orders') stb. hívást a megfelelő rendszer saját

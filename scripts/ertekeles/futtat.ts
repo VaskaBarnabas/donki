@@ -1,5 +1,5 @@
 /**
- * 19. fázis: a mérés futtatója (docs/FAZIS19_TERV.md). Feladat × változat (nyers / MCP) × modell × ismétlés, sorban
+ * A mérés futtatója. Feladat × változat (nyers / MCP) × modell × ismétlés, sorban
  * (a helyi modell egyszerre egy kérést szolgál ki jól). Futásonként: előkészítés → kérés → az elvárt író lépések
  * jóváhagyása (a többi elutasítva, hibának számít) → ellenőrzés a rendszer végállapotából → takarítás. Az eredmény az
  * agens-db ertekeles.futas táblájába kerül; a már meglévő futásokat kihagyja, így egy megszakadt mérés folytatható.

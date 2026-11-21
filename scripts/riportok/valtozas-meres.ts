@@ -1,5 +1,5 @@
 /**
- * 20. fázis, változástűrés-mérés: mi történik, ha egy legacy rendszer interfésze megváltozik?
+ * Változástűrés-mérés: mi történik, ha egy legacy rendszer interfésze megváltozik?
  *   V1 HTTP-homlokzat: mező-átnevezés (carrier_status → delivery_state)  – F09
  *   V2 üzenetsor:      mező-átnevezés (szabad → elerheto)                – F04
  *   V3 JSON-RPC:       metódus-átnevezés (quote.accept/approve → …)      – F06, F07
@@ -65,7 +65,7 @@ const arg = (n: string, d = '') => {
   const i = process.argv.indexOf(`--${n}`)
   return i >= 0 ? process.argv[i + 1] : d
 }
-/** részmérés, pl. --csak V1:S1:mcp --utotag -javitott --build (a 20. fázis hibajavításának igazolása) */
+/** részmérés, pl. --csak V1:S1:mcp --utotag -javitott --build (egy javítás utáni újramérés igazolásához) */
 const CSAK = arg('csak').split(':')
 const UTOTAG = arg('utotag')
 const kell = (v: string, a: string, x?: string) => !CSAK[0] || (CSAK[0] === v && (!CSAK[1] || CSAK[1] === a) && (!CSAK[2] || x === undefined || CSAK[2] === x))

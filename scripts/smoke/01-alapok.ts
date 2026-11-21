@@ -1,5 +1,5 @@
 /**
- * Alapok füstteszt (1. fázis, a 15. fázisban átírva a független rendszerekre): minden rendszer a SAJÁT
+ * Alapok füstteszt: minden rendszer a SAJÁT
  * adatbázisában tartja a sémáját, a seedet és a sorait; nincs közös adatbázis. A rendszerek közötti szándékos
  * eltéréseket (katalógus ↔ raktár név, CRM ↔ számlázó vevő) a teszt a két rendszer adatából veti össze.
  * A seed-ellenőrzések a seedelt azonosítókra szűrnek, mert a későbbi füsttesztek új sorokat hoznak létre.
@@ -44,14 +44,16 @@ for (const [r, semak] of Object.entries(SEMAK)) {
 
 console.log('')
 const crm = psql<Record<string, number>>('crm', `select
-  (select count(*) from crm.partners) as partners, (select count(*) from crm.contacts) as contacts, (select count(*) from crm.deals) as deals,
-  (select count(distinct stage) from crm.deals) as deal_stages, (select count(*) from catalog.categories) as categories,
+  (select count(*) from crm.partners where id::text like '10000000-0000-4000-8000-%') as partners,
+  (select count(*) from crm.contacts where partner_id::text like '10000000-0000-4000-8000-%') as contacts,
+  (select count(*) from crm.deals where id::text like '20000000-0000-4000-8000-%') as deals,
+  (select count(distinct stage) from crm.deals where id::text like '20000000-0000-4000-8000-%') as deal_stages, (select count(*) from catalog.categories) as categories,
   (select count(*) from catalog.products) as products, (select count(distinct customer_group) from catalog.customer_group_discounts) as discount_groups,
   (select count(*) from catalog.products where raktari_kod is null) as products_without_stock_code,
   has_schema_privilege('authenticated', 'crm', 'usage') as auth_crm`)
-check('crm: partnerek', 30, crm.partners)
-check('crm: kapcsolattartók', 60, crm.contacts)
-check('crm: lehetőségek (4 szakasz)', '25/4', `${crm.deals}/${crm.deal_stages}`)
+check('crm: seedelt partnerek', 30, crm.partners)
+check('crm: seedelt partnerek kapcsolattartói', 60, crm.contacts)
+check('crm: seedelt lehetőségek (4 szakasz)', '25/4', `${crm.deals}/${crm.deal_stages}`)
 check('katalógus: kategóriák / termékek', '6/40', `${crm.categories}/${crm.products}`)
 check('katalógus: ügyfélcsoport-kedvezmények', 4, crm.discount_groups)
 check('katalógus: raktári kód nélküli termék', 3, crm.products_without_stock_code)
@@ -71,11 +73,11 @@ const cikkek = psql<{ t: { cikk: number; megnevezes: string }[] }>('inventory', 
 const cikkNev = new Map(cikkek.map((c) => [c.cikk, c.megnevezes]))
 check('katalógus ↔ raktár: eltérő megnevezés', 2, termekek.filter((t) => t.raktari_kod !== null && cikkNev.has(t.raktari_kod) && cikkNev.get(t.raktari_kod) !== t.name).length)
 
-const partnerek = psql<{ t: { name: string; tax_number: string }[] }>('crm', `select json_agg(p) as t from (select name, tax_number from crm.partners) p`).t
+const partnerek = psql<{ t: { name: string; tax_number: string }[] }>('crm', `select json_agg(p) as t from (select name, tax_number from crm.partners where id::text like '10000000-0000-4000-8000-%') p`).t
 const vevok = psql<{ t: { nev: string; adoszam: string }[] }>('billing', `select json_agg(v) as t from (select nev, adoszam from billing.vevok) v`).t
 const vevoAdoszam = new Map(vevok.map((v) => [v.adoszam, v.nev]))
 const nagybetu = (s: string) => s.toUpperCase().replace(/[ÁÉÍÓÖŐÚÜŰ]/g, (c) => 'AEIOOOUUU'['ÁÉÍÓÖŐÚÜŰ'.indexOf(c)])
-check('CRM ↔ számlázó: partner számlázó vevő nélkül', 2, partnerek.filter((p) => !vevoAdoszam.has(p.tax_number)).length)
+check('CRM ↔ számlázó: seedelt partner számlázó vevő nélkül', 2, partnerek.filter((p) => !vevoAdoszam.has(p.tax_number)).length)
 check('CRM ↔ számlázó: eltérő névírás', 1, partnerek.filter((p) => vevoAdoszam.has(p.tax_number) && vevoAdoszam.get(p.tax_number) !== nagybetu(p.name)).length)
 
 const q = psql<Record<string, number>>('quote', `select count(*) as quotes, count(distinct status) as statuses,
@@ -94,8 +96,15 @@ check('rendelés: sorszám ≥ 100045; a Flowable saját adatbázisa', 'true/1',
 const b = psql<Record<string, number | boolean>>('billing', `select
   (select count(*) from billing.szamlak where szam between 'SZ-2026-000180' and 'SZ-2026-000188' or szam = 'DB-2026-000031') as invoices,
   (select count(*) from billing.szamlak where lejart and not fizetve and szam between 'SZ-2026-000180' and 'SZ-2026-000188') as overdue,
+  -- a lejárt-jelölés naponta 02:15 UTC-kor fut, ezért a tegnapi határidő még jelöletlen lehet: az elvárt szám sáv
+  (select count(*) from billing.szamlak where not fizetve and not sztornozva and tipus <> 'STORNO' and hatarido < current_date - 1
+     and szam between 'SZ-2026-000180' and 'SZ-2026-000188') as overdue_min,
+  (select count(*) from billing.szamlak where not fizetve and not sztornozva and tipus <> 'STORNO' and hatarido < current_date
+     and szam between 'SZ-2026-000180' and 'SZ-2026-000188') as overdue_max,
   (select last_value >= 188 from pg_sequences where schemaname = 'billing' and sequencename = 'szamla_seq') as seq`)
-check('számlázó: seedelt bizonylatok / lejárt fizetetlen', '10/3', `${b.invoices}/${b.overdue}`)
+check('számlázó: seedelt bizonylatok', 10, b.invoices)
+// a seed 3 lejártat tartalmaz; az idő múlásával a még nyitott számlák is lejárnak – a jelölésnek a határidőt kell követnie
+check(`számlázó: lejárt fizetetlen (${b.overdue}) a határidők szerint, és legalább a seedelt 3`, true, Number(b.overdue) >= 3 && Number(b.overdue) >= Number(b.overdue_min) && Number(b.overdue) <= Number(b.overdue_max))
 check('számlázó: sorszám ≥ 188', true, b.seq)
 
 const p = psql<Record<string, number>>('payments', `select count(*) as payments from payment.payments where id::text like '30000000-%'`)

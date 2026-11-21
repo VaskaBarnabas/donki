@@ -1,4 +1,4 @@
-// Egy jelzés elemzése (18. fázis): a meglévő kivételkezelő szakágens háttér-módban (front-desk és jóváhagyás nélkül,
+// Egy jelzés elemzése: a meglévő kivételkezelő szakágens háttér-módban (front-desk és jóváhagyás nélkül,
 // a `monitor` szerepkörrel – az MCP-n csak olvashat). A kérés a kivetel-jelzes skill eljárása és az esemény adatai;
 // a válasz három sor (ELEMZÉS / JAVASLAT / KÉRÉS). Ha a modell nem elérhető vagy nem a formában válaszol, a sablonszöveg
 // marad (jelzesek.elemzesSikertelen – később újrapróbálja).

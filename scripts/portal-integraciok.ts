@@ -1,5 +1,5 @@
 /**
- * Az összes rendszer bekötése a portálhoz egy lépésben, a varázsló helyett (16. fázis – a demóhoz és a tesztekhez).
+ * Az összes rendszer bekötése a portálhoz egy lépésben, a varázsló helyett (a demóhoz és a tesztekhez).
  * Ugyanazt csinálja, mint a varázsló: a rendszerek hálózati címe + a hozzáférési kulcs AES-256-GCM-mel titkosítva a
  * Supabase public.integrations táblájába. A kulcsokat a .env.local (legacy kulcsok) és a .env.stack (CRM, raktár) adja;
  * a kulcsokat nem írja ki. Parancssori eszköz: a Supabase service role kulcsával ír (a portál nem kapja meg ezt).

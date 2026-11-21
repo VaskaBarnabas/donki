@@ -1,5 +1,6 @@
-// 20. fázis, tokenomika: két, alapból kikapcsolt bemenet-csökkentés a szakágens modellhívásaihoz. Bekapcsolás:
-// AGENS_TOKEN_OPT=sema,elozmeny. A mentett állapot és a szerver oldali ellenőrzés nem változik, csak az, amit a modell lát.
+// Tokenomika: két, alapból kikapcsolt bemenet-csökkentés a szakágens modellhívásaihoz. Bekapcsolás:
+// AGENS_TOKEN_OPT=sema,elozmeny. Kikapcsolva marad: a mérésben az e4b modellnél 5–10% tokenmegtakarítás mellett a
+// sikeresség 92%-ról 79–86%-ra esett, a 12b-nél pedig a nyereség túl kicsi volt a kockázathoz. A mentett állapot és a szerver oldali ellenőrzés nem változik, csak az, amit a modell lát.
 //   sema      az opcionális eszközparaméterek leírását kihagyja (a kötelező mezők leírása, a típus és az enum megmarad)
 //   sema-mind minden paraméterleírást kihagy (csak méréshez, a hatás felső korlátja)
 //   elozmeny  a legutóbbi eszközválaszoknál régebbi, hosszú eszközválaszokat lerövidíti (a skillek szövege teljes marad)

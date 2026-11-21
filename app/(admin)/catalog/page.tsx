@@ -1,3 +1,5 @@
+// Termékkatalógus a CRM rendszer PostgREST interfészén (catalog séma), kategória és keresés szerint.
+
 import { crm as crmRendszer } from "@/lib/admin/rendszerek";
 import { RendszerHiany } from "@/components/admin/rendszer-hiany";
 import { Allapot, Hivatkozas, Kod, Mezo, OldalFejlec, SzovegMezo, SzuroUrlap, Ures, Valaszto } from "@/components/admin/elemek";

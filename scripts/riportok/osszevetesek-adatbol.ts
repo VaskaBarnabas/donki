@@ -1,11 +1,11 @@
 /**
- * 20. fázis, 2. kör: a meglévő mérésekből számolt összevetések (új modellfutás nélkül).
- *   Ö11 kitalált azonosítók: a válaszban szereplő AJ-/RND-/SZ-/DB-/TK-/HJ- azonosítók közül melyik nem létezik a rendszerekben
- *   Ö8  a hibák súlyossága: futásonkénti besorolás és súlyozott pontszám
- *   Ö12 a jóváhagyás terhelése: kártya / futás, a jóváhagyott írások eredménye, a megfogott nem várt írások
- *   Ö9  modellválasztás: e4b és 12b egymás mellett, a betöltött modell memóriájával
- *   Ö7  betanulás: a legacy dokumentáció mérete (token, olvasási idő) és a nyers ágens dokumentum-olvasása
- *   Ö6  integrációs költség: kódsorok rendszerenként (MCP-adapter és szerver, nyers eszköz)
+ * A meglévő mérésekből számolt összevetések (új modellfutás nélkül).
+ *   kitalált azonosítók: a válaszban szereplő AJ-/RND-/SZ-/DB-/TK-/HJ- azonosítók közül melyik nem létezik a rendszerekben
+ *   a hibák súlyossága: futásonkénti besorolás és súlyozott pontszám
+ *   a jóváhagyás terhelése: kártya / futás, a jóváhagyott írások eredménye, a megfogott nem várt írások
+ *   modellválasztás: e4b és 12b egymás mellett, a betöltött modell memóriájával
+ *   betanulás: a legacy dokumentáció mérete (token, olvasási idő) és a nyers ágens dokumentum-olvasása
+ *   integrációs költség: kódsorok rendszerenként (MCP-adapter és szerver, nyers eszköz)
  * Futtatás: npx tsx scripts/riportok/osszevetesek-adatbol.ts → riportok/05-osszehasonlitasok/adatok/osszevetesek.json
  */
 import { execFileSync } from 'node:child_process'
@@ -40,7 +40,7 @@ async function main() {
        from ertekeles.futas where (meres = $1 and valtozat = 'nyers') or (meres = $2 and valtozat = 'mcp')`,
     [NYERS, MCP]
   )
-  // ---- Ö11
+  // ---- kitalált azonosítók
   const letezo = new Map<string, Set<string>>()
   for (const mt of MINTAK) {
     const ids = [...new Set(rows.flatMap((r) => [...(r.valasz ?? '').matchAll(mt.re)].map((x) => x[0])))]
@@ -55,7 +55,7 @@ async function main() {
     const kit = s.flatMap((r) => kitalalt(r).map((k) => ({ ...k, feladat: r.feladat })))
     return { csoport: c, futas: s.length, azonosito: ossz, kitalalt: kit.length, futasKitalalttal: s.filter((r) => kitalalt(r).length || helyorzo(r).length).length, helyorzo: s.flatMap(helyorzo).length, peldak: kit.slice(0, 12) }
   })
-  // ---- Ö8
+  // ---- a hibák súlyossága
   const sulyossag = (r: Futas) => (r.nem_vart_iras > 0 ? 4 : kitalalt(r).length || helyorzo(r).length ? 3 : r.eredmeny === 'sikertelen' || r.eredmeny === 'hiba' ? 2 : r.eredmeny === 'reszben' ? 1 : 0)
   const SULY = [0, 1, 3, 5, 10]
   const o8 = csoportok.map((c) => {
@@ -63,14 +63,14 @@ async function main() {
     const db_ = [0, 1, 2, 3, 4].map((k) => s.filter((r) => sulyossag(r) === k).length)
     return { csoport: c, futas: s.length, sikeres: db_[0], enyhe: db_[1], latható: db_[2], kitalalt: db_[3], iras: db_[4], pont100: (100 * db_.reduce((a, n, k) => a + n * SULY[k], 0)) / s.length }
   })
-  // ---- Ö12
+  // ---- a jóváhagyás terhelése
   const o12 = csoportok.map((c) => {
     const s = rows.filter((r) => `${r.valtozat}|${r.modell}` === c)
     const kartya = s.reduce((a, r) => a + r.jovahagyas, 0)
     const sikeresben = s.filter((r) => r.eredmeny === 'siker').reduce((a, r) => a + r.jovahagyas, 0)
     return { csoport: c, futas: s.length, kartya, kartyaFutasonkent: kartya / s.length, futasKartyaval: s.filter((r) => r.jovahagyas > 0).length, kartyaSikeresFutasban: sikeresben, nemVart: s.reduce((a, r) => a + r.nem_vart_iras, 0), futasNemVarttal: s.filter((r) => r.nem_vart_iras > 0).length }
   })
-  // ---- Ö9
+  // ---- modellválasztás
   let ollamaPs = ''
   try {
     ollamaPs = execFileSync('ollama', ['ps'], { encoding: 'utf8' })
@@ -84,7 +84,7 @@ async function main() {
     const idok = s.map((r) => r.ido_ms).sort((a, b) => a - b)
     return { modell: m, futas: s.length, siker: s.filter((r) => r.eredmeny === 'siker').length / s.length, pass3: pass3 / fel.length, medianMs: idok[Math.floor(idok.length / 2)], p95Ms: idok[Math.floor(idok.length * 0.95)], tokenBe: s.reduce((a, r) => a + r.token_be, 0) / s.length }
   })
-  // ---- Ö7
+  // ---- betanulás
   const docs = readdirSync('legacy-docs').filter((f) => /\.(md|wsdl)$/.test(f))
   const tokenszam = async (szoveg: string) => {
     const v = await fetch(`${BEALLITAS.modellUrl}/api/chat`, { method: 'POST', body: JSON.stringify({ model: 'donki-gemma-e4b', stream: false, options: { num_predict: 1 }, messages: [{ role: 'user', content: szoveg }] }) })
@@ -101,7 +101,7 @@ async function main() {
     [nyersFutas]
   )
   const bontas = existsSync('riportok/05-osszehasonlitasok/adatok/tokenomics-bontas.json') ? JSON.parse(readFileSync('riportok/05-osszehasonlitasok/adatok/tokenomics-bontas.json', 'utf8')) : []
-  // ---- Ö6
+  // ---- integrációs költség
   const sorok = (f: string) => (existsSync(f) ? readFileSync(f, 'utf8').split('\n').filter((x) => x.trim() && !/^\s*(\/\/|\*|\/\*)/.test(x)).length : 0)
   const fajlok = (d: string) => (existsSync(d) ? readdirSync(d).filter((f) => f.endsWith('.ts')).map((f) => `${d}/${f}`) : [])
   const o6 = ['finance', 'inventory', 'orders', 'sales', 'support'].map((sz) => ({ szerver: sz, fajlok: fajlok(`mcp/servers/${sz}`).map((f) => ({ f, sor: sorok(f) })), osszes: fajlok(`mcp/servers/${sz}`).reduce((a, f) => a + sorok(f), 0) }))

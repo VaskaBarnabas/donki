@@ -36,6 +36,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ action:
     return Response.json(await akcio(createServiceClient(), { ...body, orderNo }))
   } catch (e) {
     console.error('[orders/_engine]', action, orderNo, e)
-    return Response.json({ ok: false, reason: 'ENGINE_ERROR', detail: e instanceof Error ? e.message : String(e) }, { status: 500 })
+    // a kivétel szövege (adatbázis- vagy hálózati részlet) csak a naplóba kerül, a hívó csak az okot kapja
+    return Response.json({ ok: false, reason: 'ENGINE_ERROR' }, { status: 500 })
   }
 }

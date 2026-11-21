@@ -1,4 +1,4 @@
-// Az ágens MCP-kapcsolata (17. fázis): a felhasználó szerepkörének tokenjével kapcsolódik a domain szerverekhez,
+// Az ágens MCP-kapcsolata: a felhasználó szerepkörének tokenjével kapcsolódik a domain szerverekhez,
 // beolvassa az eszközöket a kockázati jelölésükkel (_meta["donki/risk"] – a LangChain MCP-adaptere ezt nem adja át,
 // ezért saját csomagolás), és végrehajtja a hívásokat. Minden kérés megkapja az ágensfutás azonosítóját
 // (X-Agens-Futas), így az MCP naplója (mcp.tool_calls.agent_run_id) összekapcsolható az ágens naplójával.
@@ -30,14 +30,14 @@ export type HivasEredmeny = { ok: boolean; szoveg: string; hibakod: string | nul
 export interface EszkozForras {
   readonly eszkozok: McpEszkoz[]
   eszkoz(nev: string): McpEszkoz | undefined
-  /** hívásonkénti kockázat (19. fázis, a nyers eszközök: ugyanaz az eszköz olvashat vagy írhat); különben az eszközé */
+  /** hívásonkénti kockázat (a nyers eszközöknél: ugyanaz az eszköz olvashat vagy írhat); különben az eszközé */
   hivasKockazat?(nev: string, args: Record<string, unknown>): Kockazat
   hiv(nev: string, args: Record<string, unknown>, hivasAzon: string): Promise<HivasEredmeny>
   zar(): Promise<void>
 }
 
 /**
- * A portál helyi eszköze (17. fázis kiegészítés): nem MCP-n megy, hanem a bejelentkezett felhasználó saját
+ * A portál helyi eszköze: nem MCP-n megy, hanem a bejelentkezett felhasználó saját
  * munkamenetével (pl. a Supabase szerepkör-függvényei). A kockázati jelölés és a jóváhagyás ugyanúgy érvényes.
  */
 export type HelyiEszkoz = Omit<McpEszkoz, 'szerver' | 'idempotens'> & { futtat: (args: Record<string, unknown>) => Promise<HivasEredmeny> }
@@ -76,7 +76,7 @@ export class McpKapcsolat implements EszkozForras {
     const kliensek = new Map<SzerverNev, Client>()
     const eszkozok: McpEszkoz[] = []
     for (const sz of szerverek) {
-      const kliens = new Client({ name: `donki-agens-${szerep}`, version: '17.0.0' })
+      const kliens = new Client({ name: `donki-agens-${szerep}`, version: '1.0.0' })
       await kliens.connect(
         new StreamableHTTPClientTransport(new URL(MCP_SZERVEREK[sz]), {
           requestInit: { headers: { Authorization: `Bearer ${token}`, 'X-Agens-Futas': futasId } },
@@ -131,7 +131,7 @@ export class McpKapcsolat implements EszkozForras {
   }
 
   /**
-   * Eszköz hívása kódból, teljes strukturált eredménnyel (21. fázis, UCP-átjáró): olvasó és író eszköz is; az író a
+   * Eszköz hívása kódból, teljes strukturált eredménnyel (a UCP-átjárónak, nyelvi modell nélkül): olvasó és író eszköz is; az író a
    * megadott idempotencia-kulcsot kapja. Hibánál nem dob kivételt, hanem a kanonikus hibakódot adja vissza.
    */
   async vegrehajt<T = Record<string, unknown>>(nev: string, args: Record<string, unknown>, idempotencia?: string): Promise<{ ok: true; adat: T } | { ok: false; hibakod: string; uzenet: string }> {
@@ -151,7 +151,7 @@ export class McpKapcsolat implements EszkozForras {
   }
 
   /**
-   * Olvasó eszköz hívása kódból (18. fázis, a háttérfigyelő szabályai): a strukturált eredmény csonkítás nélkül.
+   * Olvasó eszköz hívása kódból (a háttérfigyelő szabályai): a strukturált eredmény csonkítás nélkül.
    * Író eszközt nem hív (a figyelő semmit nem módosít); hibánál kivételt dob.
    */
   async olvas<T = Record<string, unknown>>(nev: string, args: Record<string, unknown> = {}): Promise<T> {

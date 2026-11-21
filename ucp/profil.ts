@@ -1,4 +1,4 @@
-// 21. fázis, UCP-átjáró: felfedezés (/.well-known/ucp), a platform azonosítása (UCP-Agent) és a képességek egyeztetése.
+// UCP-átjáró: felfedezés (/.well-known/ucp), a platform azonosítása (UCP-Agent) és a képességek egyeztetése.
 
 import { createHash, createPublicKey, verify, type JsonWebKeyInput } from 'node:crypto'
 import { lookup } from 'node:dns/promises'

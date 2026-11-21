@@ -67,7 +67,8 @@ export async function fizetesLetrehozas(supabase: SupabaseClient, body: unknown)
   try {
     szamla = await szamlazo(`SZAMLA|LEKER|${invoiceRef}`)
   } catch (e) {
-    throw new ApiHiba(502, 'billing_unavailable', `Billing service unavailable: ${e instanceof Error ? e.message : e}`)
+    console.error('[payments] a szamlazo nem erheto el:', e instanceof Error ? e.message : e)
+    throw new ApiHiba(502, 'billing_unavailable', 'Billing service unavailable')
   }
   if (szamla[0] === 'ERR' && szamla[1] === 'E108') throw new ApiHiba(404, 'not_found', `Invoice ${invoiceRef} not found`)
   if (szamla[0] !== 'OK') throw new ApiHiba(502, 'billing_error', `Billing error: ${szamla.join('|')}`)
@@ -131,7 +132,8 @@ export async function fizetesLetrehozas(supabase: SupabaseClient, body: unknown)
     )
   } catch (e) {
     await t.torol(supabase, fizetes.id)
-    throw new ApiHiba(502, 'stripe_error', `Stripe error: ${e instanceof Error ? e.message : e}`)
+    console.error('[payments] Stripe hiba:', e instanceof Error ? e.message : e)
+    throw new ApiHiba(502, 'stripe_error', 'Payment provider error')
   }
 }
 
@@ -148,7 +150,7 @@ export async function fizetesLekerdezes(supabase: SupabaseClient, query: URLSear
   if (invoiceRef) {
     return { data: (await t.szamlaAlapjan(supabase, invoiceRef)).map(t.dto) }
   }
-  // list mode (16. fázis): GET ?status=SUCCEEDED&limit=50  – newest first, max 200
+  // list mode: GET ?status=SUCCEEDED&limit=50  – newest first, max 200
   const status = query.get('status')
   const limitParam = query.get('limit')
   if (status !== null || limitParam !== null) {

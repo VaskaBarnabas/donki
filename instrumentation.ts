@@ -1,5 +1,5 @@
-// A portál szerverének indulásakor egyszer fut (Next.js instrumentation). 18. fázis: a háttérfigyelő (eseményvezérelt
-// kivételkezelő) innen indul, így továbbra is egyetlen `npm run dev` indít mindent. Csak a Node.js futtatókörnyezetben;
+// A portál szerverének indulásakor egyszer fut (Next.js instrumentation). A háttérfigyelő (eseményvezérelt
+// kivételkezelő) innen indul, így egyetlen `npm run dev` indít mindent. Csak a Node.js futtatókörnyezetben;
 // kikapcsolás: AGENS_FIGYELO=ki (pl. a tesztek alatt) vagy a Rendszerek oldal kapcsolója.
 
 export async function register() {

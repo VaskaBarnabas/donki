@@ -1,5 +1,5 @@
 /**
- * 17. fázis élő teszt: az ágens a helyi modellel (Ollama, donki-gemma), valódi rendszereken. A modell válasza
+ * Élő teszt: az ágens a helyi modellel (Ollama, donki-gemma), valódi rendszereken. A modell válasza
  * futásonként eltérhet, ezért minden feladat többször fut, és az eredmény sikerességi arány (nem OK/HIBA).
  * A teszt a lekérdezett adatot maga hozza létre az MCP-n át (saját rendelés, saját kiszállított rendelés);
  * törzsadatként csak a CRM vevőit és termékeit használja. Az író lépéseket automatikusan hagyja jóvá.
@@ -56,7 +56,7 @@ const osszegbenVan = (szoveg: string, osszeg: string) => {
 }
 
 async function main() {
-  console.log(`17. fázis – élő ágens-teszt (${MODELL}, ${ISMETLES}× feladatonként, küszöb: ${KUSZOB}/${ISMETLES})`)
+  console.log(`élő ágens-teszt (${MODELL}, ${ISMETLES}× feladatonként, küszöb: ${KUSZOB}/${ISMETLES})`)
   const kezdet = Date.now()
 
   // ------------------------------------------------------------ előkészítés (MCP-n át, nem az ágens)

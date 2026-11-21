@@ -1,0 +1,43 @@
+# Folyamatos integráció: minden pushnál és pull requestnél a futó rendszer nélkül ellenőrizhető lépések.
+# A füsttesztek (scripts/smoke/) a teljes konténeres rendszert és külső tesztfiókokat (Stripe, Számlázz.hu) igényelnek,
+# ezért azok nem itt, hanem a fejlesztői gépen futnak (docs/CLAUDE.md).
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  ellenorzes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-fund
+      - name: Sérülékeny éles függőségek (magas vagy kritikus)
+        run: npm audit --omit=dev --audit-level=high
+      - name: Típusellenőrzés
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Egységtesztek
+        run: npm test
+      - name: Éles build
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: 1
+          # csak a buildhez kell (a böngészőkódba kerül); valódi kulcs nem kerül a CI-ba
+          NEXT_PUBLIC_SUPABASE_URL: https://example.supabase.co
+          NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: ci-placeholder

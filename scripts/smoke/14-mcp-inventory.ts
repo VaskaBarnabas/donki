@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-explicit-any -- a füstteszt típus nélküli JSON válaszokat vizsgál */
 /**
- * 14. fázis: az `inventory` MCP szerver füsttesztje. Készlet termékkódon (a cikkszám rejtve), minimum alatti
+ * Az `inventory` MCP szerver füsttesztje. Készlet termékkódon (a cikkszám rejtve), minimum alatti
  * tételek, korrekció és beérkezés, a raktári hibakódok leképezése, idempotencia. Minden mozgást visszaállít.
  *
  * Előfeltétel: a raktárrendszer fut (npm run stack:up – a worker a saját konténerében).
@@ -14,7 +14,7 @@ import { check, eszkozlistaEllenorzes, hiv, legacyNyom, mcpSemaEllenorzes, naplo
 const TOOLS = ['check_stock', 'list_low_stock', 'adjust_stock']
 
 async function main() {
-  console.log('14. fázis – inventory MCP szerver füstteszt')
+  console.log('inventory MCP szerver füstteszt')
   const kezdet = Date.now()
   const kezdetIso = new Date().toISOString()
   await mcpSemaEllenorzes()

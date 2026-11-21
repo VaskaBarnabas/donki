@@ -1,4 +1,4 @@
-// A UCP-rendelések oldal szerveroldala (21. fázis): a külső vásárló ágensek által leadott, jóváhagyásra váró rendelések
+// A UCP-rendelések oldal szerveroldala: a külső vásárló ágensek által leadott, jóváhagyásra váró rendelések
 // az agens-db ucp sémájából. A jóváhagyás itt csak döntés; a végrehajtást (accept_quote → rendelés) az átjáró háttér-
 // folyamata végzi az MCP-n, a szűk `ucp` szerepkörrel. Látja mindenki, dönteni az értékesítési vezető és az admin tud.
 
