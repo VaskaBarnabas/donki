@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a4a4a"/></marker></defs>
+<rect width="800" height="600" fill="#ffffff"/>
+<rect x="18" y="14" width="144" height="42" rx="6" fill="#ffffff" stroke="#4a4a4a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="90" y="31.8375" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#262626">Külső vásárló ágens</text>
+<text x="90" y="46.2125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#262626">(UCP-platform)</text>
+<path d="M90,56 L90,585" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="258" y="14" width="144" height="42" rx="6" fill="#e7f2e7" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="330" y="31.8375" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#262626">UCP-átjáró</text>
+<text x="330" y="46.2125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#262626">nyelvi modell nélkül</text>
+<path d="M330,56 L330,585" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="488" y="14" width="144" height="42" rx="6" fill="#fdf1dc" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="560" y="31.8375" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#262626">MCP-réteg</text>
+<text x="560" y="46.2125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#262626">(ucp szerepkör)</text>
+<path d="M560,56 L560,585" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="648" y="14" width="144" height="42" rx="6" fill="#e6edf7" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="720" y="31.8375" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#262626">Portál</text>
+<text x="720" y="46.2125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#262626">értékesítési vezető</text>
+<path d="M720,56 L720,585" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M94,98 L326,98" fill="none" stroke="#4a4a4a" stroke-width="1.3" marker-end="url(#ny)"/>
+<text x="210" y="80" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">checkout létrehozása</text>
+<text x="210" y="93" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">(aláírt kérés, platformprofil)</text>
+<path d="M334,144 L556,144" fill="none" stroke="#4a4a4a" stroke-width="1.3" marker-end="url(#ny)"/>
+<text x="445" y="126" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">termék, készlet, vevő azonosítása</text>
+<text x="445" y="139" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">(kapcsolattartói e-mail)</text>
+<path d="M334,190 L556,190" fill="none" stroke="#4a4a4a" stroke-width="1.3" marker-end="url(#ny)"/>
+<text x="445" y="172" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">ajánlat (create_quote)</text>
+<text x="445" y="185" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">ügyfélcsoport szerinti árral</text>
+<path d="M326,236 L94,236" fill="none" stroke="#4a4a4a" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#ny)"/>
+<text x="210" y="218" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">kész a lezárásra,</text>
+<text x="210" y="231" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">összegek ÁFÁ-val</text>
+<path d="M94,282 L326,282" fill="none" stroke="#4a4a4a" stroke-width="1.3" marker-end="url(#ny)"/>
+<text x="210" y="264" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">lezárás</text>
+<text x="210" y="277" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">díjbekérős fizetéssel</text>
+<path d="M326,316 L94,316" fill="none" stroke="#4a4a4a" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#ny)"/>
+<text x="210" y="310" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">feldolgozás alatt</text>
+<path d="M334,356 L716,356" fill="none" stroke="#4a4a4a" stroke-width="1.3" marker-end="url(#ny)"/>
+<text x="525" y="338" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">jóváhagyásra vár</text>
+<text x="525" y="351" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">(UCP-rendelések oldal)</text>
+<rect x="650" y="372" width="140" height="46" rx="4" fill="#fff" stroke="#4a4a4a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="658" y="387" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#262626">emberi döntés</text>
+<text x="720" y="406" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">jóváhagyom / elutasítom</text>
+<path d="M716,448 L334,448" fill="none" stroke="#4a4a4a" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#ny)"/>
+<text x="525" y="442" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">döntés</text>
+<path d="M334,494 L556,494" fill="none" stroke="#4a4a4a" stroke-width="1.3" marker-end="url(#ny)"/>
+<text x="445" y="476" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">[jóváhagyva] ajánlat elfogadása</text>
+<text x="445" y="489" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">(accept_quote) → rendelés</text>
+<path d="M326,540 L94,540" fill="none" stroke="#4a4a4a" stroke-width="1.3" marker-end="url(#ny)"/>
+<text x="210" y="522" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">aláírt rendelés-webhook</text>
+<text x="210" y="535" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">(completed, rendelésszám)</text>
+<rect x="264" y="557" width="530" height="18" fill="#ffffff"/>
+<text x="270" y="570" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="start" fill="#6b6b6b" font-style="italic">[elutasítva] a checkout megszakad, az indok a vásárlóhoz kerül, rendelés nem jön létre</text>
+</svg>

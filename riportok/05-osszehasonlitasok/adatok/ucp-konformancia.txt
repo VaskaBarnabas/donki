@@ -19,7 +19,7 @@ business_logic_test.BusinessLogicTest.test_discount_flow
 Test that valid discount codes decrease the total amount.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/business_logic_test.py", line 262, in test_discount_flow
+  File "<UCP_KONF_MAPPA>/conformance/business_logic_test.py", line 262, in test_discount_flow
     self.assertTrue(
     ~~~~~~~~~~~~~~~^
       discounts_obj and discounts_obj.applied,
@@ -36,7 +36,7 @@ business_logic_test.BusinessLogicTest.test_multiple_discounts_one_rejected
 Test requesting multiple discounts where one is valid and one is not.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/business_logic_test.py", line 366, in test_multiple_discounts_one_rejected
+  File "<UCP_KONF_MAPPA>/conformance/business_logic_test.py", line 366, in test_multiple_discounts_one_rejected
     self.assertTrue(discounts_obj and discounts_obj.applied)
     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: None is not true
@@ -47,7 +47,7 @@ business_logic_test.BusinessLogicTest.test_totals_calculation_on_create
 Test that totals are calculated correctly upon checkout creation.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/business_logic_test.py", line 145, in test_totals_calculation_on_create
+  File "<UCP_KONF_MAPPA>/conformance/business_logic_test.py", line 145, in test_totals_calculation_on_create
     self.assertEqual(
     ~~~~~~~~~~~~~~~~^
       li_total,
@@ -66,7 +66,7 @@ card_credential_test.CardCredentialTest.test_card_credential_payment
 Test successful payment processing with raw Card Credential.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/card_credential_test.py", line 76, in test_card_credential_payment
+  File "<UCP_KONF_MAPPA>/conformance/card_credential_test.py", line 76, in test_card_credential_payment
     self.assertEqual(
     ~~~~~~~~~~~~~~~~^
       response.json().get("status"),
@@ -90,7 +90,7 @@ fulfillment_test.FulfillmentTest.test_fulfillment_flow
 Test the complete fulfillment selection flow.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/fulfillment_test.py", line 185, in test_fulfillment_flow
+  File "<UCP_KONF_MAPPA>/conformance/fulfillment_test.py", line 185, in test_fulfillment_flow
     self.assertEqual(
     ~~~~~~~~~~~~~~~~^
       total_obj.amount,
@@ -108,7 +108,7 @@ fulfillment_test.FulfillmentTest.test_known_customer_one_address
 Test that a known customer's stored addresses get injected.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/fulfillment_test.py", line 376, in test_known_customer_one_address
+  File "<UCP_KONF_MAPPA>/conformance/fulfillment_test.py", line 376, in test_known_customer_one_address
     self.assertTrue(destinations, "Stored addresses were not injected")
     ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: [] is not true : Stored addresses were not injected
@@ -119,7 +119,7 @@ fulfillment_test.FulfillmentTest.test_known_user_existing_address_reuse
 Test that an existing address is reused (same ID returned).
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/fulfillment_test.py", line 582, in test_known_user_existing_address_reuse
+  File "<UCP_KONF_MAPPA>/conformance/fulfillment_test.py", line 582, in test_known_user_existing_address_reuse
     self.assertIsNotNone(
     ~~~~~~~~~~~~~~~~~~~~^
       injected, f"Stored address {stored_address} was not injected"
@@ -134,10 +134,10 @@ invalid_input_test.InvalidInputTest.test_invalid_adjustment_status
 Test that an invalid adjustment status is rejected.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/invalid_input_test.py", line 79, in test_invalid_adjustment_status
+  File "<UCP_KONF_MAPPA>/conformance/invalid_input_test.py", line 79, in test_invalid_adjustment_status
     self.assert_response_status(resp, 422)
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/framework/base_test.py", line 239, in assert_response_status
+  File "<UCP_KONF_MAPPA>/conformance/framework/base_test.py", line 239, in assert_response_status
     self.assertIn(
     ~~~~~~~~~~~~~^
       response.status_code,
@@ -155,10 +155,10 @@ invalid_input_test.InvalidInputTest.test_malformed_adjustment_payload
 Test that malformed adjustment payloads are rejected.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/invalid_input_test.py", line 136, in test_malformed_adjustment_payload
+  File "<UCP_KONF_MAPPA>/conformance/invalid_input_test.py", line 136, in test_malformed_adjustment_payload
     self.assert_response_status(resp, 422)
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/framework/base_test.py", line 239, in assert_response_status
+  File "<UCP_KONF_MAPPA>/conformance/framework/base_test.py", line 239, in assert_response_status
     self.assertIn(
     ~~~~~~~~~~~~~^
       response.status_code,
@@ -176,7 +176,7 @@ invalid_input_test.InvalidInputTest.test_unknown_discount_code
 Test that unknown discount codes are ignored.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/invalid_input_test.py", line 103, in test_unknown_discount_code
+  File "<UCP_KONF_MAPPA>/conformance/invalid_input_test.py", line 103, in test_unknown_discount_code
     self.assertIsNone(
     ~~~~~~~~~~~~~~~~~^
       discount_total, "Unknown discount code should not apply discount"
@@ -191,10 +191,10 @@ order_test.OrderTest.test_order_adjustments
 Test that order adjustments are persisted.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/order_test.py", line 357, in test_order_adjustments
+  File "<UCP_KONF_MAPPA>/conformance/order_test.py", line 357, in test_order_adjustments
     self.assert_response_status(resp, 200)
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/framework/base_test.py", line 239, in assert_response_status
+  File "<UCP_KONF_MAPPA>/conformance/framework/base_test.py", line 239, in assert_response_status
     self.assertIn(
     ~~~~~~~~~~~~~^
       response.status_code,
@@ -212,10 +212,10 @@ order_test.OrderTest.test_order_update
 Test updating an existing order.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/order_test.py", line 311, in test_order_update
+  File "<UCP_KONF_MAPPA>/conformance/order_test.py", line 311, in test_order_update
     self.assert_response_status(resp, 200)
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/framework/base_test.py", line 239, in assert_response_status
+  File "<UCP_KONF_MAPPA>/conformance/framework/base_test.py", line 239, in assert_response_status
     self.assertIn(
     ~~~~~~~~~~~~~^
       response.status_code,
@@ -233,10 +233,10 @@ simulation_url_security_test.SecurityTest.test_simulation_endpoint_correct_secre
 Test access with the correct secret returns 200.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/simulation_url_security_test.py", line 55, in test_simulation_endpoint_correct_secret
+  File "<UCP_KONF_MAPPA>/conformance/simulation_url_security_test.py", line 55, in test_simulation_endpoint_correct_secret
     self.assert_response_status(response, 200)
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/framework/base_test.py", line 239, in assert_response_status
+  File "<UCP_KONF_MAPPA>/conformance/framework/base_test.py", line 239, in assert_response_status
     self.assertIn(
     ~~~~~~~~~~~~~^
       response.status_code,
@@ -254,10 +254,10 @@ simulation_url_security_test.SecurityTest.test_simulation_endpoint_incorrect_sec
 Test access with an incorrect secret returns 403.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/simulation_url_security_test.py", line 42, in test_simulation_endpoint_incorrect_secret
+  File "<UCP_KONF_MAPPA>/conformance/simulation_url_security_test.py", line 42, in test_simulation_endpoint_incorrect_secret
     self.assert_response_status(response, 403)
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/framework/base_test.py", line 239, in assert_response_status
+  File "<UCP_KONF_MAPPA>/conformance/framework/base_test.py", line 239, in assert_response_status
     self.assertIn(
     ~~~~~~~~~~~~~^
       response.status_code,
@@ -275,10 +275,10 @@ simulation_url_security_test.SecurityTest.test_simulation_endpoint_missing_heade
 Test access without the secret header returns 403.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/simulation_url_security_test.py", line 31, in test_simulation_endpoint_missing_header
+  File "<UCP_KONF_MAPPA>/conformance/simulation_url_security_test.py", line 31, in test_simulation_endpoint_missing_header
     self.assert_response_status(response, 403)
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/framework/base_test.py", line 239, in assert_response_status
+  File "<UCP_KONF_MAPPA>/conformance/framework/base_test.py", line 239, in assert_response_status
     self.assertIn(
     ~~~~~~~~~~~~~^
       response.status_code,
@@ -296,7 +296,7 @@ webhook_structure_test.WebhookStructureTest.test_transient_failure_retries_prese
 A failed delivery is retried as the same webhook event.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/webhook_structure_test.py", line 221, in test_transient_failure_retries_preserve_event_identity
+  File "<UCP_KONF_MAPPA>/conformance/webhook_structure_test.py", line 221, in test_transient_failure_retries_preserve_event_identity
     self.assertGreaterEqual(
     ~~~~~~~~~~~~~~~~~~~~~~~^
       len(deliveries),
@@ -314,10 +314,10 @@ webhook_test.WebhookTest.test_webhook_event_stream
 Test that completing and then shipping an order each notify.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/webhook_test.py", line 110, in test_webhook_event_stream
+  File "<UCP_KONF_MAPPA>/conformance/webhook_test.py", line 110, in test_webhook_event_stream
     self.assert_response_status(ship_response, 200)
     ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/framework/base_test.py", line 239, in assert_response_status
+  File "<UCP_KONF_MAPPA>/conformance/framework/base_test.py", line 239, in assert_response_status
     self.assertIn(
     ~~~~~~~~~~~~~^
       response.status_code,
@@ -335,7 +335,7 @@ webhook_test.WebhookTest.test_webhook_order_address_known_customer
 Test that webhook contains correct address for known customer/address.
 ----------------------------------------------------------------------
 Traceback (most recent call last):
-  File "/private/tmp/claude-501/-Users-vaskabarnabas-Documents-Szakdoga-donki/6ed02f0f-6551-4bbc-9360-ef849a10c4ed/scratchpad/ucp-kulso/conformance/webhook_test.py", line 260, in test_webhook_order_address_known_customer
+  File "<UCP_KONF_MAPPA>/conformance/webhook_test.py", line 260, in test_webhook_order_address_known_customer
     self.assertIsNotNone(selected_destination)
     ~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^
 AssertionError: unexpectedly None

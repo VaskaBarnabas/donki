@@ -3,7 +3,6 @@
 Standardizált [Model Context Protocol](https://modelcontextprotocol.io) szerverek a legacy modulok fölött. Az ágens (vagy bármelyik MCP kliens) csak ezeket az eszközöket látja. A nyers legacy API-k (homlokzat, JSON-RPC, szöveges protokoll, SOAP) és a közvetlen DB-hozzáférés rejtve maradnak.
 
 - **Adat-szerződés:** [docs/mcp-kanonikus-modell.md](../docs/mcp-kanonikus-modell.md)
-- **Terv:** [docs/MCP_AGENS_TERV.md](../docs/MCP_AGENS_TERV.md)
 
 ## Felépítés
 

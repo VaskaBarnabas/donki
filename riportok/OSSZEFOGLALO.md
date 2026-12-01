@@ -598,4 +598,4 @@ A hét legacy rendszer dokumentációja **5588 szó, 21 632 token**. Egy emberne
 | [05/15](05-osszehasonlitasok/15-integracio.md)–[19](05-osszehasonlitasok/19-jovahagyas.md) (integráció, betanulás, hibasúlyosság, modellválasztás, jóváhagyás) | `scripts/riportok/osszevetesek-adatbol.ts` | `05-osszehasonlitasok/adatok/osszevetesek.json` |
 | [05/20-ucp.md](05-osszehasonlitasok/20-ucp.md) | `scripts/smoke/21-ucp.ts`, `scripts/riportok/ucp-konformancia.sh` | `05-osszehasonlitasok/adatok/ucp-konformancia.txt` |
 
-Az újrafuttatás parancsai: [docs/CLAUDE.md](../docs/CLAUDE.md). A riportok indexe: [README.md](README.md).
+Az újrafuttatás parancsai: [docs/FEJLESZTES.md](../docs/FEJLESZTES.md). A riportok indexe: [README.md](README.md).

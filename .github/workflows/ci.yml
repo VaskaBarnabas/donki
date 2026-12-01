@@ -1,6 +1,6 @@
 # Folyamatos integráció: minden pushnál és pull requestnél a futó rendszer nélkül ellenőrizhető lépések.
 # A füsttesztek (scripts/smoke/) a teljes konténeres rendszert és külső tesztfiókokat (Stripe, Számlázz.hu) igényelnek,
-# ezért azok nem itt, hanem a fejlesztői gépen futnak (docs/CLAUDE.md).
+# ezért azok nem itt, hanem a fejlesztői gépen futnak (docs/FEJLESZTES.md).
 name: CI
 
 on:

@@ -1,6 +1,6 @@
 #!/bin/sh
-# 21. fázis: a hivatalos UCP-konformanciateszt futtatása a saját átjárónk ellen, konformancia-tesztmódban.
-# A tesztcsomag és a Python-környezete a repón kívül van (UCP_KONF_MAPPA, alapból a munkamenet scratchpad-je):
+# A hivatalos UCP-konformanciateszt futtatása a saját átjárónk ellen, konformancia-tesztmódban.
+# A tesztcsomag és a Python-környezete a repón kívül van (UCP_KONF_MAPPA):
 #   git clone https://github.com/Universal-Commerce-Protocol/conformance <mappa>/conformance
 #   python3 -m venv <mappa>/venv && <mappa>/venv/bin/pip install 'ucp-sdk==0.4.6' absl-py httpx pydantic fastapi uvicorn pytest pyyaml
 # Futtatás: sh scripts/riportok/ucp-konformancia.sh  →  riportok/05-osszehasonlitasok/adatok/ucp-konformancia.txt

@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="610" viewBox="0 0 800 610">
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a4a4a"/></marker></defs>
+<rect width="800" height="610" fill="#ffffff"/>
+<rect x="10" y="14" width="120" height="42" rx="6" fill="#e6edf7" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="70" y="31.8375" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#262626">Hívó</text>
+<text x="70" y="46.2125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#262626">(portál vagy MCP)</text>
+<path d="M70,56 L70,595" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="140" y="14" width="120" height="42" rx="6" fill="#e6edf7" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="200" y="31.8375" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#262626">Rendeléskezelő</text>
+<text x="200" y="46.2125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#262626">homlokzata</text>
+<path d="M200,56 L200,595" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="275" y="14" width="120" height="42" rx="6" fill="#fdf1dc" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="335" y="31.8375" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#262626">Flowable</text>
+<text x="335" y="46.2125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#262626">(BPMN-folyamat)</text>
+<path d="M335,56 L335,595" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="410" y="14" width="120" height="42" rx="6" fill="#e6edf7" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="470" y="31.8375" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#262626">Rendeléskezelő</text>
+<text x="470" y="46.2125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#262626">belső végpontja</text>
+<path d="M470,56 L470,595" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="540" y="14" width="120" height="42" rx="6" fill="#f1f1f1" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="600" y="31.8375" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#262626">pgmq-sorok</text>
+<text x="600" y="46.2125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#262626">(parancs, válasz)</text>
+<path d="M600,56 L600,595" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="5 4"/>
+<rect x="670" y="14" width="120" height="42" rx="6" fill="#f1f1f1" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="730" y="31.8375" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="bold" text-anchor="middle" fill="#262626">Raktár</text>
+<text x="730" y="46.2125" font-family="Helvetica, Arial, sans-serif" font-size="11.5" font-weight="normal" text-anchor="middle" fill="#262626">feldolgozója</text>
+<path d="M730,56 L730,595" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="5 4"/>
+<path d="M74,92 L196,92" fill="none" stroke="#4a4a4a" stroke-width="1.3" marker-end="url(#ny)"/>
+<text x="135" y="86" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">rendelés jóváhagyása</text>
+<path d="M204,132 L331,132" fill="none" stroke="#4a4a4a" stroke-width="1.3" marker-end="url(#ny)"/>
+<text x="267.5" y="114" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">felhasználói feladat</text>
+<text x="267.5" y="127" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">lezárása</text>
+<path d="M339,180 L466,180" fill="none" stroke="#4a4a4a" stroke-width="1.3" marker-end="url(#ny)"/>
+<text x="402.5" y="162" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">HTTP-feladat</text>
+<text x="402.5" y="175" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">(foglalás)</text>
+<path d="M474,228 L596,228" fill="none" stroke="#4a4a4a" stroke-width="1.3" marker-end="url(#ny)"/>
+<text x="535" y="210" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">FOGLAL parancs</text>
+<text x="535" y="223" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">korrelációs azonosítóval</text>
+<path d="M726,276 L604,276" fill="none" stroke="#4a4a4a" stroke-width="1.3" marker-end="url(#ny)"/>
+<text x="665" y="258" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">olvasás</text>
+<text x="665" y="271" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">5 másodpercenként</text>
+<rect x="722" y="298" width="16" height="46" rx="2" fill="#f1f1f1" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="716" y="318.1125" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="end" fill="#6b6b6b">foglalás</text>
+<text x="716" y="331.2375" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="end" fill="#6b6b6b">a készletből</text>
+<path d="M726,370 L604,370" fill="none" stroke="#4a4a4a" stroke-width="1.3" marker-end="url(#ny)"/>
+<text x="665" y="364" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">válasz a válaszsorra</text>
+<path d="M474,418 L596,418" fill="none" stroke="#4a4a4a" stroke-width="1.3" marker-end="url(#ny)"/>
+<text x="535" y="400" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">a saját azonosítójú</text>
+<text x="535" y="413" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">válasz kiolvasása</text>
+<path d="M596,448 L474,448" fill="none" stroke="#4a4a4a" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#ny)"/>
+<text x="535" y="442" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">válasz</text>
+<path d="M466,492 L339,492" fill="none" stroke="#4a4a4a" stroke-width="1.3" stroke-dasharray="5 4" marker-end="url(#ny)"/>
+<text x="402.5" y="474" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">HTTP-válasz</text>
+<text x="402.5" y="487" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">→ folyamatváltozó</text>
+<rect x="240" y="516" width="190" height="66" rx="4" fill="#fff" stroke="#4a4a4a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="247" y="531" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="start" fill="#262626">elágazás</text>
+<path d="M240,552 L430,552" fill="none" stroke="#9a9a9a" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="335" y="546" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">[van készlet] jóváhagyva</text>
+<text x="335" y="572" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="middle" fill="#262626">[nincs készlet] készlethiány</text>
+</svg>

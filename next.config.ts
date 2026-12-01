@@ -53,6 +53,7 @@ const biztonsagiFejlecek = [
 const nextConfig: NextConfig = {
   output: "standalone",
   poweredByHeader: false,
+  agentRules: false,
   async headers() {
     return [{ source: "/(.*)", headers: biztonsagiFejlecek }];
   },

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="614" viewBox="0 0 800 614">
+<defs><marker id="ny" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#4a4a4a"/></marker></defs>
+<rect width="800" height="614" fill="#ffffff"/>
+<rect x="20" y="20" width="230" height="138" rx="8" fill="#f1f1f1" stroke="#4a4a4a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="32" y="40" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#262626">Katalógus</text>
+<rect x="46" y="50" width="194" height="26" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="143" y="67.5" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">kategória</text>
+<rect x="46" y="84" width="194" height="26" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="143" y="101.5" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">termék</text>
+<rect x="46" y="118" width="194" height="26" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="143" y="135.5" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">ügyfélcsoport-kedvezmény</text>
+<path d="M46,63 L38,63" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M38,63 L38,131" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M38,97 L46,97" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M38,131 L46,131" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<rect x="285" y="20" width="230" height="172" rx="8" fill="#f1f1f1" stroke="#4a4a4a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="297" y="40" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#262626">CRM</text>
+<rect x="311" y="50" width="194" height="26" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="408" y="67.5" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">partner</text>
+<rect x="311" y="84" width="194" height="26" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="408" y="101.5" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">kapcsolattartó</text>
+<rect x="311" y="118" width="194" height="26" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="408" y="135.5" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">üzleti lehetőség</text>
+<rect x="311" y="152" width="194" height="26" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="408" y="169.5" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">aktivitás</text>
+<path d="M311,63 L303,63" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M303,63 L303,165" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M303,97 L311,97" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M303,131 L311,131" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M303,165 L311,165" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<rect x="550" y="20" width="230" height="118" rx="8" fill="#f1f1f1" stroke="#4a4a4a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="562" y="40" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#262626">Helpdesk</text>
+<rect x="576" y="50" width="194" height="40" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="673" y="66" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">hibajegy</text>
+<text x="673" y="82" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#6b6b6b" font-style="italic">→ partner (adószám), rendelés, termék</text>
+<rect x="576" y="98" width="194" height="26" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="673" y="115.5" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">csere</text>
+<path d="M576,63 L568,63" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M568,63 L568,111" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M568,111 L576,111" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<rect x="20" y="214" width="230" height="132" rx="8" fill="#f1f1f1" stroke="#4a4a4a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="32" y="234" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#262626">Ajánlatkezelő</text>
+<rect x="46" y="244" width="194" height="40" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="143" y="260" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">ajánlat</text>
+<text x="143" y="276" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#6b6b6b" font-style="italic">→ partner</text>
+<rect x="46" y="292" width="194" height="40" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="143" y="308" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">ajánlattétel</text>
+<text x="143" y="324" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#6b6b6b" font-style="italic">→ termék</text>
+<path d="M46,257 L38,257" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M38,257 L38,312" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M38,312 L46,312" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<rect x="285" y="214" width="230" height="200" rx="8" fill="#f1f1f1" stroke="#4a4a4a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="297" y="234" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#262626">Rendeléskezelő</text>
+<rect x="311" y="244" width="194" height="40" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="408" y="260" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">rendelés</text>
+<text x="408" y="276" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#6b6b6b" font-style="italic">→ partner, ajánlat, bizonylat</text>
+<rect x="311" y="292" width="194" height="40" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="408" y="308" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">rendeléstétel</text>
+<text x="408" y="324" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#6b6b6b" font-style="italic">→ termék</text>
+<rect x="311" y="340" width="194" height="26" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="408" y="357.5" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">szállítmány</text>
+<rect x="311" y="374" width="194" height="26" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="408" y="391.5" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">folyamattörténet</text>
+<path d="M311,257 L303,257" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M303,257 L303,387" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M303,312 L311,312" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M303,353 L311,353" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M303,387 L311,387" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<rect x="550" y="214" width="230" height="152" rx="8" fill="#f1f1f1" stroke="#4a4a4a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="562" y="234" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#262626">Raktár</text>
+<rect x="576" y="244" width="194" height="26" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="673" y="261.5" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">cikk</text>
+<rect x="576" y="278" width="194" height="40" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="673" y="294" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">foglalás</text>
+<text x="673" y="310" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#6b6b6b" font-style="italic">→ rendelés</text>
+<rect x="576" y="326" width="194" height="26" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="673" y="343.5" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">mozgás</text>
+<path d="M576,257 L568,257" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M568,257 L568,339" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M568,298 L576,298" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M568,339 L576,339" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<rect x="285" y="436" width="230" height="152" rx="8" fill="#f1f1f1" stroke="#4a4a4a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="297" y="456" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#262626">Számlázó</text>
+<rect x="311" y="466" width="194" height="26" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="408" y="483.5" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">vevő</text>
+<rect x="311" y="500" width="194" height="40" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="408" y="516" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">bizonylat</text>
+<text x="408" y="532" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#6b6b6b" font-style="italic">→ rendelés</text>
+<rect x="311" y="548" width="194" height="26" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="408" y="565.5" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">bizonylattétel</text>
+<path d="M311,479 L303,479" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M303,479 L303,520" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M303,520 L311,520" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M311,513 L297,513" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M297,513 L297,561" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<path d="M297,561 L311,561" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<rect x="550" y="436" width="230" height="84" rx="8" fill="#f1f1f1" stroke="#4a4a4a" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="562" y="456" font-family="Helvetica, Arial, sans-serif" font-size="12.5" font-weight="bold" text-anchor="start" fill="#262626">Fizetés</text>
+<rect x="576" y="466" width="194" height="40" rx="3" fill="#fff" stroke="#4a4a4a" stroke-width="1.2"/>
+<text x="673" y="482" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="normal" text-anchor="middle" fill="#262626">fizetés</text>
+<text x="673" y="498" font-family="Helvetica, Arial, sans-serif" font-size="10.5" font-weight="normal" text-anchor="middle" fill="#6b6b6b" font-style="italic">→ bizonylat</text>
+<rect x="20" y="436" width="230" height="152" rx="8" fill="#fff" stroke="#bdbdbd" stroke-width="1.2"/>
+<text x="32" y="456" font-family="Helvetica, Arial, sans-serif" font-size="12" font-weight="bold" text-anchor="start" fill="#262626">Jelmagyarázat</text>
+<path d="M34,478 L64,478" fill="none" stroke="#4a4a4a" stroke-width="1.3"/>
+<text x="72" y="474.975" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#262626">idegen kulcs</text>
+<text x="72" y="488.725" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#262626">a rendszeren belül</text>
+<text x="34" y="516" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#6b6b6b" font-style="italic">→ x</text>
+<text x="72" y="512.1" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#262626">hivatkozás egy másik</text>
+<text x="72" y="525.85" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#262626">rendszer elemére azonosító</text>
+<text x="72" y="539.6" font-family="Helvetica, Arial, sans-serif" font-size="11" font-weight="normal" text-anchor="start" fill="#262626">szerint, idegen kulcs nélkül</text>
+</svg>

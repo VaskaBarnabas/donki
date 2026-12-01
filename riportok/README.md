@@ -1,6 +1,6 @@
 # Riportok
 
-A dolgozat mérési és elemző riportjai, témánként. A számokat tartalmazó riportok a mérés adatbázisából (`ertekeles.futas`, agens-db) **generálódnak**: kézzel nem szerkesztendők, a generáló parancsuk a `docs/CLAUDE.md`-ben van.
+A dolgozat mérési és elemző riportjai, témánként. A számokat tartalmazó riportok a mérés adatbázisából (`ertekeles.futas`, agens-db) **generálódnak**: kézzel nem szerkesztendők, a generáló parancsuk a `docs/FEJLESZTES.md`-ben van.
 
 **Az összes riport részletes összefoglalója egy helyen: [OSSZEFOGLALO.md](OSSZEFOGLALO.md).**
 

@@ -1,6 +1,7 @@
 // A számlázó saját bizonylatai és a Számlázz.hu (a gazda) összehangolása.
 //   mesterbe()       – egy saját bizonylat kiállítása a Számlázz.hu-ban; a gazda összege felülírja a sajátot
-//   egyeztetes()     – minden bizonylat összevetése a gazdával (bruttó, fizetettség); eltérésnél jelölés
+//   egyeztetes()     – minden bizonylat összevetése a gazdával (bruttó, fizetettség); eltérésnél jelölés,
+//                      a tesztfiók által törölt bizonylatot újraküldésre jelöli
 //   atvezetes()      – a még nem szinkronizált (pl. seedelt) bizonylatok egyszeri átvitele, sorrendhelyesen
 // A külső azonosító: <saját sorszám>@<adatbázis-példány> – egy stack:reset után az új példány nem keveredik a régivel.
 
@@ -169,8 +170,14 @@ export async function egyeztetes(supabase: SupabaseClient): Promise<EgyeztetesEr
     let allapot = 'OK'
     let reszlet: string | null = null
     if (!m) {
+      // A tesztfiók időnként törli a bizonylatait. A szinkron csak igazolt tesztfiókkal fut (tesztfiokIgazolas),
+      // ezért a hiányzó bizonylatot újraküldjük: a hivatkozás törlése után a percenkénti átvezetés újra kiállítja
+      // (ugyanazzal a külső azonosítóval, az eredetit a sztornó előtt, a kifizetéssel együtt).
       allapot = 'HIANYZIK'
-      reszlet = 'a Szamlazz.hu-ban nem talalhato'
+      reszlet = 'a Szamlazz.hu-ban nem talalhato (a tesztfiok torolte), ujrakuldes folyamatban'
+      await rogzit(supabase, s.szam, { szamlazz_szam: null, szinkron_allapot: allapot, szinkron_reszlet: reszlet })
+      elteres.push({ szam: s.szam, allapot, reszlet })
+      continue
     } else if (Math.abs(m.brutto - Number(s.brutto)) >= 0.01) {
       allapot = 'ELTERES'
       reszlet = `brutto: sajat ${s.brutto}, Szamlazz.hu ${m.brutto}`

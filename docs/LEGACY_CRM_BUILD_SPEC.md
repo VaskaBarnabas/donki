@@ -1,4 +1,4 @@
-# Legacy CRM – build specifikáció Claude Code számára
+# Legacy CRM – build specifikáció
 
 ## 0. Kontextus és a legfontosabb szabály
 
